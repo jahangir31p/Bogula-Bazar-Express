@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#14532d">
-  <title>বোগলা বাজার,দোয়ারাবাজার,সুনামগঞ্জ</title>
+  <title>Bogula Bazar Express - DPL 13th Season</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="logo.png">
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -57,6 +57,7 @@
       object-fit: cover;
       border: 2px solid var(--gold);
       background-color: #000;
+      flex-shrink: 0;
     }
 
     .header-text h1 {
@@ -66,7 +67,7 @@
     }
 
     .header-text p {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: #d1d5db;
     }
 
@@ -97,7 +98,7 @@
     .ticker {
       display: inline-block;
       padding-left: 100%;
-      animation: marquee 22s linear infinite;
+      animation: marquee 24s linear infinite;
       font-size: 0.9rem;
       color: var(--gold-light);
     }
@@ -171,23 +172,32 @@
       justify-content: space-between;
       align-items: center;
       margin: 8px 0;
+      gap: 8px;
     }
 
     .team-score h3 {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: #fff;
     }
 
     .team-score .runs {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 700;
       color: var(--gold-light);
+      margin-top: 2px;
+    }
+
+    .team-score .overs {
+      font-size: 0.85rem;
+      color: #d1d5db;
+      font-weight: 500;
     }
 
     .vs {
       color: var(--text-muted);
       font-weight: bold;
       font-size: 0.9rem;
+      flex-shrink: 0;
     }
 
     .match-status {
@@ -468,11 +478,10 @@
 
   <!-- Header -->
   <header class="header">
-    <!-- লোগো ফাইল হিসেবে logo.png ব্যবহার করুন -->
     <img src="logo.png" alt="BBE Logo" class="logo-img" onerror="this.style.display='none'">
     <div class="header-text">
       <h1>Bogula Bazar Express</h1>
-      <p> দোয়ারাবাজার প্রিমিয়ার লিগ-সিজন ১৩</p>
+      <p>বোগলা বাজার,দোয়ারা বাজার,সুনামগঞ্জ।</p>
     </div>
   </header>
 
@@ -494,16 +503,18 @@
         <div class="match-teams">
           <div class="team-score">
             <h3>বোগলাবাজার এক্সপ্রেস</h3>
-            <div class="runs">0/0 <small style="font-size:0.8rem;color:#ccc;">(ওভার 0.0)</small></div>
+            <div class="runs">0/0</div>
+            <div class="overs">ওভার 0.0</div>
           </div>
           <div class="vs">VS</div>
           <div class="team-score" style="text-align:right;">
             <h3>প্রতিপক্ষ দল</h3>
-            <div class="runs" style="color:#d1d5db;">0/0 <small style="font-size:0.8rem;color:#ccc;">(0 ওভার)</small></div>
+            <div class="runs" style="color:#d1d5db;">0/0</div>
+            <div class="overs">ওভার 0.0</div>
           </div>
         </div>
         <div class="match-status">
-          জিততে দরকার 0 বলে 0 রান 
+          DPL ১৩ তম সিজনের ম্যাচ আপডেট শীঘ্রই শুরু হবে।
         </div>
       </div>
 
@@ -530,4 +541,204 @@
         </div>
       </div>
 
-      <div class
+      <div class="budget-box">
+        <div class="budget-item">
+          <span>মোট বাজেট</span>
+          <strong>৳250,000</strong>
+        </div>
+        <div class="budget-item">
+          <span>মোট খরচ (১০ জন)</span>
+          <strong>৳240,000</strong>
+        </div>
+        <div class="budget-item">
+          <span>অবশিষ্ট (৩ স্লট)</span>
+          <strong style="color:#4ade80;">৳10,000</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Owners Section -->
+    <section id="owners" class="section">
+      <h2 class="section-title">টিম মালিক লিস্ট</h2>
+      <div id="owners-list"></div>
+    </section>
+
+    <!-- Players Section -->
+    <section id="players" class="section">
+      <h2 class="section-title">খেলোয়াড়দের লিস্ট</h2>
+      <div class="season-bar">
+        <button class="season-btn active" onclick="loadSeason('2026', this)">সিজন ২০২৬</button>
+        <button class="season-btn" onclick="loadSeason('2025', this)">সিজন ২০২৫</button>
+      </div>
+      <div class="budget-box" id="season-budget">
+        <div class="budget-item">
+          <span>মোট বাজেট</span>
+          <strong>৳250,000</strong>
+        </div>
+        <div class="budget-item">
+          <span>মোট খরচ</span>
+          <strong>৳240,000</strong>
+        </div>
+        <div class="budget-item">
+          <span>অবশিষ্ট</span>
+          <strong style="color:#4ade80;">৳10,000</strong>
+        </div>
+      </div>
+      <div id="players-list"></div>
+    </section>
+
+    <!-- Live Score Section -->
+    <section id="scores" class="section">
+      <h2 class="section-title">খেলার লাইভ স্কোর</h2>
+      <div class="score-card">
+        <span class="live-badge">● চলমান ম্যাচ</span>
+        <div class="match-teams">
+          <div class="team-score">
+            <h3>বোগলাবাজার এক্সপ্রেস</h3>
+            <div class="runs">0/0</div>
+            <div class="overs">ওভার 0.0</div>
+          </div>
+          <div class="vs">VS</div>
+          <div class="team-score" style="text-align:right;">
+            <h3>প্রতিপক্ষ দল</h3>
+            <div class="runs" style="color:#d1d5db;">0/0</div>
+            <div class="overs">ওভার 0.0</div>
+          </div>
+        </div>
+        <div class="match-status">
+          ম্যাচ শুরু হলে লাইভ রান, উইকেট ও ওভার এখান থেকে আপডেট করা হবে।
+        </div>
+      </div>
+      <div class="list-item" style="cursor:default;">
+        <div>
+          <div class="item-name">পরবর্তী ম্যাচ আপডেট</div>
+          <div class="item-sub">DPL ১৩ তম সিজনের সময়সূচি ও লাইভ স্কোর এখান থেকেই আপডেট করা যাবে।</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developer Section -->
+    <section id="developer" class="section">
+      <h2 class="section-title">ডেভেলপার পরিচিতি</h2>
+      <div class="dev-card">
+        <div class="modal-avatar" style="margin:0 auto 10px;">জা</div>
+        <h3>মোঃ জাহাঙ্গীর আলম</h3>
+        <p style="color:#4ade80;font-weight:600;">মিডিয়া ম্যানেজার ও অ্যাপ ডেভেলপার</p>
+        <p>বোগলাবাজার এক্সপ্রেস (BBE) — বোগলা বাজার, দোয়ারা বাজার, সুনামগঞ্জ।</p>
+        <p style="margin-top:10px;font-size:0.85rem;color:#d1d5db;">
+          বোগলাবাজার এক্সপ্রেসের ডিজিটাল ব্র্যান্ডিং, গ্রাফিক্স এবং অফিসিয়াল ওয়েব অ্যাপটি তৈরি ও পরিচালনা করছেন মোঃ জাহাঙ্গীর আলম।
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      powered by Bogula bazar express-2026
+    </footer>
+  </main>
+
+  <!-- Details Modal -->
+  <div class="modal-overlay" id="detailModal" onclick="closeModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div id="modal-avatar-wrap"></div>
+      <h3 id="modal-name" style="color:var(--gold-light);font-size:1.2rem;"></h3>
+      <p id="modal-role" style="color:#4ade80;font-size:0.88rem;"></p>
+      <div class="modal-details" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+      <span class="icon">🏠</span>
+      <span>হোম</span>
+    </button>
+    <button class="nav-btn" data-tab="owners" onclick="switchTab('owners')">
+      <span class="icon">👔</span>
+      <span>টিম মালিক</span>
+    </button>
+    <button class="nav-btn" data-tab="players" onclick="switchTab('players')">
+      <span class="icon">🏏</span>
+      <span>খেলোয়াড়</span>
+    </button>
+    <button class="nav-btn" data-tab="scores" onclick="switchTab('scores')">
+      <span class="icon">📊</span>
+      <span>স্কোর</span>
+    </button>
+    <button class="nav-btn" data-tab="developer" onclick="switchTab('developer')">
+      <span class="icon">💻</span>
+      <span>ডেভেলপার</span>
+    </button>
+  </nav>
+
+  <script>
+    // ১. টিম মালিকদের ডেটা
+    const ownersData = [
+      {
+        name: "টিম মালিক ১ (নাম লিখুন)",
+        role: "প্রধান স্বত্বাধিকারী",
+        photo: "",
+        phone: "আপডেট করা হবে",
+        address: "বোগলা বাজার, দোয়ারা বাজার, সুনামগঞ্জ।",
+        bio: "বোগলাবাজার এক্সপ্রেসের অন্যতম প্রধান পৃষ্ঠপোষক ও সংগঠক।"
+      },
+      {
+        name: "টিম মালিক ২ (নাম লিখুন)",
+        role: "সহ-স্বত্বাধিকারী",
+        photo: "",
+        phone: "আপডেট করা হবে",
+        address: "বোগলা বাজার, দোয়ারা বাজার, সুনামগঞ্জ।",
+        bio: "দলের সাফল্য ও উন্নয়নে নিয়মিত কাজ করে যাচ্ছেন।"
+      }
+    ];
+
+    // ২. সিজন অনুযায়ী খেলোয়াড়দের ডেটা
+    const playersData = {
+      "2026": [
+        { name: "AHMED HABIB", price: "৳20,000", role: "ব্যাটসম্যান / অলরাউন্ডার", photo: "", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
+        { name: "SAJIB AL HASAN", price: "৳3,000", role: "খেলোয়াড়", photo: "", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
+        { name: "SOUROV ISLAM TUHIN", price: "৳38,000", role: "অলরাউন্ডার", photo: "", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
+        { name: "SI SUMON", price: "৳50,000", role: "আইকন / প্রধান খেলোয়াড়", photo: "", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
+        { name: "REZAUL KARIM AKASH", price: "৳30,000", role: "অলরাউন্ডার", photo: "", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
+        { name: "SAKIL MORAD", price: "৳50,000", role: "আইকন / প্রধান খেলোয়াড়", photo: "", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
+        { name: "KAZI AL AMIN", price: "৳15,000", role: "খেলোয়াড়", photo: "", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
+        { name: "AR RASEL", price: "৳3,000", role: "খেলোয়াড়", photo: "", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
+        { name: "SOHIDUL HASAN", price: "৳28,000", role: "অলরাউন্ডার", photo: "", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
+        { name: "MINHAJ", price: "৳3,000", role: "খেলোয়াড়", photo: "", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" }
+      ],
+      "2025": [
+        { name: "পূর্ববর্তী সিজনের তথ্য", price: "-", role: "খেলোয়াড় তালিকা", photo: "", note: "সিজন ২০২৫-এর খেলোয়াড়দের নাম এখানে যুক্ত করা যাবে।" }
+      ]
+    };
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderOwners() {
+      const container = document.getElementById('owners-list');
+      container.innerHTML = ownersData.map((owner, idx) => `
+        <div class="list-item" onclick="showOwnerDetail(${idx})">
+          ${owner.photo
+            ? `<img src="${owner.photo}" class="avatar" alt="${owner.name}">`
+            : `<div class="avatar">${owner.name.charAt(0)}</div>`}
+          <div>
+            <div class="item-name">${owner.name}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadSeason(season, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll('.season-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      document.getElementById('season-budget').style.display = season ===
