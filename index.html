@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#14532d">
-  <title>Bogula Bazar Express - DPL 13th Season</title>
+  <title>Bogula Bazar Express-BBE </title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="logo.png">
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -568,7 +568,7 @@
       <h2 class="section-title">খেলোয়াড়দের লিস্ট</h2>
       <div class="season-bar">
         <button class="season-btn active" onclick="loadSeason('2026', this)">সিজন ২০২৬</button>
-        <button class="season-btn" onclick="loadSeason('2025', this)">সিজন ২০২৫</button>
+        <button class="season-btn" onclick="loadSeason('2024', this)">সিজন ২০২৪</button>
       </div>
       <div class="budget-box" id="season-budget">
         <div class="budget-item">
@@ -698,7 +698,7 @@
         phone: "আপডেট করা হবে",
         address: "বোগলা বাজার, দোয়ারা বাজার, সুনামগঞ্জ।",
         bio: "বোগলাবাজার এক্সপ্রেসের অন্যতম প্রধান পৃষ্ঠপোষক ও সংগঠক।"
-      },
+      }
     ];
 
     // ২. সিজন অনুযায়ী খেলোয়াড়দের ডেটা
@@ -722,7 +722,8 @@
 
     function switchTab(tabId) {
       document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
+      const targetSec = document.getElementById(tabId);
+      if (targetSec) targetSec.classList.add('active');
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tabId);
@@ -732,6 +733,7 @@
 
     function renderOwners() {
       const container = document.getElementById('owners-list');
+      if (!container) return;
       container.innerHTML = ownersData.map((owner, idx) => `
         <div class="list-item" onclick="showOwnerDetail(${idx})">
           ${owner.photo
@@ -749,4 +751,69 @@
         document.querySelectorAll('.season-btn').forEach(b => b.classList.remove('active'));
         btnEl.classList.add('active');
       }
-      document.getElementById('season-budget').style.display = season ===
+      const budgetEl = document.getElementById('season-budget');
+      if (budgetEl) {
+        budgetEl.style.display = season === '2026' ? 'grid' : 'none';
+      }
+      const list = playersData[season] || [];
+      const container = document.getElementById('players-list');
+      if (!container) return;
+      container.innerHTML = list.map((player, idx) => `
+        <div class="list-item" onclick="showPlayerDetail('${season}', ${idx})">
+          ${player.photo
+            ? `<img src="${player.photo}" class="avatar" alt="${player.name}">`
+            : `<div class="avatar">${player.name.charAt(0)}</div>`}
+          <div>
+            <div class="item-name">${player.name}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function showOwnerDetail(index) {
+      const o = ownersData[index];
+      if (!o) return;
+      document.getElementById('modal-avatar-wrap').innerHTML = o.photo
+        ? `<img src="${o.photo}" class="modal-avatar" alt="${o.name}">`
+        : `<div class="modal-avatar">${o.name.charAt(0)}</div>`;
+      document.getElementById('modal-name').textContent = o.name;
+      document.getElementById('modal-role').textContent = o.role;
+      document.getElementById('modal-body').innerHTML = `
+        <p><strong>ঠিকানা:</strong> ${o.address}</p>
+        <p><strong>যোগাযোগ:</strong> ${o.phone}</p>
+        <p><strong>পরিচিতি:</strong> ${o.bio}</p>
+      `;
+      document.getElementById('detailModal').classList.add('show');
+    }
+
+    function showPlayerDetail(season, index) {
+      const p = playersData[season] && playersData[season][index];
+      if (!p) return;
+      document.getElementById('modal-avatar-wrap').innerHTML = p.photo
+        ? `<img src="${p.photo}" class="modal-avatar" alt="${p.name}">`
+        : `<div class="modal-avatar">${p.name.charAt(0)}</div>`;
+      document.getElementById('modal-name').textContent = p.name;
+      document.getElementById('modal-role').textContent = p.role;
+      document.getElementById('modal-body').innerHTML = `
+        <p><strong>সিজন:</strong> ${season}</p>
+        <p><strong>নিলাম মূল্য:</strong> ${p.price}</p>
+        <p><strong>তথ্য:</strong> ${p.note}</p>
+      `;
+      document.getElementById('detailModal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('show');
+    }
+
+    renderOwners();
+    loadSeason('2026');
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
