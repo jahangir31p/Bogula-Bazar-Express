@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14532d">
+  <title>Bogula Bazar Express - DPL 2026</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #09120d;
+      --bg-card: #122119;
+      --bg-card-hover: #182d22;
+      --primary: #16a34a;
+      --gold: #eab308;
+      --gold-light: #fef08a;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #243b2e;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      padding-bottom: 80px;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #062815 0%, #0d3b20 100%);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    .logo-img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background-color: #000;
+    }
+
+    .header-text h1 {
+      font-size: 1.2rem;
+      color: var(--gold-light);
+      line-height: 1.2;
+    }
+
+    .header-text p {
+      font-size: 0.8rem;
+      color: #d1d5db;
+    }
+
+    /* Ticker */
+    .ticker-wrap {
+      background-color: #000;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .ticker-label {
+      background-color: var(--danger);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      margin-left: 10px;
+      margin-right: 10px;
+      border-radius: 4px;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+
+    .ticker {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 22s linear infinite;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Container & Sections */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Live Score Card */
+    .score-card {
+      background: linear-gradient(145deg, #12281c, #0a1710);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .live-badge {
+      display: inline-block;
+      background-color: var(--danger);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    .match-teams {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0;
+    }
+
+    .team-score h3 {
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .team-score .runs {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .vs {
+      color: var(--text-muted);
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .match-status {
+      font-size: 0.85rem;
+      color: #86efac;
+      margin-top: 8px;
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      text-align: center;
+    }
+
+    /* Home Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .menu-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .menu-card:hover, .menu-card:active {
+      background-color: var(--bg-card-hover);
+      border-color: var(--gold);
+    }
+
+    .menu-icon {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .menu-card h4 {
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .menu-card p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Budget Summary */
+    .budget-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .budget-item span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .budget-item strong {
+      font-size: 0.95rem;
+      color: var(--gold-light);
+    }
+
+    /* Season Selector */
+    .season-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .season-btn {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .season-btn.active {
+      background-color: var(--primary);
+      border-color: var(--gold);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* List Items (Owners & Players) */
+    .list-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .list-item:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--gold);
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      background-color: #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .item-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .item-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Developer Card */
+    .dev-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .dev-card h3 {
+      color: var(--gold-light);
+      margin: 10px 0 4px;
+    }
+
+    .dev-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 18px 10px 10px;
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-weight: 500;
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: #06140c;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.72rem;
+      cursor: pointer;
+      gap: 2px;
+    }
+
+    .nav-btn span.icon {
+      font-size: 1.2rem;
+    }
+
+    .nav-btn.active {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    /* Modal for Details */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      max-width: 380px;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .modal-avatar {
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1f2937;
+      font-size: 1.5rem;
+      color: var(--gold-light);
+    }
+
+    .modal-details {
+      text-align: left;
+      margin-top: 12px;
+      background: rgba(0,0,0,0.25);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .modal-details strong {
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <!-- লোগো ফাইল হিসেবে logo.png ব্যবহার করুন -->
+    <img src="logo.png" alt="BBE Logo" class="logo-img" onerror="this.style.display='none'">
+    <div class="header-text">
+      <h1>Bogula Bazar Express</h1>
+      <p>দোয়ারাবাজার প্রিমিয়ার লিগ (DPL) — ২০২৬</p>
+    </div>
+  </header>
+
+  <!-- Live Scrolling Ticker -->
+  <div class="ticker-wrap">
+    <span class="ticker-label">LIVE</span>
+    <div class="ticker">
+      বোগলাবাজার এক্সপ্রেসের অফিসিয়াল অ্যাপে সবাইকে স্বাগতম! | DPL সিজন ২০২৬ নিলামে ১০ জন খেলোয়াড় চূড়ান্ত, আরও ৩টি স্লট বাকি। | আমাদের টিমের সাথে থাকার জন্য সকল সমর্থক ও শুভানুধ্যায়ীদের জানাই আন্তরিক শুভেচ্ছা ও ভালোবাসা!
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+      <div class="score-card">
+        <span class="live-badge">● লাইভ স্কোর</span>
+        <div class="match-teams">
+          <div class="team-score">
+            <h3>বোগলাবাজার এক্সপ্রেস</h3>
+            <div class="runs">১৪২/৪ <small style="font-size:0.8rem;color:#ccc;">(১৫.২ ওভার)</small></div>
+          </div>
+          <div class="vs">VS</div>
+          <div class="team-score" style="text-align:right;">
+            <h3>প্রতিপক্ষ দল</h3>
+            <div class="runs" style="color:#d1d5db;">১৩৮/৮ <small style="font-size:0.8rem;color:#ccc;">(২০ ওভার)</small></div>
+          </div>
+        </div>
+        <div class="match-status">
+          জিততে দরকার ২৮ বলে ৪ রান — বোগলাবাজার এক্সপ্রেস এগিয়ে আছে!
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-card" onclick="switchTab('owners')">
+          <div class="menu-icon">👔</div>
+          <h4>টিম মালিক</h4>
+          <p>মালিকদের তালিকা ও পরিচিতি</p>
+        </div>
+        <div class="menu-card" onclick="switchTab('players')">
+          <div class="menu-icon">🏏</div>
+          <h4>খেলোয়াড়দের লিস্ট</h4>
+          <p>সিজন ২০২৬ ও বাজেট হিসাব</p>
+        </div>
+        <div class="menu-card" onclick="switchTab('scores')">
+          <div class="menu-icon">📊</div>
+          <h4>লাইভ স্কোর</h4>
+          <p>ম্যাচের সর্বশেষ আপডেট</p>
+        </div>
+        <div class="menu-card" onclick="switchTab('developer')">
+          <div class="menu-icon">💻</div>
+          <h4>ডেভেলপার</h4>
+          <p>অ্যাপ নির্মাতার পরিচিতি</p>
+        </div>
+      </div>
+
+      <div class
