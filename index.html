@@ -98,7 +98,7 @@
     }
 
     .clock-pill {
-      background: rgba(7, 17, 12, 0.6);
+      background: rgba(7, 17, 12, 0.65);
       border: 1px solid rgba(250, 204, 21, 0.35);
       border-radius: 12px;
       padding: 6px 9px;
@@ -273,6 +273,7 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 8px;
+      gap: 8px;
     }
 
     .live-badge {
@@ -283,17 +284,11 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
-      animation: pulse 1.5s infinite;
     }
 
     .detail-hint {
       font-size: 0.74rem;
       color: var(--gold-soft);
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.65; }
     }
 
     .match-teams {
@@ -731,7 +726,7 @@
   <!-- Header -->
   <header class="top-header">
     <div class="brand-left">
-      <img src="logo.png" alt="বোগলা বাজার এক্সপ্রেস লোগো" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+      <img src="logo.png" alt="বোগলা বাজার এক্সপ্রেস লোগো" class="brand-logo" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
       <div class="brand-logo" style="display:none;">BBE</div>
       <div style="min-width:0;">
         <div class="brand-title">বোগলা বাজার এক্সপ্রেস</div>
@@ -739,9 +734,9 @@
       </div>
     </div>
     <div class="clock-pill">
-      <div id="live-time" class="clock-time">--:--:--</div>
-      <div id="live-date" class="clock-date">--/--/----</div>
-      <div id="live-tz" class="clock-tz">Auto TZ</div>
+      <div id="live-time" class="clock-time">12:00:00 AM</div>
+      <div id="live-date" class="clock-date">01/01/2026</div>
+      <div id="live-tz" class="clock-tz">Local</div>
     </div>
   </header>
 
@@ -777,8 +772,447 @@
       </button>
     </div>
 
-    <!-- Home Section (Owners, Players List & Developer removed from Home as requested) -->
+    <!-- Home Section -->
     <section id="home" class="section active">
       <div class="score-card" onclick="switchTab('score-detail')">
         <div class="score-top">
-          
+          <span class="live-badge">● লাইভ স্কোর</span>
+          <span class="detail-hint">বিস্তারিত স্কোর দেখতে ক্লিক করুন ›</span>
+        </div>
+        <div class="match-teams">
+          <div class="team-score">
+            <h3>বোগলাবাজার এক্সপ্রেস</h3>
+            <div class="runs">0/0</div>
+            <div class="overs">ওভার 0.0</div>
+          </div>
+          <div class="vs">VS</div>
+          <div class="team-score" style="text-align:right;">
+            <h3>প্রতিপক্ষ দল</h3>
+            <div class="runs" style="color:#d1d5db;">0/0</div>
+            <div class="overs">ওভার 0.0</div>
+          </div>
+        </div>
+        <div class="match-status">
+          DPL ১৩ তম সিজনের ম্যাচ আপডেট শীঘ্রই শুরু হবে।
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <button class="util-card" type="button" onclick="openSheet('profile-req')">
+          <strong>+ প্রোফাইল / সংশোধন</strong>
+          <span>নতুন প্রোফাইল তৈরি বা ভুল তথ্য সংশোধনের আবেদন (অ্যাপ্রুভাল সাপেক্ষ)।</span>
+        </button>
+        <button class="util-card" type="button" onclick="openSheet('report')">
+          <strong>⚠ রিপোর্ট করুন</strong>
+          <span>সমস্যা পেলে স্ক্রিনশট যুক্ত করে রিপোর্ট পাঠান।</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Score Detail Section -->
+    <section id="score-detail" class="section">
+      <button class="back-btn" type="button" onclick="switchTab('home')">‹ হোমে ফিরে যান</button>
+      <div class="detail-panel">
+        <h2 class="section-title" style="margin-bottom:8px;">ম্যাচের বিস্তারিত স্কোরকার্ড</h2>
+        <div class="stat-row"><span>ম্যাচ স্ট্যাটাস</span><span>লাইভ আপডেটের অপেক্ষায়</span></div>
+        <div class="stat-row"><span>বোগলাবাজার এক্সপ্রেস</span><span>0/0 (0.0 ওভার)</span></div>
+        <div class="stat-row"><span>প্রতিপক্ষ দল</span><span>0/0 (0.0 ওভার)</span></div>
+        <div class="stat-row"><span>অটো-সিঙ্ক</span><span>অ্যাডমিন আপডেট করলে স্বয়ংক্রিয় আপডেট হবে</span></div>
+      </div>
+    </section>
+
+    <!-- Owners Section -->
+    <section id="owners" class="section">
+      <h2 class="section-title">টিম মালিক লিস্ট</h2>
+      <div id="owners-list"></div>
+    </section>
+
+    <!-- Players Section -->
+    <section id="players" class="section">
+      <h2 class="section-title">খেলোয়াড়দের লিস্ট</h2>
+      <div class="season-bar">
+        <button class="season-btn active" onclick="loadSeason('2026', this)">সিজন ২০২৬</button>
+        <button class="season-btn" onclick="loadSeason('2024', this)">সিজন ২০২৪</button>
+      </div>
+      <div class="budget-box" id="season-budget">
+        <div class="budget-item">
+          <span>মোট বাজেট</span>
+          <strong>৳250,000</strong>
+        </div>
+        <div class="budget-item">
+          <span>মোট খরচ</span>
+          <strong>৳249,000</strong>
+        </div>
+        <div class="budget-item">
+          <span>অবশিষ্ট</span>
+          <strong style="color:#4ade80;">৳1,000</strong>
+        </div>
+      </div>
+      <div id="players-list"></div>
+    </section>
+
+    <!-- Live Score Section -->
+    <section id="scores" class="section">
+      <h2 class="section-title">খেলার লাইভ স্কোর</h2>
+      <div class="score-card no-click">
+        <span class="live-badge">● চলমান ম্যাচ</span>
+        <div class="match-teams">
+          <div class="team-score">
+            <h3>বোগলাবাজার এক্সপ্রেস</h3>
+            <div class="runs">0/0</div>
+            <div class="overs">ওভার 0.0</div>
+          </div>
+          <div class="vs">VS</div>
+          <div class="team-score" style="text-align:right;">
+            <h3>প্রতিপক্ষ দল</h3>
+            <div class="runs" style="color:#d1d5db;">0/0</div>
+            <div class="overs">ওভার 0.0</div>
+          </div>
+        </div>
+        <div class="match-status">
+          ম্যাচ শুরু হলে লাইভ রান, উইকেট ও ওভার এখান থেকে আপডেট করা হবে।
+        </div>
+      </div>
+      <div class="list-item" style="cursor:default;">
+        <div class="list-left">
+          <div>
+            <div class="item-name">পরবর্তী ম্যাচ আপডেট</div>
+            <div class="item-sub">DPL ১৩ তম সিজনের সময়সূচি ও লাইভ স্কোর এখান থেকেই আপডেট করা যাবে।</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developer Section -->
+    <section id="developer" class="section">
+      <h2 class="section-title">ডেভেলপার পরিচিতি</h2>
+      <div class="dev-card">
+        <img src="Jahangir.png" alt="মোঃ জাহাঙ্গীর আলম" class="modal-avatar" onerror="this.style.display='none'" />
+        <h3>মোঃ জাহাঙ্গীর আলম</h3>
+        <p style="color:#4ade80;font-weight:600;">মিডিয়া ম্যানেজার ও অ্যাপ ডেভেলপার</p>
+        <p>বোগলাবাজার এক্সপ্রেস (BBE) — বগুলা বাজার,দোয়ারা বাজার,সুনামগঞ্জ।</p>
+        <p style="margin-top:10px;font-size:0.84rem;color:#d1d5db;">
+          বোগলাবাজার এক্সপ্রেসের ডিজিটাল ব্র্যান্ডিং, গ্রাফিক্স এবং অফিসিয়াল ওয়েব অ্যাপটি তৈরি ও পরিচালনা করছেন মোঃ জাহাঙ্গীর আলম।
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="club-footer">
+      <div class="powered-badge">@Powered by Bogula Bazar Express</div>
+    </footer>
+  </main>
+
+  <!-- Details Modal -->
+  <div class="modal-overlay" id="detailModal" onclick="closeModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div id="modal-avatar-wrap"></div>
+      <h3 id="modal-name" style="color:var(--gold-soft);font-size:1.15rem;"></h3>
+      <p id="modal-role" style="color:#4ade80;font-size:0.86rem;"></p>
+      <div class="modal-details" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Action Sheet Modal -->
+  <div class="modal-overlay" id="sheetModal" onclick="closeSheet(event)">
+    <div class="modal-box" id="sheet-box" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+      <span class="icon">🏠</span>
+      <span>হোম</span>
+    </button>
+    <button class="nav-btn" data-tab="owners" onclick="switchTab('owners')">
+      <span class="icon">👔</span>
+      <span>টিম মালিক</span>
+    </button>
+    <button class="nav-btn" data-tab="players" onclick="switchTab('players')">
+      <span class="icon">🏏</span>
+      <span>খেলোয়াড়</span>
+    </button>
+    <button class="nav-btn" data-tab="scores" onclick="switchTab('scores')">
+      <span class="icon">📊</span>
+      <span>স্কোর</span>
+    </button>
+    <button class="nav-btn" data-tab="developer" onclick="switchTab('developer')">
+      <span class="icon">💻</span>
+      <span>ডেভেলপার</span>
+    </button>
+  </nav>
+
+  <script>
+    const ownersData = [
+      {
+        name: "রেহান উদ্দিন তুহিন",
+        role: "প্রধান স্বত্বাধিকারী",
+        photo: "Rehan.png",
+        phone: "আপডেট করা হবে",
+        address: "বগুলা বাজার,দোয়ারা বাজার,সুনামগঞ্জ।",
+        bio: "বোগলাবাজার এক্সপ্রেসের অন্যতম প্রধান পৃষ্ঠপোষক ও সংগঠক।"
+      },
+      {
+        name: "মোস্তফা",
+        role: "স্বত্বাধিকারী",
+        photo: "Mustafa.png",
+        phone: "আপডেট করা হবে",
+        address: "বগুলা বাজার,দোয়ারা বাজার,সুনামগঞ্জ।",
+        bio: "দলের সাফল্য ও উন্নয়নে নিয়মিত কাজ করে যাচ্ছেন।"
+      },
+      {
+        name: "আজিজুল হক সুমন",
+        role: "প্রধান স্বত্বাধিকারী",
+        photo: "Sumon.png",
+        phone: "আপডেট করা হবে",
+        address: "বগুলা বাজার,দোয়ারা বাজার,সুনামগঞ্জ।",
+        bio: "বোগলাবাজার এক্সপ্রেসের অন্যতম প্রধান পৃষ্ঠপোষক ও সংগঠক।"
+      }
+    ];
+
+    const playersData = {
+      "2026": [
+        { name: "AHMED HABIB", price: "৳20,000", role: "অলরাউন্ডার", photo: "Ahmed Habib.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
+        { name: "SAJIB AL HASAN", price: "৳3,000", role: "ব‍্যাটার", photo: "Sajib al hasan.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
+        { name: "SOUROV ISLAM TUHIN", price: "৳38,000", role: "অলরাউন্ডার", photo: "SI Tuhin.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
+        { name: "SI SUMON", price: "৳50,000", role: "অলরাউন্ডার", photo: "SI Sumon.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
+        { name: "REZAUL KARIM AKASH", price: "৳30,000", role: "উইকেট কিপার", photo: "Rejaul karim Akash.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
+        { name: "SAKIL MORAD", price: "৳50,000", role: "আইকন", photo: "Shakil Murad.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
+        { name: "KAZI AL AMIN", price: "৳15,000", role: "অলরাউন্ডার", photo: "Kazi Al Amin.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
+        { name: "AR RASEL", price: "৳3,000", role: "ব‍্যাটার", photo: "AR Rasel.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
+        { name: "SOHIDUL HASAN", price: "৳28,000", role: "অলরাউন্ডার", photo: "Shohidul Islam.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
+        { name: "MINHAJ", price: "৳3,000", role: "বোলার", photo: "Minhajul.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" }
+      ],
+      "2024": [
+        { name: "পূর্ববর্তী সিজনের তথ্য", price: "-", role: "খেলোয়াড় তালিকা", photo: "", note: "সিজন ১২-এর খেলোয়াড়দের নাম এখানে যুক্ত করা যাবে।" }
+      ]
+    };
+
+    function updateLocalClock() {
+      const timeEl = document.getElementById('live-time');
+      const dateEl = document.getElementById('live-date');
+      const tzEl = document.getElementById('live-tz');
+      if (!timeEl || !dateEl || !tzEl) return;
+
+      try {
+        const now = new Date();
+        let tz = 'Local';
+        try {
+          tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
+        } catch (e) {}
+
+        const day = String(now.getDate()).padStart(2, '0');
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const year = now.getFullYear();
+
+        let h = now.getHours();
+        const m = String(now.getMinutes()).padStart(2, '0');
+        const s = String(now.getSeconds()).padStart(2, '0');
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+
+        timeEl.textContent = `${String(h).padStart(2, '0')}:${m}:${s} ${ampm}`;
+        dateEl.textContent = `${day}/${month}/${year}`;
+        tzEl.textContent = tz;
+      } catch (err) {}
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      const targetSec = document.getElementById(tabId);
+      if (targetSec) targetSec.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderOwners() {
+      const container = document.getElementById('owners-list');
+      if (!container) return;
+      container.innerHTML = ownersData.map((owner, idx) => `
+        <div class="list-item" onclick="showOwnerDetail(${idx})">
+          <div class="list-left">
+            ${owner.photo
+              ? `<img src="${owner.photo}" class="avatar" alt="${owner.name}" onerror="this.style.display='none'">`
+              : `<div class="avatar">${owner.name.charAt(0)}</div>`}
+            <div>
+              <div class="item-name">${owner.name}</div>
+              <div class="item-sub">${owner.role}</div>
+            </div>
+          </div>
+          <span class="item-tag">বিস্তারিত ›</span>
+        </div>
+      `).join('');
+    }
+
+    function loadSeason(season, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll('.season-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      const budgetEl = document.getElementById('season-budget');
+      if (budgetEl) {
+        budgetEl.style.display = season === '2026' ? 'grid' : 'none';
+      }
+      const list = playersData[season] || [];
+      const container = document.getElementById('players-list');
+      if (!container) return;
+      container.innerHTML = list.map((player, idx) => `
+        <div class="list-item" onclick="showPlayerDetail('${season}', ${idx})">
+          <div class="list-left">
+            ${player.photo
+              ? `<img src="${player.photo}" class="avatar" alt="${player.name}" onerror="this.style.display='none'">`
+              : `<div class="avatar">${player.name.charAt(0)}</div>`}
+            <div>
+              <div class="item-name">${player.name}</div>
+              <div class="item-sub">${player.role} • ${player.price}</div>
+            </div>
+          </div>
+          <span class="item-tag">দেখুন ›</span>
+        </div>
+      `).join('');
+    }
+
+    function showOwnerDetail(index) {
+      const o = ownersData[index];
+      if (!o) return;
+      document.getElementById('modal-avatar-wrap').innerHTML = o.photo
+        ? `<img src="${o.photo}" class="modal-avatar" alt="${o.name}" onerror="this.style.display='none'">`
+        : `<div class="modal-avatar">${o.name.charAt(0)}</div>`;
+      document.getElementById('modal-name').textContent = o.name;
+      document.getElementById('modal-role').textContent = o.role;
+      document.getElementById('modal-body').innerHTML = `
+        <p><strong>ঠিকানা:</strong> ${o.address}</p>
+        <p><strong>যোগাযোগ:</strong> ${o.phone}</p>
+        <p><strong>পরিচিতি:</strong> ${o.bio}</p>
+      `;
+      document.getElementById('detailModal').classList.add('show');
+    }
+
+    function showPlayerDetail(season, index) {
+      const p = playersData[season] && playersData[season][index];
+      if (!p) return;
+      document.getElementById('modal-avatar-wrap').innerHTML = p.photo
+        ? `<img src="${p.photo}" class="modal-avatar" alt="${p.name}" onerror="this.style.display='none'">`
+        : `<div class="modal-avatar">${p.name.charAt(0)}</div>`;
+      document.getElementById('modal-name').textContent = p.name;
+      document.getElementById('modal-role').textContent = p.role;
+      document.getElementById('modal-body').innerHTML = `
+        <p><strong>সিজন:</strong> ${season}</p>
+        <p><strong>নিলাম মূল্য:</strong> ${p.price}</p>
+        <p><strong>তথ্য:</strong> ${p.note}</p>
+      `;
+      document.getElementById('detailModal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('show');
+    }
+
+    function shareApp() {
+      const shareData = {
+        title: 'বোগলা বাজার এক্সপ্রেস',
+        text: 'বোগলা বাজার এক্সপ্রেস অফিসিয়াল টিম অ্যাপ দেখুন:',
+        url: window.location.href
+      };
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else {
+        alert('শেয়ার লিংক: ' + window.location.href);
+      }
+    }
+
+    function openSheet(type) {
+      const box = document.getElementById('sheet-box');
+      if (type === 'notifications') {
+        const badge = document.getElementById('notif-badge');
+        if (badge) badge.style.display = 'none';
+        box.innerHTML = `
+          <button class="modal-close" onclick="closeSheet()">&times;</button>
+          <h3 style="color:var(--gold-soft);margin-bottom:10px;">নোটিফিকেশন</h3>
+          <div class="notif-item">
+            <strong>প্রোফাইল অ্যাপ্রুভাল আপডেট</strong>
+            নতুন প্রোফাইল বা তথ্য সংশোধনের আবেদন ডেভেলপার অ্যাপ্রুভ না করা পর্যন্ত শুধু ক্রিয়েটর ও ডেভেলপার দেখতে পাবেন।
+          </div>
+          <div class="notif-item">
+            <strong>লাইভ স্কোর ও রিপোর্ট আপডেট</strong>
+            লাইভ ম্যাচ স্কোর আপডেট বা নতুন রিপোর্ট এলে এখানে নোটিফিকেশন দেখাবে।
+          </div>
+          <div class="btn-row">
+            <button class="btn-gold" onclick="closeSheet()">ঠিক আছে</button>
+          </div>
+        `;
+      } else if (type === 'login') {
+        box.innerHTML = `
+          <button class="modal-close" onclick="closeSheet()">&times;</button>
+          <h3 style="color:var(--gold-soft);margin-bottom:8px;">অ্যাকাউন্ট লগইন</h3>
+          <p style="font-size:0.82rem;color:#d1d5db;margin-bottom:10px;">আপনার নাম বা রোল দিয়ে লগইন করুন।</p>
+          <input class="field" id="user-name-input" placeholder="আপনার নাম লিখুন" />
+          <div class="btn-row">
+            <button class="btn-muted" onclick="closeSheet()">বন্ধ করুন</button>
+            <button class="btn-gold" onclick="saveLogin()">লগইন</button>
+          </div>
+        `;
+      } else if (type === 'profile-req') {
+        box.innerHTML = `
+          <button class="modal-close" onclick="closeSheet()">&times;</button>
+          <h3 style="color:var(--gold-soft);margin-bottom:8px;">প্রোফাইল তৈরি / তথ্য সংশোধন</h3>
+          <p style="font-size:0.82rem;color:#d1d5db;margin-bottom:10px;">ডেভেলপার অ্যাপ্রুভ না করা পর্যন্ত নতুন প্রোফাইল শুধু আপনি ও ডেভেলপার দেখতে পাবেন।</p>
+          <input class="field" placeholder="নাম বা যে তথ্য সংশোধন করতে চান" />
+          <input class="field" placeholder="রোল / বিবরণ" />
+          <div class="btn-row">
+            <button class="btn-muted" onclick="closeSheet()">বাতিল</button>
+            <button class="btn-gold" onclick="alert('আবেদনটি পেন্ডিং অবস্থায় সংরক্ষিত হয়েছে (ডেভেলপার অ্যাপ্রুভাল প্রয়োজন)।'); closeSheet();">জমা দিন</button>
+          </div>
+        `;
+      } else if (type === 'report') {
+        box.innerHTML = `
+          <button class="modal-close" onclick="closeSheet()">&times;</button>
+          <h3 style="color:var(--gold-soft);margin-bottom:8px;">সমস্যা রিপোর্ট করুন</h3>
+          <p style="font-size:0.82rem;color:#d1d5db;margin-bottom:10px;">সমস্যা পেলে স্ক্রিনশট যুক্ত করে বিবরণ দিন।</p>
+          <input type="file" accept="image/*" class="field" />
+          <input class="field" placeholder="সমস্যার সংক্ষিপ্ত বিবরণ লিখুন" />
+          <div class="btn-row">
+            <button class="btn-muted" onclick="closeSheet()">বাতিল</button>
+            <button class="btn-gold" onclick="alert('আপনার রিপোর্ট ও স্ক্রিনশট গ্রহণ করা হয়েছে।'); closeSheet();">রিপোর্ট পাঠান</button>
+          </div>
+        `;
+      }
+      document.getElementById('sheetModal').classList.add('show');
+    }
+
+    function saveLogin() {
+      const val = document.getElementById('user-name-input')?.value.trim();
+      if (val) {
+        document.getElementById('login-label').textContent = val;
+      }
+      closeSheet();
+    }
+
+    function closeSheet() {
+      document.getElementById('sheetModal').classList.remove('show');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateLocalClock();
+      setInterval(updateLocalClock, 1000);
+      renderOwners();
+      loadSeason('2026');
+    });
+
+    updateLocalClock();
+    setInterval(updateLocalClock, 1000);
+    renderOwners();
+    loadSeason('2026');
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
