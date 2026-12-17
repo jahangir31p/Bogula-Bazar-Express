@@ -3,59 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>বোগলা বাজার এক্সপ্রেস — Design Preview</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#14532d" />
+  <title>বোগলা বাজার এক্সপ্রেস — Bogula Bazar Express</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-dark: #07110c;
       --surface-1: #0e1e15;
       --surface-2: #142b1e;
-      --green-main: #15803d;
-      --green-deep: #0f3d21;
+      --primary: #16a34a;
       --gold: #facc15;
       --gold-soft: #fef08a;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
-      --border-gold: rgba(250, 204, 21, 0.26);
+      --border-gold: rgba(250, 204, 21, 0.28);
       --border-soft: rgba(255, 255, 255, 0.08);
+      --danger: #ef4444;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
       background: radial-gradient(circle at top, #122a1c 0%, var(--bg-dark) 70%);
       color: var(--text-main);
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 16px 10px 32px;
-    }
-
-    .app-shell {
-      width: 100%;
-      max-width: 430px;
-      background: var(--bg-dark);
-      border: 1px solid var(--border-gold);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-      display: flex;
-      flex-direction: column;
-      min-height: 760px;
+      padding-bottom: 76px;
     }
 
     /* Header */
     .top-header {
       background: linear-gradient(135deg, #0d2e1a 0%, #14532d 100%);
       padding: 12px 14px;
-      border-bottom: 1px solid var(--border-gold);
+      border-bottom: 1.5px solid var(--border-gold);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
     }
 
     .brand-left {
@@ -66,8 +62,8 @@
     }
 
     .brand-logo {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       border: 2px solid var(--gold);
       background: var(--surface-1);
@@ -82,8 +78,7 @@
     }
 
     .brand-title {
-      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.96rem;
+      font-size: 1rem;
       font-weight: 700;
       color: #ffffff;
       line-height: 1.2;
@@ -93,7 +88,7 @@
     }
 
     .brand-address {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       color: var(--gold-soft);
       line-height: 1.25;
       margin-top: 2px;
@@ -103,7 +98,7 @@
     }
 
     .clock-pill {
-      background: rgba(7, 17, 12, 0.55);
+      background: rgba(7, 17, 12, 0.6);
       border: 1px solid rgba(250, 204, 21, 0.35);
       border-radius: 12px;
       padding: 6px 9px;
@@ -131,12 +126,56 @@
       line-height: 1.15;
     }
 
+    /* Ticker */
+    .ticker-wrap {
+      background-color: #040906;
+      border-bottom: 1px solid var(--border-soft);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 7px 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .ticker-label {
+      background-color: var(--danger);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      margin-left: 10px;
+      margin-right: 10px;
+      border-radius: 4px;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+
+    .ticker {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 24s linear infinite;
+      font-size: 0.85rem;
+      color: var(--gold-soft);
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Container */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 12px 14px 16px;
+    }
+
     /* Action Bar */
     .action-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      padding: 12px 14px 4px;
+      gap: 7px;
+      margin-bottom: 14px;
     }
 
     .mini-btn {
@@ -155,6 +194,7 @@
       cursor: pointer;
       text-decoration: none;
       transition: 0.2s ease;
+      font-family: inherit;
     }
 
     .mini-btn:hover {
@@ -171,7 +211,7 @@
       position: absolute;
       top: -5px;
       right: -3px;
-      background: #ef4444;
+      background: var(--danger);
       color: #ffffff;
       font-size: 0.62rem;
       font-weight: 700;
@@ -184,109 +224,141 @@
       padding: 0 4px;
     }
 
-    /* Content Area */
-    .content-area {
-      padding: 10px 14px 16px;
-      flex: 1;
-    }
-
-    .view-panel {
+    /* Sections */
+    .section {
       display: none;
+      animation: fadeIn 0.22s ease-in-out;
     }
 
-    .view-panel.active {
+    .section.active {
       display: block;
     }
 
-    /* Scoreboard Card (Home) */
-    .score-box {
-      background: linear-gradient(160deg, #122c1d 0%, #0b1811 100%);
-      border: 1px solid var(--border-gold);
-      border-radius: 18px;
-      padding: 14px;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
-      position: relative;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .score-box:hover {
+    .section-title {
+      font-size: 1.12rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    /* Clickable Scoreboard */
+    .score-card {
+      background: linear-gradient(150deg, #122c1d 0%, #0a1710 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .score-card.no-click {
+      cursor: default;
+    }
+
+    .score-card:not(.no-click):hover {
       transform: translateY(-1px);
       border-color: var(--gold);
     }
 
-    .score-top-row {
+    .score-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
-      font-size: 0.75rem;
+      margin-bottom: 8px;
     }
 
-    .live-pill {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.45);
+    .live-badge {
+      display: inline-block;
+      background-color: var(--danger);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
-      font-weight: 700;
+      animation: pulse 1.5s infinite;
     }
 
-    .tap-hint {
+    .detail-hint {
+      font-size: 0.74rem;
       color: var(--gold-soft);
-      font-size: 0.72rem;
     }
 
-    .teams-grid {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    .match-teams {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
+      margin: 8px 0;
       gap: 8px;
     }
 
-    .team-col h4 {
-      font-size: 0.85rem;
-      color: #ffffff;
-      margin-bottom: 3px;
+    .team-score h3 {
+      font-size: 1rem;
+      color: #fff;
     }
 
-    .team-runs {
+    .team-score .runs {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 800;
-      color: var(--gold);
-    }
-
-    .team-overs {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .vs-badge {
-      font-weight: 800;
-      font-size: 0.78rem;
       color: var(--gold-soft);
-      background: rgba(255,255,255,0.05);
-      padding: 6px 8px;
-      border-radius: 10px;
+      margin-top: 2px;
     }
 
-    /* Quick Utility Cards */
+    .team-score .overs {
+      font-size: 0.82rem;
+      color: #d1d5db;
+    }
+
+    .vs {
+      color: var(--gold-soft);
+      font-weight: 800;
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 5px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .match-status {
+      font-size: 0.82rem;
+      color: #86efac;
+      margin-top: 8px;
+      border-top: 1px dashed var(--border-soft);
+      padding-top: 8px;
+      text-align: center;
+    }
+
+    /* Home Utility Cards */
     .quick-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 12px;
+      margin-bottom: 14px;
     }
 
     .util-card {
       background: var(--surface-1);
       border: 1px solid var(--border-soft);
-      border-radius: 15px;
+      border-radius: 14px;
       padding: 12px;
       text-align: left;
       cursor: pointer;
       color: var(--text-main);
       transition: 0.2s ease;
+      font-family: inherit;
     }
 
     .util-card:hover {
@@ -308,15 +380,144 @@
       display: block;
     }
 
-    /* Detail Score View */
-    .detail-card {
+    /* Budget Summary */
+    .budget-box {
+      background-color: var(--surface-1);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .budget-item span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .budget-item strong {
+      font-size: 0.94rem;
+      color: var(--gold-soft);
+    }
+
+    /* Season Selector */
+    .season-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .season-btn {
+      background-color: var(--surface-1);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .season-btn.active {
+      background-color: var(--primary);
+      border-color: var(--gold);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* List Items */
+    .list-item {
+      background-color: var(--surface-1);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .list-item:hover {
+      background-color: var(--surface-2);
+      border-color: var(--border-gold);
+    }
+
+    .list-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      background-color: #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: var(--gold-soft);
+      flex-shrink: 0;
+    }
+
+    .item-name {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .item-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .item-tag {
+      font-size: 0.76rem;
+      color: var(--gold-soft);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Developer Card */
+    .dev-card {
+      background-color: var(--surface-1);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .dev-card h3 {
+      color: var(--gold-soft);
+      margin: 10px 0 4px;
+    }
+
+    .dev-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    /* Detail Card */
+    .detail-panel {
       background: var(--surface-1);
       border: 1px solid var(--border-gold);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 14px;
     }
 
-    .back-link {
+    .back-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -324,11 +525,12 @@
       color: var(--gold);
       border: 1px solid var(--border-gold);
       border-radius: 10px;
-      padding: 6px 11px;
-      font-size: 0.8rem;
+      padding: 6px 12px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       margin-bottom: 12px;
+      font-family: inherit;
     }
 
     .stat-row {
@@ -336,60 +538,133 @@
       justify-content: space-between;
       padding: 8px 0;
       border-bottom: 1px dashed var(--border-soft);
-      font-size: 0.84rem;
+      font-size: 0.86rem;
     }
 
     .stat-row:last-child { border-bottom: none; }
 
-    .notif-item {
-      background: var(--bg-dark);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 10px;
-      margin-bottom: 8px;
-      font-size: 0.8rem;
+    /* Footer */
+    .club-footer {
+      padding: 14px 10px 12px;
+      border-top: 1px solid var(--border-gold);
+      margin-top: 18px;
+      text-align: center;
     }
 
-    .notif-item strong {
+    .powered-badge {
+      display: inline-block;
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
       color: var(--gold-soft);
-      display: block;
-      margin-bottom: 2px;
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
     }
 
-    /* Modal / Drawer Sheet */
-    .sheet-backdrop {
-      display: none;
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: #06140c;
+      border-top: 1px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 7px 2px;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.7rem;
+      cursor: pointer;
+      gap: 2px;
+      font-family: inherit;
+    }
+
+    .nav-btn span.icon {
+      font-size: 1.15rem;
+    }
+
+    .nav-btn.active {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    /* Modals */
+    .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
       align-items: center;
       justify-content: center;
+      z-index: 200;
       padding: 16px;
-      z-index: 40;
     }
 
-    .sheet-backdrop.open { display: flex; }
+    .modal-overlay.show {
+      display: flex;
+    }
 
-    .sheet-box {
-      width: 100%;
+    .modal-box {
+      background-color: var(--surface-1);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
       max-width: 390px;
-      background: var(--surface-1);
-      border: 1px solid var(--border-gold);
-      border-radius: 18px;
-      padding: 16px;
+      width: 100%;
+      padding: 18px;
+      text-align: center;
+      position: relative;
     }
 
-    .sheet-box h3 {
-      font-size: 1rem;
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .modal-avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1f2937;
+      font-size: 1.5rem;
+      color: var(--gold-light);
+    }
+
+    .modal-details {
+      text-align: left;
+      margin-top: 12px;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .modal-details strong {
       color: var(--gold);
-      margin-bottom: 8px;
-    }
-
-    .sheet-box p {
-      font-size: 0.82rem;
-      color: #d1d5db;
-      margin-bottom: 12px;
-      line-height: 1.45;
     }
 
     .field {
@@ -399,7 +674,7 @@
       color: #fff;
       border-radius: 10px;
       padding: 9px 11px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       margin-bottom: 10px;
       font-family: inherit;
     }
@@ -408,6 +683,7 @@
       display: flex;
       gap: 8px;
       justify-content: flex-end;
+      margin-top: 6px;
     }
 
     .btn-gold {
@@ -419,6 +695,7 @@
       font-weight: 700;
       font-size: 0.82rem;
       cursor: pointer;
+      font-family: inherit;
     }
 
     .btn-muted {
@@ -429,73 +706,55 @@
       padding: 8px 12px;
       font-size: 0.82rem;
       cursor: pointer;
-    }
-
-    /* Footer */
-    .club-footer {
-      padding: 12px 14px 14px;
-      border-top: 1px solid var(--border-gold);
-      background: linear-gradient(180deg, rgba(14, 30, 21, 0.4) 0%, rgba(7, 17, 12, 0.95) 100%);
-      text-align: center;
-    }
-
-    .powered-badge {
-      display: inline-block;
-      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      color: var(--gold-soft);
-      background: rgba(250, 204, 21, 0.08);
-      border: 1px solid rgba(250, 204, 21, 0.28);
-      padding: 6px 14px;
-      border-radius: 999px;
-    }
-
-    /* Bottom Nav */
-    .bottom-nav {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: #09150e;
-      border-top: 1px solid var(--border-soft);
-    }
-
-    .nav-item {
-      padding: 10px 6px;
-      text-align: center;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      background: none;
-      border: none;
-      cursor: pointer;
       font-family: inherit;
     }
 
-    .nav-item.active {
-      color: var(--gold);
-      font-weight: 700;
-      background: rgba(250, 204, 21, 0.06);
+    .notif-item {
+      background: var(--bg-dark);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      text-align: left;
+      font-size: 0.82rem;
+    }
+
+    .notif-item strong {
+      color: var(--gold-soft);
+      display: block;
+      margin-bottom: 2px;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Header -->
-    <header class="top-header">
-      <div class="brand-left">
-        <img src="logo.png" alt="বোগলা বাজার এক্সপ্রেস লোগো" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-        <div class="brand-logo" style="display:none;">BBE</div>
-        <div style="min-width:0;">
-          <div class="brand-title">বোগলা বাজার এক্সপ্রেস</div>
-          <div class="brand-address">বগুলা বাজার,দোয়ারা বাজার,সুনামগঞ্জ</div>
-        </div>
+
+  <!-- Header -->
+  <header class="top-header">
+    <div class="brand-left">
+      <img src="logo.png" alt="বোগলা বাজার এক্সপ্রেস লোগো" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+      <div class="brand-logo" style="display:none;">BBE</div>
+      <div style="min-width:0;">
+        <div class="brand-title">বোগলা বাজার এক্সপ্রেস</div>
+        <div class="brand-address">বগুলা বাজার,দোয়ারা বাজার,সুনামগঞ্জ</div>
       </div>
-      <div class="clock-pill">
-        <div id="live-time" class="clock-time">--:--:--</div>
-        <div id="live-date" class="clock-date">--/--/----</div>
-        <div id="live-tz" class="clock-tz">Auto TZ</div>
-      </div>
-    </header>
+    </div>
+    <div class="clock-pill">
+      <div id="live-time" class="clock-time">--:--:--</div>
+      <div id="live-date" class="clock-date">--/--/----</div>
+      <div id="live-tz" class="clock-tz">Auto TZ</div>
+    </div>
+  </header>
+
+  <!-- Live Scrolling Ticker -->
+  <div class="ticker-wrap">
+    <span class="ticker-label">LIVE</span>
+    <div class="ticker">
+      বোগলাবাজার এক্সপ্রেসের অফিসিয়াল অ্যাপে সবাইকে স্বাগতম! | DPL ১৩ তম সিজনের জন‍্য আমরা প্রস্তুত। | আমাদের টিমের সাথে থাকার জন্য সকল সমর্থক ও শুভানুধ্যায়ীদের জানাই আন্তরিক শুভেচ্ছা ও ভালোবাসা!
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container">
 
     <!-- Facebook, Share, Notification, Login Strip -->
     <div class="action-strip">
@@ -518,206 +777,8 @@
       </button>
     </div>
 
-    <!-- Main Views -->
-    <main class="content-area">
-      <!-- Home View -->
-      <section id="view-home" class="view-panel active">
-        <div class="score-box" onclick="openView('score-detail')">
-          <div class="score-top-row">
-            <span class="live-pill">● LIVE SCORE</span>
-            <span class="tap-hint">বিস্তারিত দেখতে ক্লিক করুন ›</span>
-          </div>
-          <div class="teams-grid">
-            <div class="team-col">
-              <h4>বোগলা বাজার এক্সপ্রেস</h4>
-              <div class="team-runs">0/0</div>
-              <div class="team-overs">ওভার: 0.0</div>
-            </div>
-            <div class="vs-badge">VS</div>
-            <div class="team-col" style="text-align:right;">
-              <h4>প্রতিপক্ষ দল</h4>
-              <div class="team-runs" style="color:#d1d5db;">0/0</div>
-              <div class="team-overs">ওভার: 0.0</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="quick-grid">
-          <button class="util-card" type="button" onclick="openSheet('profile-req')">
-            <strong>+ প্রোফাইল / সংশোধন</strong>
-            <span>নতুন প্রোফাইল তৈরি বা ভুল তথ্য সংশোধনের আবেদন (অ্যাপ্রুভাল সাপেক্ষ)।</span>
-          </button>
-          <button class="util-card" type="button" onclick="openSheet('report')">
-            <strong>⚠ রিপোর্ট করুন</strong>
-            <span>সমস্যা পেলে স্ক্রিনশট যুক্ত করে রিপোর্ট পাঠান।</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- Score Detail View -->
-      <section id="view-score-detail" class="view-panel">
-        <button class="back-link" type="button" onclick="openView('home')">‹ হোমে ফিরে যান</button>
-        <div class="detail-card">
-          <h3 style="color:var(--gold);margin-bottom:8px;">ম্যাচের বিস্তারিত স্কোরকার্ড</h3>
-          <div class="stat-row"><span>ম্যাচ স্ট্যাটাস</span><span>লাইভ আপডেটের অপেক্ষায়</span></div>
-          <div class="stat-row"><span>বোগলা বাজার এক্সপ্রেস</span><span>0/0 (0.0 ওভার)</span></div>
-          <div class="stat-row"><span>প্রতিপক্ষ দল</span><span>0/0 (0.0 ওভার)</span></div>
-          <div class="stat-row"><span>অটো-সিঙ্ক</span><span>অ্যাডমিন আপডেট করলে স্বয়ংক্রিয় আপডেট হবে</span></div>
-        </div>
-      </section>
-
-      <!-- Other Tabs (Owner, Players, Developer) -->
-      <section id="view-owners" class="view-panel">
-        <div class="detail-card">
-          <h3 style="color:var(--gold);margin-bottom:6px;">টিম মালিক</h3>
-          <p style="font-size:0.82rem;color:#d1d5db;">মালিকদের প্রোফাইল ও তথ্য এই ট্যাবে দেখানো হবে (হোম স্ক্রিন থেকে সরানো হয়েছে)।</p>
-        </div>
-      </section>
-
-      <section id="view-players" class="view-panel">
-        <div class="detail-card">
-          <h3 style="color:var(--gold);margin-bottom:6px;">খেলোয়াড় লিস্ট</h3>
-          <p style="font-size:0.82rem;color:#d1d5db;">অ্যাপ্রুভড খেলোয়াড়দের তালিকা এই ট্যাবে দেখানো হবে। পেন্ডিং প্রোফাইল শুধু ডেভেলপার ও ক্রিয়েটর দেখতে পাবেন।</p>
-        </div>
-      </section>
-
-      <section id="view-developer" class="view-panel">
-        <div class="detail-card">
-          <h3 style="color:var(--gold);margin-bottom:6px;">ডেভেলপার</h3>
-          <p style="font-size:0.82rem;color:#d1d5db;">মোঃ জাহাঙ্গীর আলম — মিডিয়া ম্যানেজার ও অ্যাপ ডেভেলপার।</p>
-        </div>
-      </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="club-footer">
-      <div class="powered-badge">@Powered by Bogula Bazar Express</div>
-    </footer>
-
-    <!-- Bottom Navigation -->
-    <nav class="bottom-nav">
-      <button class="nav-item active" data-target="home" onclick="openView('home')">হোম</button>
-      <button class="nav-item" data-target="owners" onclick="openView('owners')">টিম মালিক</button>
-      <button class="nav-item" data-target="players" onclick="openView('players')">খেলোয়াড়</button>
-      <button class="nav-item" data-target="developer" onclick="openView('developer')">ডেভেলপার</button>
-    </nav>
-  </div>
-
-  <!-- Modal Sheet -->
-  <div id="sheet-backdrop" class="sheet-backdrop">
-    <div id="sheet-content" class="sheet-box"></div>
-  </div>
-
-  <script>
-    function updateLocalClock() {
-      const now = new Date();
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
-      const day = String(now.getDate()).padStart(2, '0');
-      const month = String(now.getMonth() + 1).padStart(2, '0');
-      const year = now.getFullYear();
-
-      let h = now.getHours();
-      const m = String(now.getMinutes()).padStart(2, '0');
-      const s = String(now.getSeconds()).padStart(2, '0');
-      const ampm = h >= 12 ? 'PM' : 'AM';
-      h = h % 12 || 12;
-
-      document.getElementById('live-time').textContent = `${String(h).padStart(2, '0')}:${m}:${s} ${ampm}`;
-      document.getElementById('live-date').textContent = `${day}/${month}/${year}`;
-      document.getElementById('live-tz').textContent = tz;
-    }
-    updateLocalClock();
-    setInterval(updateLocalClock, 1000);
-
-    function openView(viewName) {
-      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
-      const target = document.getElementById(`view-${viewName}`);
-      if (target) target.classList.add('active');
-
-      document.querySelectorAll('.nav-item').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.target === viewName);
-      });
-    }
-
-    function shareApp() {
-      const shareData = {
-        title: 'বোগলা বাজার এক্সপ্রেস',
-        text: 'বোগলা বাজার এক্সপ্রেস অফিসিয়াল টিম অ্যাপ দেখুন:',
-        url: window.location.href
-      };
-      if (navigator.share) {
-        navigator.share(shareData).catch(() => {});
-      } else {
-        alert('শেয়ার লিংক: ' + window.location.href);
-      }
-    }
-
-    function openSheet(type) {
-      const box = document.getElementById('sheet-content');
-      if (type === 'notifications') {
-        const badge = document.getElementById('notif-badge');
-        if (badge) badge.style.display = 'none';
-        box.innerHTML = `
-          <h3>নোটিফিকেশন</h3>
-          <div class="notif-item">
-            <strong>প্রোফাইল অ্যাপ্রুভাল আপডেট</strong>
-            নতুন প্রোফাইল বা তথ্য সংশোধনের আবেদন ডেভেলপার অ্যাপ্রুভ করলে সবার তালিকায় প্রকাশ পাবে।
-          </div>
-          <div class="notif-item">
-            <strong>লাইভ স্কোর ও রিপোর্ট সতর্কতা</strong>
-            লাইভ ম্যাচ স্কোর আপডেট বা নতুন সমস্যা রিপোর্ট এলে এখানে নোটিফিকেশন দেখাবে।
-          </div>
-          <div class="btn-row">
-            <button class="btn-gold" onclick="closeSheet()">ঠিক আছে</button>
-          </div>
-        `;
-      } else if (type === 'login') {
-        box.innerHTML = `
-          <h3>অ্যাকাউন্ট লগইন</h3>
-          <p>আপনার নাম বা রোল দিয়ে লগইন করুন। ডেভেলপার/অ্যাডমিন পেন্ডিং প্রোফাইল অ্যাপ্রুভ ও লাইভ স্কোর আপডেট করতে পারবেন।</p>
-          <input class="field" id="user-name-input" placeholder="আপনার নাম লিখুন" />
-          <div class="btn-row">
-            <button class="btn-muted" onclick="closeSheet()">বন্ধ করুন</button>
-            <button class="btn-gold" onclick="saveLogin()">লগইন</button>
-          </div>
-        `;
-      } else if (type === 'profile-req') {
-        box.innerHTML = `
-          <h3>প্রোফাইল তৈরি / তথ্য সংশোধন</h3>
-          <p>নতুন প্রোফাইল সাবমিট করলে ডেভেলপার অ্যাপ্রুভ না করা পর্যন্ত সেটি শুধু আপনি এবং ডেভেলপার দেখতে পাবেন।</p>
-          <input class="field" placeholder="নাম বা যে তথ্য সংশোধন করতে চান" />
-          <input class="field" placeholder="রোল / বিবরণ" />
-          <div class="btn-row">
-            <button class="btn-muted" onclick="closeSheet()">বাতিল</button>
-            <button class="btn-gold" onclick="alert('আবেদনটি পেন্ডিং অবস্থায় সংরক্ষিত হয়েছে (ডেভেলপার অ্যাপ্রুভাল প্রয়োজন)।'); closeSheet();">জমা দিন</button>
-          </div>
-        `;
-      } else if (type === 'report') {
-        box.innerHTML = `
-          <h3>সমস্যা রিপোর্ট করুন</h3>
-          <p>অ্যাপে কোনো সমস্যা পেলে স্ক্রিনশট যুক্ত করে বিবরণ দিন।</p>
-          <input type="file" accept="image/*" class="field" />
-          <input class="field" placeholder="সমস্যার সংক্ষিপ্ত বিবরণ লিখুন" />
-          <div class="btn-row">
-            <button class="btn-muted" onclick="closeSheet()">বাতিল</button>
-            <button class="btn-gold" onclick="alert('আপনার রিপোর্ট ও স্ক্রিনশট গ্রহণ করা হয়েছে।'); closeSheet();">রিপোর্ট পাঠান</button>
-          </div>
-        `;
-      }
-      document.getElementById('sheet-backdrop').classList.add('open');
-    }
-
-    function saveLogin() {
-      const val = document.getElementById('user-name-input')?.value.trim();
-      if (val) {
-        document.getElementById('login-label').textContent = val;
-      }
-      closeSheet();
-    }
-
-    function closeSheet() {
-      document.getElementById('sheet-backdrop').classList.remove('open');
-    }
-  </script>
-</body>
-</html>
+    <!-- Home Section (Owners, Players List & Developer removed from Home as requested) -->
+    <section id="home" class="section active">
+      <div class="score-card" onclick="switchTab('score-detail')">
+        <div class="score-top">
+          
