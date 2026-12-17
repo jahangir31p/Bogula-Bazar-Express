@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bbe-app-v11';
+const CACHE_NAME = 'bbe-app-v12';
 const ASSETS = [
   './',
   './index.html',
