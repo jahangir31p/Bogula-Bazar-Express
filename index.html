@@ -1,818 +1,722 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#14532d">
-  <title>Bogula Bazar Express-BBE </title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="logo.png">
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বোগলা বাজার এক্সপ্রেস — Design Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #09120d;
-      --bg-card: #122119;
-      --bg-card-hover: #182d22;
-      --primary: #16a34a;
-      --gold: #eab308;
-      --gold-light: #fef08a;
+      --bg-dark: #07110c;
+      --surface-1: #0e1e15;
+      --surface-2: #142b1e;
+      --green-main: #15803d;
+      --green-deep: #0f3d21;
+      --gold: #facc15;
+      --gold-soft: #fef08a;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
-      --border: #243b2e;
-      --danger: #ef4444;
+      --border-gold: rgba(250, 204, 21, 0.26);
+      --border-soft: rgba(255, 255, 255, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Hind Siliguri', sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: var(--bg-dark);
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #122a1c 0%, var(--bg-dark) 70%);
       color: var(--text-main);
-      padding-bottom: 80px;
       min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px 10px 32px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      min-height: 760px;
     }
 
     /* Header */
-    .header {
-      background: linear-gradient(135deg, #062815 0%, #0d3b20 100%);
-      padding: 14px 16px;
+    .top-header {
+      background: linear-gradient(135deg, #0d2e1a 0%, #14532d 100%);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-gold);
       display: flex;
       align-items: center;
-      gap: 12px;
-      border-bottom: 2px solid var(--gold);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .logo-img {
-      width: 50px;
-      height: 50px;
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      object-fit: cover;
       border: 2px solid var(--gold);
-      background-color: #000;
+      background: var(--surface-1);
+      object-fit: cover;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 0.85rem;
+    }
+
+    .brand-title {
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-address {
+      font-size: 0.68rem;
+      color: var(--gold-soft);
+      line-height: 1.25;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .clock-pill {
+      background: rgba(7, 17, 12, 0.55);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 12px;
+      padding: 6px 9px;
+      text-align: right;
       flex-shrink: 0;
     }
 
-    .header-text h1 {
-      font-size: 1.2rem;
-      color: var(--gold-light);
+    .clock-time {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
       line-height: 1.2;
     }
 
-    .header-text p {
-      font-size: 0.82rem;
-      color: #d1d5db;
+    .clock-date {
+      font-size: 0.68rem;
+      color: #e5e7eb;
+      line-height: 1.2;
     }
 
-    /* Ticker */
-    .ticker-wrap {
-      background-color: #000;
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-      white-space: nowrap;
-      padding: 8px 0;
-      display: flex;
-      align-items: center;
-    }
-
-    .ticker-label {
-      background-color: var(--danger);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      margin-left: 10px;
-      margin-right: 10px;
-      border-radius: 4px;
-      z-index: 2;
-      flex-shrink: 0;
-    }
-
-    .ticker {
-      display: inline-block;
-      padding-left: 100%;
-      animation: marquee 24s linear infinite;
-      font-size: 0.9rem;
-      color: var(--gold-light);
-    }
-
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-100%); }
-    }
-
-    /* Container & Sections */
-    .container {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    .section {
-      display: none;
-      animation: fadeIn 0.25s ease-in-out;
-    }
-
-    .section.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .section-title {
-      font-size: 1.15rem;
-      color: var(--gold);
-      margin-bottom: 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* Live Score Card */
-    .score-card {
-      background: linear-gradient(145deg, #12281c, #0a1710);
-      border: 1px solid var(--gold);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 18px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-    }
-
-    .live-badge {
-      display: inline-block;
-      background-color: var(--danger);
-      color: white;
-      font-size: 0.7rem;
-      font-weight: bold;
-      padding: 2px 8px;
-      border-radius: 20px;
-      margin-bottom: 8px;
-      animation: pulse 1.5s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.6; }
-    }
-
-    .match-teams {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 8px 0;
-      gap: 8px;
-    }
-
-    .team-score h3 {
-      font-size: 1.05rem;
-      color: #fff;
-    }
-
-    .team-score .runs {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--gold-light);
-      margin-top: 2px;
-    }
-
-    .team-score .overs {
-      font-size: 0.85rem;
-      color: #d1d5db;
-      font-weight: 500;
-    }
-
-    .vs {
-      color: var(--text-muted);
-      font-weight: bold;
-      font-size: 0.9rem;
-      flex-shrink: 0;
-    }
-
-    .match-status {
-      font-size: 0.85rem;
+    .clock-tz {
+      font-size: 0.6rem;
       color: #86efac;
-      margin-top: 8px;
-      border-top: 1px dashed var(--border);
-      padding-top: 8px;
-      text-align: center;
+      line-height: 1.15;
     }
 
-    /* Home Menu Grid */
-    .menu-grid {
+    /* Action Bar */
+    .action-strip {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 12px 14px 4px;
     }
 
-    .menu-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
+    .mini-btn {
+      position: relative;
+      background: var(--surface-1);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
       border-radius: 12px;
-      padding: 18px 12px;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .menu-card:hover, .menu-card:active {
-      background-color: var(--bg-card-hover);
-      border-color: var(--gold);
-    }
-
-    .menu-icon {
-      font-size: 1.8rem;
-      margin-bottom: 6px;
-    }
-
-    .menu-card h4 {
-      font-size: 1rem;
-      color: var(--text-main);
-    }
-
-    .menu-card p {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    /* Budget Summary */
-    .budget-box {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      text-align: center;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .budget-item span {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    .budget-item strong {
-      font-size: 0.95rem;
-      color: var(--gold-light);
-    }
-
-    /* Season Selector */
-    .season-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .season-btn {
-      background-color: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .season-btn.active {
-      background-color: var(--primary);
-      border-color: var(--gold);
-      color: #fff;
+      padding: 8px 6px;
+      font-size: 0.74rem;
       font-weight: 600;
-    }
-
-    /* List Items (Owners & Players) */
-    .list-item {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .list-item:hover {
-      background-color: var(--bg-card-hover);
-      border-color: var(--gold);
-    }
-
-    .avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--primary);
-      background-color: #1f2937;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: bold;
-      color: var(--gold-light);
-      flex-shrink: 0;
-    }
-
-    .item-name {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .item-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* Developer Card */
-    .dev-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
-    }
-
-    .dev-card h3 {
-      color: var(--gold-light);
-      margin: 10px 0 4px;
-    }
-
-    .dev-card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    /* Footer */
-    .footer {
-      text-align: center;
-      padding: 18px 10px 10px;
-      font-size: 0.85rem;
-      color: var(--gold);
-      font-weight: 500;
-      border-top: 1px solid var(--border);
-      margin-top: 20px;
-    }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background-color: #06140c;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 0;
-      z-index: 100;
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      font-size: 0.72rem;
+      gap: 4px;
       cursor: pointer;
-      gap: 2px;
+      text-decoration: none;
+      transition: 0.2s ease;
     }
 
-    .nav-btn span.icon {
-      font-size: 1.2rem;
+    .mini-btn:hover {
+      border-color: var(--border-gold);
+      background: var(--surface-2);
     }
 
-    .nav-btn.active {
-      color: var(--gold-light);
-      font-weight: 600;
+    .mini-btn.fb {
+      border-color: rgba(59, 130, 246, 0.45);
+      color: #93c5fd;
     }
 
-    /* Modal for Details */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.75);
+    .badge-dot {
+      position: absolute;
+      top: -5px;
+      right: -3px;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 0.62rem;
+      font-weight: 700;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    /* Content Area */
+    .content-area {
+      padding: 10px 14px 16px;
+      flex: 1;
+    }
+
+    .view-panel {
       display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 200;
-      padding: 16px;
     }
 
-    .modal-overlay.show {
-      display: flex;
+    .view-panel.active {
+      display: block;
     }
 
-    .modal-box {
-      background-color: var(--bg-card);
-      border: 1px solid var(--gold);
-      border-radius: 14px;
-      max-width: 380px;
-      width: 100%;
-      padding: 20px;
-      text-align: center;
+    /* Scoreboard Card (Home) */
+    .score-box {
+      background: linear-gradient(160deg, #122c1d 0%, #0b1811 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
       position: relative;
     }
 
-    .modal-close {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      background: none;
-      border: none;
+    .score-box:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold);
+    }
+
+    .score-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.75rem;
+    }
+
+    .live-pill {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .tap-hint {
+      color: var(--gold-soft);
+      font-size: 0.72rem;
+    }
+
+    .teams-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .team-col h4 {
+      font-size: 0.85rem;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .team-runs {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .team-overs {
+      font-size: 0.75rem;
       color: var(--text-muted);
-      font-size: 1.4rem;
+    }
+
+    .vs-badge {
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: var(--gold-soft);
+      background: rgba(255,255,255,0.05);
+      padding: 6px 8px;
+      border-radius: 10px;
+    }
+
+    /* Quick Utility Cards */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .util-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: 0.2s ease;
+    }
+
+    .util-card:hover {
+      border-color: var(--border-gold);
+      background: var(--surface-2);
+    }
+
+    .util-card strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--gold-soft);
+      margin-bottom: 3px;
+    }
+
+    .util-card span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+      display: block;
+    }
+
+    /* Detail Score View */
+    .detail-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(250, 204, 21, 0.12);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border-soft);
+      font-size: 0.84rem;
+    }
+
+    .stat-row:last-child { border-bottom: none; }
+
+    .notif-item {
+      background: var(--bg-dark);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+
+    .notif-item strong {
+      color: var(--gold-soft);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Modal / Drawer Sheet */
+    .sheet-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 40;
+    }
+
+    .sheet-backdrop.open { display: flex; }
+
+    .sheet-box {
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .sheet-box h3 {
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .sheet-box p {
+      font-size: 0.82rem;
+      color: #d1d5db;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .field {
+      width: 100%;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-soft);
+      color: #fff;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #09120d;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.82rem;
       cursor: pointer;
     }
 
-    .modal-avatar {
-      width: 85px;
-      height: 85px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--gold);
-      margin: 0 auto 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #1f2937;
-      font-size: 1.5rem;
-      color: var(--gold-light);
+    .btn-muted {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      cursor: pointer;
     }
 
-    .modal-details {
-      text-align: left;
-      margin-top: 12px;
-      background: rgba(0,0,0,0.25);
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      line-height: 1.6;
+    /* Footer */
+    .club-footer {
+      padding: 12px 14px 14px;
+      border-top: 1px solid var(--border-gold);
+      background: linear-gradient(180deg, rgba(14, 30, 21, 0.4) 0%, rgba(7, 17, 12, 0.95) 100%);
+      text-align: center;
     }
 
-    .modal-details strong {
+    .powered-badge {
+      display: inline-block;
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--gold-soft);
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #09150e;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .nav-item {
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .nav-item.active {
       color: var(--gold);
+      font-weight: 700;
+      background: rgba(250, 204, 21, 0.06);
     }
   </style>
 </head>
 <body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="top-header">
+      <div class="brand-left">
+        <img src="logo.png" alt="বোগলা বাজার এক্সপ্রেস লোগো" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="brand-logo" style="display:none;">BBE</div>
+        <div style="min-width:0;">
+          <div class="brand-title">বোগলা বাজার এক্সপ্রেস</div>
+          <div class="brand-address">বগুলা বাজার,দোয়ারা বাজার,সুনামগঞ্জ</div>
+        </div>
+      </div>
+      <div class="clock-pill">
+        <div id="live-time" class="clock-time">--:--:--</div>
+        <div id="live-date" class="clock-date">--/--/----</div>
+        <div id="live-tz" class="clock-tz">Auto TZ</div>
+      </div>
+    </header>
 
-  <!-- Header -->
-  <header class="header">
-    <img src="logo.png" alt="BBE Logo" class="logo-img" onerror="this.style.display='none'">
-    <div class="header-text">
-      <h1>Bogula Bazar Express</h1>
-      <p>বোগলা বাজার,দোয়ারা বাজার,সুনামগঞ্জ।</p>
+    <!-- Facebook, Share, Notification, Login Strip -->
+    <div class="action-strip">
+      <a class="mini-btn fb" href="https://www.facebook.com/bogulabazarexpress" target="_blank" rel="noopener noreferrer">
+        <span>f</span>
+        <span>ফেসবুক</span>
+      </a>
+      <button class="mini-btn" type="button" onclick="shareApp()">
+        <span>↗</span>
+        <span>শেয়ার</span>
+      </button>
+      <button class="mini-btn" type="button" onclick="openSheet('notifications')">
+        <span>🔔</span>
+        <span>নোটিফিকেশন</span>
+        <span id="notif-badge" class="badge-dot">2</span>
+      </button>
+      <button class="mini-btn" type="button" onclick="openSheet('login')">
+        <span>🔐</span>
+        <span id="login-label">লগইন</span>
+      </button>
     </div>
-  </header>
 
-  <!-- Live Scrolling Ticker -->
-  <div class="ticker-wrap">
-    <span class="ticker-label">LIVE</span>
-    <div class="ticker">
-      বোগলাবাজার এক্সপ্রেসের অফিসিয়াল অ্যাপে সবাইকে স্বাগতম! | DPL ১৩ তম সিজনের জন‍্য আমরা প্রস্তুত। | আমাদের টিমের সাথে থাকার জন্য সকল সমর্থক ও শুভানুধ্যায়ীদের জানাই আন্তরিক শুভেচ্ছা ও ভালোবাসা!
-    </div>
-  </div>
-
-  <!-- Main Content -->
-  <main class="container">
-
-    <!-- Home Section -->
-    <section id="home" class="section active">
-      <div class="score-card">
-        <span class="live-badge">● লাইভ স্কোর</span>
-        <div class="match-teams">
-          <div class="team-score">
-            <h3>বোগলাবাজার এক্সপ্রেস</h3>
-            <div class="runs">0/0</div>
-            <div class="overs">ওভার 0.0</div>
+    <!-- Main Views -->
+    <main class="content-area">
+      <!-- Home View -->
+      <section id="view-home" class="view-panel active">
+        <div class="score-box" onclick="openView('score-detail')">
+          <div class="score-top-row">
+            <span class="live-pill">● LIVE SCORE</span>
+            <span class="tap-hint">বিস্তারিত দেখতে ক্লিক করুন ›</span>
           </div>
-          <div class="vs">VS</div>
-          <div class="team-score" style="text-align:right;">
-            <h3>প্রতিপক্ষ দল</h3>
-            <div class="runs" style="color:#d1d5db;">0/0</div>
-            <div class="overs">ওভার 0.0</div>
+          <div class="teams-grid">
+            <div class="team-col">
+              <h4>বোগলা বাজার এক্সপ্রেস</h4>
+              <div class="team-runs">0/0</div>
+              <div class="team-overs">ওভার: 0.0</div>
+            </div>
+            <div class="vs-badge">VS</div>
+            <div class="team-col" style="text-align:right;">
+              <h4>প্রতিপক্ষ দল</h4>
+              <div class="team-runs" style="color:#d1d5db;">0/0</div>
+              <div class="team-overs">ওভার: 0.0</div>
+            </div>
           </div>
         </div>
-        <div class="match-status">
-          DPL ১৩ তম সিজনের ম্যাচ আপডেট শীঘ্রই শুরু হবে।
-        </div>
-      </div>
 
-      <div class="menu-grid">
-        <div class="menu-card" onclick="switchTab('owners')">
-          <div class="menu-icon">👔</div>
-          <h4>টিম মালিক</h4>
-          <p>মালিকদের তালিকা ও পরিচিতি</p>
+        <div class="quick-grid">
+          <button class="util-card" type="button" onclick="openSheet('profile-req')">
+            <strong>+ প্রোফাইল / সংশোধন</strong>
+            <span>নতুন প্রোফাইল তৈরি বা ভুল তথ্য সংশোধনের আবেদন (অ্যাপ্রুভাল সাপেক্ষ)।</span>
+          </button>
+          <button class="util-card" type="button" onclick="openSheet('report')">
+            <strong>⚠ রিপোর্ট করুন</strong>
+            <span>সমস্যা পেলে স্ক্রিনশট যুক্ত করে রিপোর্ট পাঠান।</span>
+          </button>
         </div>
-        <div class="menu-card" onclick="switchTab('players')">
-          <div class="menu-icon">🏏</div>
-          <h4>খেলোয়াড়দের লিস্ট</h4>
-          <p>সিজন ২০২৬ ও বাজেট হিসাব</p>
-        </div>
-        <div class="menu-card" onclick="switchTab('scores')">
-          <div class="menu-icon">📊</div>
-          <h4>লাইভ স্কোর</h4>
-          <p>ম্যাচের সর্বশেষ আপডেট</p>
-        </div>
-        <div class="menu-card" onclick="switchTab('developer')">
-          <div class="menu-icon">💻</div>
-          <h4>ডেভেলপার</h4>
-          <p>অ্যাপ নির্মাতার পরিচিতি</p>
-        </div>
-      </div>
+      </section>
 
-      <div class="budget-box">
-        <div class="budget-item">
-          <span>মোট বাজেট</span>
-          <strong>৳250,000</strong>
+      <!-- Score Detail View -->
+      <section id="view-score-detail" class="view-panel">
+        <button class="back-link" type="button" onclick="openView('home')">‹ হোমে ফিরে যান</button>
+        <div class="detail-card">
+          <h3 style="color:var(--gold);margin-bottom:8px;">ম্যাচের বিস্তারিত স্কোরকার্ড</h3>
+          <div class="stat-row"><span>ম্যাচ স্ট্যাটাস</span><span>লাইভ আপডেটের অপেক্ষায়</span></div>
+          <div class="stat-row"><span>বোগলা বাজার এক্সপ্রেস</span><span>0/0 (0.0 ওভার)</span></div>
+          <div class="stat-row"><span>প্রতিপক্ষ দল</span><span>0/0 (0.0 ওভার)</span></div>
+          <div class="stat-row"><span>অটো-সিঙ্ক</span><span>অ্যাডমিন আপডেট করলে স্বয়ংক্রিয় আপডেট হবে</span></div>
         </div>
-        <div class="budget-item">
-          <span>মোট খরচ (১৩ জন)</span>
-          <strong>৳249,000</strong>
-        </div>
-        <div class="budget-item">
-          <span>অবশিষ্ট (0 স্লট)</span>
-          <strong style="color:#4ade80;">৳1,000</strong>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Owners Section -->
-    <section id="owners" class="section">
-      <h2 class="section-title">টিম মালিক লিস্ট</h2>
-      <div id="owners-list"></div>
-    </section>
+      <!-- Other Tabs (Owner, Players, Developer) -->
+      <section id="view-owners" class="view-panel">
+        <div class="detail-card">
+          <h3 style="color:var(--gold);margin-bottom:6px;">টিম মালিক</h3>
+          <p style="font-size:0.82rem;color:#d1d5db;">মালিকদের প্রোফাইল ও তথ্য এই ট্যাবে দেখানো হবে (হোম স্ক্রিন থেকে সরানো হয়েছে)।</p>
+        </div>
+      </section>
 
-    <!-- Players Section -->
-    <section id="players" class="section">
-      <h2 class="section-title">খেলোয়াড়দের লিস্ট</h2>
-      <div class="season-bar">
-        <button class="season-btn active" onclick="loadSeason('2026', this)">সিজন ২০২৬</button>
-        <button class="season-btn" onclick="loadSeason('2024', this)">সিজন ২০২৪</button>
-      </div>
-      <div class="budget-box" id="season-budget">
-        <div class="budget-item">
-          <span>মোট বাজেট</span>
-          <strong>৳250,000</strong>
+      <section id="view-players" class="view-panel">
+        <div class="detail-card">
+          <h3 style="color:var(--gold);margin-bottom:6px;">খেলোয়াড় লিস্ট</h3>
+          <p style="font-size:0.82rem;color:#d1d5db;">অ্যাপ্রুভড খেলোয়াড়দের তালিকা এই ট্যাবে দেখানো হবে। পেন্ডিং প্রোফাইল শুধু ডেভেলপার ও ক্রিয়েটর দেখতে পাবেন।</p>
         </div>
-        <div class="budget-item">
-          <span>মোট খরচ</span>
-          <strong>৳249,000</strong>
-        </div>
-        <div class="budget-item">
-          <span>অবশিষ্ট</span>
-          <strong style="color:#4ade80;">৳1,000</strong>
-        </div>
-      </div>
-      <div id="players-list"></div>
-    </section>
+      </section>
 
-    <!-- Live Score Section -->
-    <section id="scores" class="section">
-      <h2 class="section-title">খেলার লাইভ স্কোর</h2>
-      <div class="score-card">
-        <span class="live-badge">● চলমান ম্যাচ</span>
-        <div class="match-teams">
-          <div class="team-score">
-            <h3>বোগলাবাজার এক্সপ্রেস</h3>
-            <div class="runs">0/0</div>
-            <div class="overs">ওভার 0.0</div>
-          </div>
-          <div class="vs">VS</div>
-          <div class="team-score" style="text-align:right;">
-            <h3>প্রতিপক্ষ দল</h3>
-            <div class="runs" style="color:#d1d5db;">0/0</div>
-            <div class="overs">ওভার 0.0</div>
-          </div>
+      <section id="view-developer" class="view-panel">
+        <div class="detail-card">
+          <h3 style="color:var(--gold);margin-bottom:6px;">ডেভেলপার</h3>
+          <p style="font-size:0.82rem;color:#d1d5db;">মোঃ জাহাঙ্গীর আলম — মিডিয়া ম্যানেজার ও অ্যাপ ডেভেলপার।</p>
         </div>
-        <div class="match-status">
-          ম্যাচ শুরু হলে লাইভ রান, উইকেট ও ওভার এখান থেকে আপডেট করা হবে।
-        </div>
-      </div>
-      <div class="list-item" style="cursor:default;">
-        <div>
-          <div class="item-name">পরবর্তী ম্যাচ আপডেট</div>
-          <div class="item-sub">DPL ১৩ তম সিজনের সময়সূচি ও লাইভ স্কোর এখান থেকেই আপডেট করা যাবে।</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Developer Section -->
-    <section id="developer" class="section">
-      <h2 class="section-title">ডেভেলপার পরিচিতি</h2>
-      <div class="dev-card">
-                <img src="Jahangir.png" alt="মোঃ জাহাঙ্গীর আলম" class="modal-avatar" style="margin:0 auto 10px;" onerror="this.style.display='none'">
-        <h3>মোঃ জাহাঙ্গীর আলম</h3>
-        <p style="color:#4ade80;font-weight:600;">মিডিয়া ম্যানেজার ও অ্যাপ ডেভেলপার</p>
-        <p>বোগলাবাজার এক্সপ্রেস (BBE) — বোগলা বাজার, দোয়ারা বাজার, সুনামগঞ্জ।</p>
-        <p style="margin-top:10px;font-size:0.85rem;color:#d1d5db;">
-          বোগলাবাজার এক্সপ্রেসের ডিজিটাল ব্র্যান্ডিং, গ্রাফিক্স এবং অফিসিয়াল ওয়েব অ্যাপটি তৈরি ও পরিচালনা করছেন মোঃ জাহাঙ্গীর আলম।
-        </p>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="footer">
-      @powered by Bogula bazar express-2026
+    <footer class="club-footer">
+      <div class="powered-badge">@Powered by Bogula Bazar Express</div>
     </footer>
-  </main>
 
-  <!-- Details Modal -->
-  <div class="modal-overlay" id="detailModal" onclick="closeModal(event)">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <button class="modal-close" onclick="closeModal()">&times;</button>
-      <div id="modal-avatar-wrap"></div>
-      <h3 id="modal-name" style="color:var(--gold-light);font-size:1.2rem;"></h3>
-      <p id="modal-role" style="color:#4ade80;font-size:0.88rem;"></p>
-      <div class="modal-details" id="modal-body"></div>
-    </div>
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-target="home" onclick="openView('home')">হোম</button>
+      <button class="nav-item" data-target="owners" onclick="openView('owners')">টিম মালিক</button>
+      <button class="nav-item" data-target="players" onclick="openView('players')">খেলোয়াড়</button>
+      <button class="nav-item" data-target="developer" onclick="openView('developer')">ডেভেলপার</button>
+    </nav>
   </div>
 
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
-      <span class="icon">🏠</span>
-      <span>হোম</span>
-    </button>
-    <button class="nav-btn" data-tab="owners" onclick="switchTab('owners')">
-      <span class="icon">👔</span>
-      <span>টিম মালিক</span>
-    </button>
-    <button class="nav-btn" data-tab="players" onclick="switchTab('players')">
-      <span class="icon">🏏</span>
-      <span>খেলোয়াড়</span>
-    </button>
-    <button class="nav-btn" data-tab="scores" onclick="switchTab('scores')">
-      <span class="icon">📊</span>
-      <span>স্কোর</span>
-    </button>
-    <button class="nav-btn" data-tab="developer" onclick="switchTab('developer')">
-      <span class="icon">💻</span>
-      <span>ডেভেলপার</span>
-    </button>
-  </nav>
+  <!-- Modal Sheet -->
+  <div id="sheet-backdrop" class="sheet-backdrop">
+    <div id="sheet-content" class="sheet-box"></div>
+  </div>
 
   <script>
-    // ১. টিম মালিকদের ডেটা
-    const ownersData = [
-      {
-        name: "রেহান উদ্দিন তুহিন",
-        role: "প্রধান স্বত্বাধিকারী",
-        photo: "Rehan.png",
-        phone: "আপডেট করা হবে",
-        address: "বোগলা বাজার, দোয়ারা বাজার, সুনামগঞ্জ।",
-        bio: "বোগলাবাজার এক্সপ্রেসের অন্যতম প্রধান পৃষ্ঠপোষক ও সংগঠক।"
-      },
-      {
-        name: "মোস্তফা",
-        role: "স্বত্বাধিকারী",
-        photo: "Mustafa.png",
-        phone: "আপডেট করা হবে",
-        address: "বোগলা বাজার, দোয়ারা বাজার, সুনামগঞ্জ।",
-        bio: "দলের সাফল্য ও উন্নয়নে নিয়মিত কাজ করে যাচ্ছেন।"
-      },
-      {
-        name: "আজিজুল হক সুমন",
-        role: "প্রধান স্বত্বাধিকারী",
-        photo: "Sumon.png",
-        phone: "আপডেট করা হবে",
-        address: "বোগলা বাজার, দোয়ারা বাজার, সুনামগঞ্জ।",
-        bio: "বোগলাবাজার এক্সপ্রেসের অন্যতম প্রধান পৃষ্ঠপোষক ও সংগঠক।"
-      }
-    ];
+    function updateLocalClock() {
+      const now = new Date();
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
+      const day = String(now.getDate()).padStart(2, '0');
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const year = now.getFullYear();
 
-    // ২. সিজন অনুযায়ী খেলোয়াড়দের ডেটা
-    const playersData = {
-      "2026": [
-        { name: "AHMED HABIB", price: "৳20,000", role: "অলরাউন্ডার", photo: "Ahmed Habib.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
-        { name: "SAJIB AL HASAN", price: "৳3,000", role: "ব‍্যাটার", photo: "Sajib al hasan.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
-        { name: "SOUROV ISLAM TUHIN", price: "৳38,000", role: "অলরাউন্ডার", photo: "SI Tuhin.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
-        { name: "SI SUMON", price: "৳50,000", role: "অলরাউন্ডার", photo: "SI Sumon.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
-        { name: "REZAUL KARIM AKASH", price: "৳30,000", role: "উইকেট কিপার", photo: "Rejaul karim Akash.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
-        { name: "SAKIL MORAD", price: "৳50,000", role: "আইকন", photo: "Shakil Murad.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
-        { name: "KAZI AL AMIN", price: "৳15,000", role: "অলরাউন্ডার", photo: "Kazi Al Amin.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
-        { name: "AR RASEL", price: "৳3,000", role: "ব‍্যাটার", photo: "AR Rasel.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
-        { name: "SOHIDUL HASAN", price: "৳28,000", role: "অলরাউন্ডার", photo: "Shohidul Islam.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
-        { name: "MINHAJ", price: "৳3,000", role: "বোলার", photo: "Minhajul.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" }
-      ],
-      "2024": [
-        { name: "পূর্ববর্তী সিজনের তথ্য", price: "-", role: "খেলোয়াড় তালিকা", photo: "", note: "সিজন ১২-এর খেলোয়াড়দের নাম এখানে যুক্ত করা যাবে।" }
-      ]
-    };
+      let h = now.getHours();
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
 
-    function switchTab(tabId) {
-      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-      const targetSec = document.getElementById(tabId);
-      if (targetSec) targetSec.classList.add('active');
+      document.getElementById('live-time').textContent = `${String(h).padStart(2, '0')}:${m}:${s} ${ampm}`;
+      document.getElementById('live-date').textContent = `${day}/${month}/${year}`;
+      document.getElementById('live-tz').textContent = tz;
+    }
+    updateLocalClock();
+    setInterval(updateLocalClock, 1000);
 
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabId);
+    function openView(viewName) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === viewName);
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function renderOwners() {
-      const container = document.getElementById('owners-list');
-      if (!container) return;
-      container.innerHTML = ownersData.map((owner, idx) => `
-        <div class="list-item" onclick="showOwnerDetail(${idx})">
-          ${owner.photo
-            ? `<img src="${owner.photo}" class="avatar" alt="${owner.name}">`
-            : `<div class="avatar">${owner.name.charAt(0)}</div>`}
-          <div>
-            <div class="item-name">${owner.name}</div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function loadSeason(season, btnEl) {
-      if (btnEl) {
-        document.querySelectorAll('.season-btn').forEach(b => b.classList.remove('active'));
-        btnEl.classList.add('active');
+    function shareApp() {
+      const shareData = {
+        title: 'বোগলা বাজার এক্সপ্রেস',
+        text: 'বোগলা বাজার এক্সপ্রেস অফিসিয়াল টিম অ্যাপ দেখুন:',
+        url: window.location.href
+      };
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else {
+        alert('শেয়ার লিংক: ' + window.location.href);
       }
-      const budgetEl = document.getElementById('season-budget');
-      if (budgetEl) {
-        budgetEl.style.display = season === '2026' ? 'grid' : 'none';
-      }
-      const list = playersData[season] || [];
-      const container = document.getElementById('players-list');
-      if (!container) return;
-      container.innerHTML = list.map((player, idx) => `
-        <div class="list-item" onclick="showPlayerDetail('${season}', ${idx})">
-          ${player.photo
-            ? `<img src="${player.photo}" class="avatar" alt="${player.name}">`
-            : `<div class="avatar">${player.name.charAt(0)}</div>`}
-          <div>
-            <div class="item-name">${player.name}</div>
+    }
+
+    function openSheet(type) {
+      const box = document.getElementById('sheet-content');
+      if (type === 'notifications') {
+        const badge = document.getElementById('notif-badge');
+        if (badge) badge.style.display = 'none';
+        box.innerHTML = `
+          <h3>নোটিফিকেশন</h3>
+          <div class="notif-item">
+            <strong>প্রোফাইল অ্যাপ্রুভাল আপডেট</strong>
+            নতুন প্রোফাইল বা তথ্য সংশোধনের আবেদন ডেভেলপার অ্যাপ্রুভ করলে সবার তালিকায় প্রকাশ পাবে।
           </div>
-        </div>
-      `).join('');
+          <div class="notif-item">
+            <strong>লাইভ স্কোর ও রিপোর্ট সতর্কতা</strong>
+            লাইভ ম্যাচ স্কোর আপডেট বা নতুন সমস্যা রিপোর্ট এলে এখানে নোটিফিকেশন দেখাবে।
+          </div>
+          <div class="btn-row">
+            <button class="btn-gold" onclick="closeSheet()">ঠিক আছে</button>
+          </div>
+        `;
+      } else if (type === 'login') {
+        box.innerHTML = `
+          <h3>অ্যাকাউন্ট লগইন</h3>
+          <p>আপনার নাম বা রোল দিয়ে লগইন করুন। ডেভেলপার/অ্যাডমিন পেন্ডিং প্রোফাইল অ্যাপ্রুভ ও লাইভ স্কোর আপডেট করতে পারবেন।</p>
+          <input class="field" id="user-name-input" placeholder="আপনার নাম লিখুন" />
+          <div class="btn-row">
+            <button class="btn-muted" onclick="closeSheet()">বন্ধ করুন</button>
+            <button class="btn-gold" onclick="saveLogin()">লগইন</button>
+          </div>
+        `;
+      } else if (type === 'profile-req') {
+        box.innerHTML = `
+          <h3>প্রোফাইল তৈরি / তথ্য সংশোধন</h3>
+          <p>নতুন প্রোফাইল সাবমিট করলে ডেভেলপার অ্যাপ্রুভ না করা পর্যন্ত সেটি শুধু আপনি এবং ডেভেলপার দেখতে পাবেন।</p>
+          <input class="field" placeholder="নাম বা যে তথ্য সংশোধন করতে চান" />
+          <input class="field" placeholder="রোল / বিবরণ" />
+          <div class="btn-row">
+            <button class="btn-muted" onclick="closeSheet()">বাতিল</button>
+            <button class="btn-gold" onclick="alert('আবেদনটি পেন্ডিং অবস্থায় সংরক্ষিত হয়েছে (ডেভেলপার অ্যাপ্রুভাল প্রয়োজন)।'); closeSheet();">জমা দিন</button>
+          </div>
+        `;
+      } else if (type === 'report') {
+        box.innerHTML = `
+          <h3>সমস্যা রিপোর্ট করুন</h3>
+          <p>অ্যাপে কোনো সমস্যা পেলে স্ক্রিনশট যুক্ত করে বিবরণ দিন।</p>
+          <input type="file" accept="image/*" class="field" />
+          <input class="field" placeholder="সমস্যার সংক্ষিপ্ত বিবরণ লিখুন" />
+          <div class="btn-row">
+            <button class="btn-muted" onclick="closeSheet()">বাতিল</button>
+            <button class="btn-gold" onclick="alert('আপনার রিপোর্ট ও স্ক্রিনশট গ্রহণ করা হয়েছে।'); closeSheet();">রিপোর্ট পাঠান</button>
+          </div>
+        `;
+      }
+      document.getElementById('sheet-backdrop').classList.add('open');
     }
 
-    function showOwnerDetail(index) {
-      const o = ownersData[index];
-      if (!o) return;
-      document.getElementById('modal-avatar-wrap').innerHTML = o.photo
-        ? `<img src="${o.photo}" class="modal-avatar" alt="${o.name}">`
-        : `<div class="modal-avatar">${o.name.charAt(0)}</div>`;
-      document.getElementById('modal-name').textContent = o.name;
-      document.getElementById('modal-role').textContent = o.role;
-      document.getElementById('modal-body').innerHTML = `
-        <p><strong>ঠিকানা:</strong> ${o.address}</p>
-        <p><strong>যোগাযোগ:</strong> ${o.phone}</p>
-        <p><strong>পরিচিতি:</strong> ${o.bio}</p>
-      `;
-      document.getElementById('detailModal').classList.add('show');
+    function saveLogin() {
+      const val = document.getElementById('user-name-input')?.value.trim();
+      if (val) {
+        document.getElementById('login-label').textContent = val;
+      }
+      closeSheet();
     }
 
-    function showPlayerDetail(season, index) {
-      const p = playersData[season] && playersData[season][index];
-      if (!p) return;
-      document.getElementById('modal-avatar-wrap').innerHTML = p.photo
-        ? `<img src="${p.photo}" class="modal-avatar" alt="${p.name}">`
-        : `<div class="modal-avatar">${p.name.charAt(0)}</div>`;
-      document.getElementById('modal-name').textContent = p.name;
-      document.getElementById('modal-role').textContent = p.role;
-      document.getElementById('modal-body').innerHTML = `
-        <p><strong>সিজন:</strong> ${season}</p>
-        <p><strong>নিলাম মূল্য:</strong> ${p.price}</p>
-        <p><strong>তথ্য:</strong> ${p.note}</p>
-      `;
-      document.getElementById('detailModal').classList.add('show');
-    }
-
-    function closeModal() {
-      document.getElementById('detailModal').classList.remove('show');
-    }
-
-    renderOwners();
-    loadSeason('2026');
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch(() => {});
-      });
+    function closeSheet() {
+      document.getElementById('sheet-backdrop').classList.remove('open');
     }
   </script>
 </body>
