@@ -982,7 +982,9 @@
         { name: "KAZI AL AMIN", price: "৳15,000", role: "অলরাউন্ডার", photo: "Kazi Al Amin.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
         { name: "AR RASEL", price: "৳3,000", role: "ব‍্যাটার", photo: "AR Rasel.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
         { name: "SOHIDUL HASAN", price: "৳28,000", role: "অলরাউন্ডার", photo: "Shohidul Islam.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
-        { name: "MINHAJ", price: "৳3,000", role: "বোলার", photo: "Minhajul.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" }
+        { name: "MINHAJ", price: "৳3,000", role: "বোলার", photo: "Minhajul.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
+        { name: "HRIDOY ROY", price: "৳3,000", role: "ব‍্যাটার", photo: "Hridoy.jpeg",address: "দোয়ারাবাজার সদর,দোয়ারা বাজার,সুনামগঞ্জ।",
+  phone: "01605080864", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
       ],
       "2024": [
         { name: "পূর্ববর্তী সিজনের তথ্য", price: "-", role: "খেলোয়াড় তালিকা", photo: "", note: "সিজন ১২-এর খেলোয়াড়দের নাম এখানে যুক্ত করা যাবে।" }
@@ -1093,20 +1095,23 @@
     }
 
     function showPlayerDetail(season, index) {
-      const p = playersData[season] && playersData[season][index];
-      if (!p) return;
-      document.getElementById('modal-avatar-wrap').innerHTML = p.photo
-        ? `<img src="${p.photo}" class="modal-avatar" alt="${p.name}" onerror="this.style.display='none'">`
-        : `<div class="modal-avatar">${p.name.charAt(0)}</div>`;
-      document.getElementById('modal-name').textContent = p.name;
-      document.getElementById('modal-role').textContent = p.role;
-      document.getElementById('modal-body').innerHTML = `
-        <p><strong>সিজন:</strong> ${season}</p>
-        <p><strong>নিলাম মূল্য:</strong> ${p.price}</p>
-        <p><strong>তথ্য:</strong> ${p.note}</p>
-      `;
-      document.getElementById('detailModal').classList.add('show');
-    }
+  const p = playersData[season] && playersData[season][index];
+  if (!p) return;
+  document.getElementById('modal-avatar-wrap').innerHTML = p.photo
+    ? `<img src="${p.photo}" class="modal-avatar" alt="${p.name}" onerror="this.style.display='none'">`
+    : `<div class="modal-avatar">${p.name.charAt(0)}</div>`;
+  document.getElementById('modal-name').textContent = p.name;
+  document.getElementById('modal-role').textContent = p.role;
+  document.getElementById('modal-body').innerHTML = `
+    <p><strong>সিজন:</strong> ${season}</p>
+    <p><strong>নিলাম মূল্য:</strong> ${p.price}</p>
+    ${p.address ? `<p><strong>ঠিকানা:</strong> ${p.address}</p>` : ''}
+    ${p.phone ? `<p><strong>মোবাইল নম্বর:</strong> ${p.phone}</p>` : ''}
+    <p><strong>তথ্য:</strong> ${p.note}</p>
+  `;
+  document.getElementById('detailModal').classList.add('show');
+}
+
 
     function closeModal() {
       document.getElementById('detailModal').classList.remove('show');
