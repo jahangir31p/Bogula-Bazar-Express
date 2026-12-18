@@ -247,16 +247,26 @@
       border-bottom: 1px solid var(--border-soft);
     }
 
-    /* Clickable Scoreboard */
+    /* Enhanced Scoreboard Card */
     .score-card {
-      background: linear-gradient(150deg, #122c1d 0%, #0a1710 100%);
-      border: 1px solid var(--border-gold);
-      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, #133120 0%, #0b1b12 58%, #08120c 100%);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      border-radius: 18px;
       padding: 15px;
       margin-bottom: 14px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.08), 0 10px 26px rgba(0, 0, 0, 0.48), 0 0 24px rgba(250, 204, 21, 0.12);
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .score-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 25%, rgba(250, 204, 21, 0.08) 50%, transparent 75%);
+      pointer-events: none;
     }
 
     .score-card.no-click {
@@ -264,8 +274,9 @@
     }
 
     .score-card:not(.no-click):hover {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
       border-color: var(--gold);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 28px rgba(250, 204, 21, 0.2);
     }
 
     .score-top {
@@ -274,21 +285,57 @@
       justify-content: space-between;
       margin-bottom: 8px;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .live-badge {
-      display: inline-block;
-      background-color: var(--danger);
-      color: white;
-      font-size: 0.72rem;
+    .score-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .season-pill {
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--gold-soft);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      font-size: 0.7rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
     }
 
+    .countdown-pill {
+      background: rgba(22, 163, 74, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(134, 239, 172, 0.32);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+    }
+
+    .countdown-pill.is-live {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
     .detail-hint {
       font-size: 0.74rem;
       color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    .match-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+      gap: 8px;
     }
 
     .match-teams {
@@ -299,9 +346,42 @@
       gap: 8px;
     }
 
+    .team-score {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .team-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 4px;
+    }
+
+    .team-score.right .team-head {
+      justify-content: flex-end;
+    }
+
+    .team-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      background: var(--surface-1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--gold-soft);
+      flex-shrink: 0;
+    }
+
     .team-score h3 {
-      font-size: 1rem;
+      font-size: 0.94rem;
       color: #fff;
+      line-height: 1.2;
     }
 
     .team-score .runs {
@@ -313,15 +393,16 @@
     }
 
     .team-score .overs {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #d1d5db;
     }
 
     .vs {
       color: var(--gold-soft);
       font-weight: 800;
-      font-size: 0.85rem;
-      background: rgba(255, 255, 255, 0.06);
+      font-size: 0.82rem;
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.25);
       padding: 5px 8px;
       border-radius: 8px;
       flex-shrink: 0;
@@ -329,11 +410,21 @@
 
     .match-status {
       font-size: 0.82rem;
-      color: #86efac;
-      margin-top: 8px;
-      border-top: 1px dashed var(--border-soft);
+      color: #fef08a;
+      margin-top: 10px;
+      border-top: 1px dashed rgba(250, 204, 21, 0.25);
       padding-top: 8px;
       text-align: center;
+      font-weight: 600;
+    }
+
+    .sync-footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 0.69rem;
+      color: #9ca3af;
     }
 
     /* Home Utility Cards */
@@ -744,7 +835,7 @@
   <div class="ticker-wrap">
     <span class="ticker-label">LIVE</span>
     <div class="ticker">
-      বোগলাবাজার এক্সপ্রেসের অফিসিয়াল অ্যাপে সবাইকে স্বাগতম! | DPL ১৩ তম সিজনের জন‍্য আমরা প্রস্তুত। | আমাদের টিমের সাথে থাকার জন্য সকল সমর্থক ও শুভানুধ্যায়ীদের জানাই আন্তরিক শুভেচ্ছা ও ভালোবাসা!
+      বোগলাবাজার এক্সপ্রেসের অফিসিয়াল অ্যাপে সবাইকে স্বাগতম! | DPL সিজন ১৩-এ ২২ ডিসেম্বর মাঝেরগাও সিক্সার্সের বিপক্ষে আমাদের ম্যাচ! | আমাদের টিমের সাথে থাকার জন্য সকল সমর্থক ও শুভানুধ্যায়ীদের জানাই আন্তরিক শুভেচ্ছা ও ভালোবাসা!
     </div>
   </div>
 
@@ -776,24 +867,47 @@
     <section id="home" class="section active">
       <div class="score-card" onclick="switchTab('score-detail')">
         <div class="score-top">
-          <span class="live-badge">● লাইভ স্কোর</span>
+          <div class="score-badges">
+            <span class="season-pill">DPL সিজন ১৩</span>
+            <span class="countdown-pill match-countdown">শুরু হতে বাকি...</span>
+          </div>
           <span class="detail-hint">বিস্তারিত স্কোর দেখতে ক্লিক করুন ›</span>
         </div>
+
+        <div class="match-meta-row">
+          <span>টস: টস এখনো হয়নি</span>
+          <span>ভেন্যু: দোয়ারাবাজার, সুনামগঞ্জ</span>
+        </div>
+
         <div class="match-teams">
           <div class="team-score">
-            <h3>বোগলাবাজার এক্সপ্রেস</h3>
+            <div class="team-head">
+              <img src="logo.png" alt="বোগলা বাজার এক্সপ্রেস" class="team-logo" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline-flex';">
+              <span class="team-logo" style="display:none;">BBE</span>
+              <h3>বোগলা বাজার এক্সপ্রেস</h3>
+            </div>
             <div class="runs">0/0</div>
             <div class="overs">ওভার 0.0</div>
           </div>
           <div class="vs">VS</div>
-          <div class="team-score" style="text-align:right;">
-            <h3>প্রতিপক্ষ দল</h3>
+          <div class="team-score right" style="text-align:right;">
+            <div class="team-head">
+              <h3>মাঝেরগাও সিক্সার্স</h3>
+              <img src="mg.PNG" alt="মাঝেরগাও সিক্সার্স" class="team-logo" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline-flex';">
+              <span class="team-logo" style="display:none;">MS</span>
+            </div>
             <div class="runs" style="color:#d1d5db;">0/0</div>
             <div class="overs">ওভার 0.0</div>
           </div>
         </div>
+
         <div class="match-status">
-          DPL ১৩ তম সিজনের ম্যাচ আপডেট শীঘ্রই শুরু হবে।
+          ম্যাচ শুরুর তারিখ ও সময়: ২২ ডিসেম্বর, মঙ্গলবার • দুপুর ১:৩০
+        </div>
+
+        <div class="sync-footer-row">
+          <span>অটো-সিঙ্ক প্রস্তুত</span>
+          <span class="last-sync-text">সর্বশেষ সিঙ্ক: একটু আগে</span>
         </div>
       </div>
 
@@ -814,10 +928,14 @@
       <button class="back-btn" type="button" onclick="switchTab('home')">‹ হোমে ফিরে যান</button>
       <div class="detail-panel">
         <h2 class="section-title" style="margin-bottom:8px;">ম্যাচের বিস্তারিত স্কোরকার্ড</h2>
-        <div class="stat-row"><span>ম্যাচ স্ট্যাটাস</span><span>লাইভ আপডেটের অপেক্ষায়</span></div>
-        <div class="stat-row"><span>বোগলাবাজার এক্সপ্রেস</span><span>0/0 (0.0 ওভার)</span></div>
-        <div class="stat-row"><span>প্রতিপক্ষ দল</span><span>0/0 (0.0 ওভার)</span></div>
-        <div class="stat-row"><span>অটো-সিঙ্ক</span><span>অ্যাডমিন আপডেট করলে স্বয়ংক্রিয় আপডেট হবে</span></div>
+        <div class="stat-row"><span>টুর্নামেন্ট</span><span>DPL সিজন ১৩</span></div>
+        <div class="stat-row"><span>দল</span><span>বোগলা বাজার এক্সপ্রেস বনাম মাঝেরগাও সিক্সার্স</span></div>
+        <div class="stat-row"><span>টস স্ট্যাটাস</span><span>টস এখনো হয়নি</span></div>
+        <div class="stat-row"><span>কাউন্টডাউন</span><span class="match-countdown">শুরু হতে বাকি...</span></div>
+        <div class="stat-row"><span>বোগলা বাজার এক্সপ্রেস</span><span>0/0 (0.0 ওভার)</span></div>
+        <div class="stat-row"><span>মাঝেরগাও সিক্সার্স</span><span>0/0 (0.0 ওভার)</span></div>
+        <div class="stat-row"><span>ম্যাচ শুরুর তারিখ ও সময়</span><span>২২ ডিসেম্বর, মঙ্গলবার • দুপুর ১:৩০</span></div>
+        <div class="stat-row"><span>সর্বশেষ সিঙ্ক</span><span class="last-sync-text">একটু আগে</span></div>
       </div>
     </section>
 
@@ -845,7 +963,7 @@
         </div>
         <div class="budget-item">
           <span>অবশিষ্ট</span>
-          <strong style="color:#4ade80;">৳1,000</strong>
+          <strong style="color:#f87171;">1,000</strong>
         </div>
       </div>
       <div id="players-list"></div>
@@ -855,29 +973,55 @@
     <section id="scores" class="section">
       <h2 class="section-title">খেলার লাইভ স্কোর</h2>
       <div class="score-card no-click">
-        <span class="live-badge">● চলমান ম্যাচ</span>
+        <div class="score-top">
+          <div class="score-badges">
+            <span class="season-pill">DPL সিজন ১৩</span>
+            <span class="countdown-pill match-countdown">শুরু হতে বাকি...</span>
+          </div>
+        </div>
+
+        <div class="match-meta-row">
+          <span>টস: টস এখনো হয়নি</span>
+          <span>ভেন্যু: দোয়ারাবাজার মডেল উচ্চ বিদ‍্যালয় মাঠ,দোয়ারাবাজার,সুনামগঞ্জ</span>
+        </div>
+
         <div class="match-teams">
           <div class="team-score">
-            <h3>বোগলাবাজার এক্সপ্রেস</h3>
+            <div class="team-head">
+              <img src="logo.png" alt="বোগলা বাজার এক্সপ্রেস" class="team-logo" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline-flex';">
+              <span class="team-logo" style="display:none;">BBE</span>
+              <h3>বোগলা বাজার এক্সপ্রেস</h3>
+            </div>
             <div class="runs">0/0</div>
             <div class="overs">ওভার 0.0</div>
           </div>
           <div class="vs">VS</div>
-          <div class="team-score" style="text-align:right;">
-            <h3>প্রতিপক্ষ দল</h3>
+          <div class="team-score right" style="text-align:right;">
+            <div class="team-head">
+              <h3>মাঝেরগাও সিক্সার্স</h3>
+              <img src="mg.png" alt="মাঝেরগাও সিক্সার্স" class="team-logo" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline-flex';">
+              <span class="team-logo" style="display:none;">MS</span>
+            </div>
             <div class="runs" style="color:#d1d5db;">0/0</div>
             <div class="overs">ওভার 0.0</div>
           </div>
         </div>
+
         <div class="match-status">
-          ম্যাচ শুরু হলে লাইভ রান, উইকেট ও ওভার এখান থেকে আপডেট করা হবে।
+          ম্যাচ শুরুর তারিখ ও সময়: ২২ ডিসেম্বর, মঙ্গলবার • দুপুর ১:৩০
+        </div>
+
+        <div class="sync-footer-row">
+          <span>অটো-সিঙ্ক প্রস্তুত</span>
+          <span class="last-sync-text">সর্বশেষ সিঙ্ক: একটু আগে</span>
         </div>
       </div>
+
       <div class="list-item" style="cursor:default;">
         <div class="list-left">
           <div>
             <div class="item-name">পরবর্তী ম্যাচ আপডেট</div>
-            <div class="item-sub">DPL ১৩ তম সিজনের সময়সূচি ও লাইভ স্কোর এখান থেকেই আপডেট করা যাবে।</div>
+            <div class="item-sub">DPL ১৩ তম সিজনের সময়সূচি ও লাইভ স্কোর। </div>
           </div>
         </div>
       </div>
@@ -983,13 +1127,43 @@
         { name: "AR RASEL", price: "৳3,000", role: "ব‍্যাটার", photo: "AR Rasel.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
         { name: "SOHIDUL HASAN", price: "৳28,000", role: "অলরাউন্ডার", photo: "Shohidul Islam.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
         { name: "MINHAJ", price: "৳3,000", role: "বোলার", photo: "Minhajul.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
-        { name: "HRIDOY ROY", price: "৳3,000", role: "ব‍্যাটার", photo: "Hridoy.jpeg",address: "দোয়ারাবাজার সদর,দোয়ারা বাজার,সুনামগঞ্জ।",
-  phone: "01605080864", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
+        { name: "HRIDOY ROY", price: "৳3,000", role: "ব‍্যাটার", photo: "Hridoy.jpeg", address: "দোয়ারাবাজার সদর,দোয়ারা বাজার,সুনামগঞ্জ।", phone: "01605080864", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" }
       ],
       "2024": [
         { name: "পূর্ববর্তী সিজনের তথ্য", price: "-", role: "খেলোয়াড় তালিকা", photo: "", note: "সিজন ১২-এর খেলোয়াড়দের নাম এখানে যুক্ত করা যাবে।" }
       ]
     };
+
+    // Match Start: 22 Dec 2026, 1:30 PM (GMT+6)
+    const MATCH_START_MS = Date.parse("2026-12-22T13:30:00+06:00");
+
+    function updateCountdownAndSync() {
+      const nowMs = Date.now();
+      const diff = MATCH_START_MS - nowMs;
+      const pills = document.querySelectorAll('.match-countdown');
+
+      let label = "LIVE";
+      let isLive = true;
+
+      if (diff > 0) {
+        isLive = false;
+        const totalSec = Math.floor(diff / 1000);
+        const d = Math.floor(totalSec / 86400);
+        const h = Math.floor((totalSec % 86400) / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        label = `বাকি ${d}d ${h}h ${m}m`;
+      }
+
+      pills.forEach(el => {
+        el.textContent = label;
+        el.classList.toggle('is-live', isLive);
+      });
+
+      const syncTimeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      document.querySelectorAll('.last-sync-text').forEach(el => {
+        el.textContent = `সর্বশেষ সিঙ্ক: ${syncTimeStr}`;
+      });
+    }
 
     function updateLocalClock() {
       const timeEl = document.getElementById('live-time');
@@ -1095,23 +1269,22 @@
     }
 
     function showPlayerDetail(season, index) {
-  const p = playersData[season] && playersData[season][index];
-  if (!p) return;
-  document.getElementById('modal-avatar-wrap').innerHTML = p.photo
-    ? `<img src="${p.photo}" class="modal-avatar" alt="${p.name}" onerror="this.style.display='none'">`
-    : `<div class="modal-avatar">${p.name.charAt(0)}</div>`;
-  document.getElementById('modal-name').textContent = p.name;
-  document.getElementById('modal-role').textContent = p.role;
-  document.getElementById('modal-body').innerHTML = `
-    <p><strong>সিজন:</strong> ${season}</p>
-    <p><strong>নিলাম মূল্য:</strong> ${p.price}</p>
-    ${p.address ? `<p><strong>ঠিকানা:</strong> ${p.address}</p>` : ''}
-    ${p.phone ? `<p><strong>মোবাইল নম্বর:</strong> ${p.phone}</p>` : ''}
-    <p><strong>তথ্য:</strong> ${p.note}</p>
-  `;
-  document.getElementById('detailModal').classList.add('show');
-}
-
+      const p = playersData[season] && playersData[season][index];
+      if (!p) return;
+      document.getElementById('modal-avatar-wrap').innerHTML = p.photo
+        ? `<img src="${p.photo}" class="modal-avatar" alt="${p.name}" onerror="this.style.display='none'">`
+        : `<div class="modal-avatar">${p.name.charAt(0)}</div>`;
+      document.getElementById('modal-name').textContent = p.name;
+      document.getElementById('modal-role').textContent = p.role;
+      document.getElementById('modal-body').innerHTML = `
+        <p><strong>সিজন:</strong> ${season}</p>
+        <p><strong>নিলাম মূল্য:</strong> ${p.price}</p>
+        ${p.address ? `<p><strong>ঠিকানা:</strong> ${p.address}</p>` : ''}
+        ${p.phone ? `<p><strong>মোবাইল নম্বর:</strong> ${p.phone}</p>` : ''}
+        <p><strong>তথ্য:</strong> ${p.note}</p>
+      `;
+      document.getElementById('detailModal').classList.add('show');
+    }
 
     function closeModal() {
       document.getElementById('detailModal').classList.remove('show');
@@ -1143,8 +1316,8 @@
             নতুন প্রোফাইল বা তথ্য সংশোধনের আবেদন ডেভেলপার অ্যাপ্রুভ না করা পর্যন্ত শুধু ক্রিয়েটর ও ডেভেলপার দেখতে পাবেন।
           </div>
           <div class="notif-item">
-            <strong>লাইভ স্কোর ও রিপোর্ট আপডেট</strong>
-            লাইভ ম্যাচ স্কোর আপডেট বা নতুন রিপোর্ট এলে এখানে নোটিফিকেশন দেখাবে।
+            <strong>আসন্ন ম্যাচ</strong>
+            ২২ ডিসেম্বর মঙ্গলবার দুপুর ১:৩০-এ মাঝেরগাও সিক্সার্সের বিপক্ষে আমাদের ম্যাচ।
           </div>
           <div class="btn-row">
             <button class="btn-gold" onclick="closeSheet()">ঠিক আছে</button>
@@ -1203,15 +1376,12 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       updateLocalClock();
-      setInterval(updateLocalClock, 1000);
+      updateCountdownAndSync();
       renderOwners();
       loadSeason('2026');
+      setInterval(updateLocalClock, 1000);
+      setInterval(updateCountdownAndSync, 30000);
     });
-
-    updateLocalClock();
-    setInterval(updateLocalClock, 1000);
-    renderOwners();
-    loadSeason('2026');
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
