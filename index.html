@@ -637,7 +637,12 @@
       <div class="detail-panel hidden" id="adm-pane-squad">
         <h3 style="color:var(--gold-soft);font-size:0.95rem;margin-bottom:10px;">ব্যাটার / স্কোয়াড লাইন এডিট</h3>
         <div class="admin-grid-2">
-          <input class="field" id="bat-name" placeholder="ব্যাটারের নাম" />
+          <div>
+            <select class="field" id="bat-name-select" onchange="toggleCustomBatterInput()">
+              <option value="">স্কোয়াড থেকে ব্যাটার নির্বাচন করুন</option>
+            </select>
+            <input class="field hidden" id="bat-name-custom" placeholder="কাস্টম ব্যাটারের নাম লিখুন" />
+          </div>
           <select class="field" id="bat-status">
             <option value="batting">ব্যাটিংয়ে</option>
             <option value="out">আউট</option>
@@ -841,6 +846,44 @@
       return (Number(parts[0]) || 0) * 6 + (Number(parts[1]) || 0);
     }
 
+    function getSquadNamesForSeason(season = "2026") {
+      const list = playersData[season] || playersData["2026"] || [];
+      return list
+        .map(p => (p && p.name ? String(p.name).trim() : ""))
+        .filter(name => name && !name.includes("পূর্ববর্তী সিজনের তথ্য"));
+    }
+
+    function toggleCustomBatterInput() {
+      const sel = document.getElementById("bat-name-select");
+      const customInp = document.getElementById("bat-name-custom");
+      if (!sel || !customInp) return;
+      customInp.classList.toggle("hidden", sel.value !== "__custom__");
+    }
+
+    function populateBatterDropdown() {
+      const sel = document.getElementById("bat-name-select");
+      if (!sel) return;
+
+      const prevVal = sel.value;
+      const squadNames = getSquadNamesForSeason(currentSeason || "2026");
+      const activeNames = new Set(battingData.map(b => b.name));
+
+      let html = `<option value="">স্কোয়াড থেকে ব্যাটার নির্বাচন করুন</option>`;
+      html += squadNames
+        .map(name => {
+          const tag = activeNames.has(name) ? " (লাইনে আছে)" : "";
+          return `<option value="${name}">${name}${tag}</option>`;
+        })
+        .join("");
+      html += `<option value="__custom__">+ অন্য নাম লিখুন...</option>`;
+
+      sel.innerHTML = html;
+      if (prevVal && [...sel.options].some(o => o.value === prevVal)) {
+        sel.value = prevVal;
+      }
+      toggleCustomBatterInput();
+    }
+
     function toggleDrawer(open) {
       document.getElementById('drawer').classList.toggle('open', open);
       document.getElementById('drawerBackdrop').classList.toggle('open', open);
@@ -977,9 +1020,12 @@
           <div class="list-left">${p.photo ? `<img src="${p.photo}" class="avatar" onerror="this.style.display='none'">` : `<div class="avatar">${p.name.charAt(0)}</div>`}<div><div class="item-name">${p.name}</div><div class="item-sub">${p.role} • ${p.price}</div></div></div>
           <span class="item-tag">দেখুন ›</span>
         </div>`).join('');
+      populateBatterDropdown();
     }
 
     function renderAdminLists() {
+      populateBatterDropdown();
+
       document.getElementById('adm-bat-list').innerHTML = battingData.map((b, i) => `
         <div class="admin-row-card">
           <div><strong style="color:#fff;font-size:0.84rem;">${b.name}</strong><div style="font-size:0.72rem;color:var(--text-muted);">${b.runs}(${b.balls}) • ${b.dismissal}</div></div>
@@ -1285,7 +1331,13 @@
 
     window.addOrUpdateBatter = async () => {
       if (currentRole !== "scorer") return;
-      const name = document.getElementById('bat-name').value.trim(); if (!name) return;
+      const sel = document.getElementById("bat-name-select");
+      const customInp = document.getElementById("bat-name-custom");
+      const name = sel?.value === "__custom__"
+        ? (customInp?.value || "").trim()
+        : (sel?.value || "").trim();
+      if (!name) return alert("স্কোয়াড থেকে ব্যাটার নির্বাচন করুন বা নাম লিখুন।");
+
       const row = {
         name,
         status: document.getElementById('bat-status').value,
@@ -1295,7 +1347,10 @@
       };
       const idx = battingData.findIndex(x => x.name === name);
       if (idx >= 0) battingData[idx] = row; else battingData.push(row);
+      if (customInp) customInp.value = "";
       await syncScorecardToFirebase("BAT_SAVE");
+      populateBatterDropdown();
+      renderAdminLists();
       alert("ব্যাটার সেভ হয়েছে!");
     };
 
