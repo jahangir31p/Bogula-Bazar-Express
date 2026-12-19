@@ -237,7 +237,6 @@
     }
     .ball-btn.four { background: rgba(22, 163, 74, 0.28); color: #86efac; }
     .ball-btn.six { background: rgba(250, 204, 21, 0.24); color: #fef08a; }
-    .ball-btn.wicket { background: rgba(239, 68, 68, 0.28); color: #fca5a5; border-color: rgba(239, 68, 68, 0.6); }
     .ball-chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
     .ball-chip { background: #06100a; border: 1px solid var(--border-soft); border-radius: 999px; padding: 4px 10px; font-size: 0.74rem; color: #e5e7eb; }
 
@@ -626,7 +625,10 @@
         </div>
         <div class="btn-row" style="justify-content:space-between;">
           <button class="btn-danger" type="button" onclick="window.recordBall(0, true, 'legal')">W (আউট)</button>
-          <button class="btn-muted" type="button" onclick="window.undoLastBall()">↩ Undo শেষ বল</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn-muted" type="button" onclick="window.undoLastBall()">↩ Undo শেষ বল</button>
+            <button class="btn-danger" type="button" onclick="window.resetScorecardAll()">🔄 স্কোরকার্ড রিসেট</button>
+          </div>
         </div>
         <div class="ball-chip-row" id="admin-ball-log"></div>
       </div>
@@ -675,7 +677,10 @@
           <input class="field" id="sc-t2-overs" placeholder="বিপক্ষ ওভার (যেমন: 0.0)" />
         </div>
         <input class="field" id="sc-status" placeholder="স্ট্যাটাস (যেমন: লাইভ)" />
-        <div class="btn-row"><button class="btn-gold" type="button" onclick="window.saveScoreForm()">স্কোর সেভ করুন</button></div>
+        <div class="btn-row">
+          <button class="btn-danger" type="button" onclick="window.resetScorecardAll()">🔄 রিসেট</button>
+          <button class="btn-gold" type="button" onclick="window.saveScoreForm()">স্কোর সেভ করুন</button>
+        </div>
       </div>
 
       <!-- Players CRUD -->
@@ -1257,6 +1262,27 @@
       await syncScorecardToFirebase("UNDO");
     };
 
+    window.resetScorecardAll = async () => {
+      if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
+      if (!confirm("পুরো স্কোরকার্ড (ব্যাটার, বোলার, ওভার ও বল লগ) রিসেট করে 0/0 করবেন?")) return;
+
+      undoStack.push({ matchMeta: cloneData(matchMeta), battingData: cloneData(battingData), bowlingData: cloneData(bowlingData), ballHistory: cloneData(ballHistory) });
+
+      battingData = battingData.map((b, idx) => ({
+        ...b,
+        runs: 0,
+        balls: 0,
+        status: idx < 2 ? "batting" : "bench",
+        dismissal: idx < 2 ? "ব্যাটিংয়ে" : "বাকি"
+      }));
+      bowlingData = bowlingData.map(bw => ({ ...bw, balls: 0, runs: 0, wickets: 0 }));
+      ballHistory = [];
+      matchMeta = { ...matchMeta, t1Runs: "0/0", t1Overs: "0.0", t2Runs: "0/0", t2Overs: "0.0", status: "নতুন ইনিংস শুরু" };
+
+      await syncScorecardToFirebase("RESET_SCORECARD");
+      alert("স্কোরকার্ড রিসেট হয়েছে!");
+    };
+
     window.addOrUpdateBatter = async () => {
       if (currentRole !== "scorer") return;
       const name = document.getElementById('bat-name').value.trim(); if (!name) return;
@@ -1273,7 +1299,13 @@
       alert("ব্যাটার সেভ হয়েছে!");
     };
 
-    window.removeBatter = async (i) => { if (currentRole !== "scorer") return; battingData.splice(i, 1); await syncScorecardToFirebase("BAT_DEL"); };
+    window.removeBatter = async (i) => {
+      if (currentRole !== "scorer") return;
+      const target = battingData[i]?.name || "এই ব্যাটার";
+      if (!confirm(`"${target}"-কে ব্যাটিং তালিকা থেকে ডিলিট করবেন?`)) return;
+      battingData.splice(i, 1);
+      await syncScorecardToFirebase("BAT_DEL");
+    };
 
     window.addOrUpdateBowler = async () => {
       if (currentRole !== "scorer") return;
@@ -1290,7 +1322,13 @@
       alert("বোলার সেভ হয়েছে!");
     };
 
-    window.removeBowler = async (i) => { if (currentRole !== "scorer") return; bowlingData.splice(i, 1); await syncScorecardToFirebase("BOWL_DEL"); };
+    window.removeBowler = async (i) => {
+      if (currentRole !== "scorer") return;
+      const target = bowlingData[i]?.name || "এই বোলার";
+      if (!confirm(`"${target}"-কে বোলিং তালিকা থেকে ডিলিট করবেন?`)) return;
+      bowlingData.splice(i, 1);
+      await syncScorecardToFirebase("BOWL_DEL");
+    };
 
     window.saveScoreForm = async () => {
       if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
@@ -1321,6 +1359,7 @@
     window.deletePlayerRow = async (sec, idx) => {
       if (currentRole !== "scorer") return;
       const list = [...(playersData[sec] || [])]; const removed = list[idx]?.name || String(idx);
+      if (!confirm(`সিজন ${sec} থেকে খেলোয়াড় "${removed}" ডিলিট করবেন?`)) return;
       list.splice(idx, 1); await set(ref(db, `bbe_app/players/${sec}`), list);
       await writeAudit("DELETE", `players/${sec}`, removed); alert("খেলোয়াড় ডিলিট হয়েছে!");
     };
@@ -1339,6 +1378,7 @@
     window.deleteOwnerRow = async (idx) => {
       if (currentRole !== "scorer") return;
       const list = [...ownersData]; const removed = list[idx]?.name || String(idx);
+      if (!confirm(`টিম মালিক "${removed}" ডিলিট করবেন?`)) return;
       list.splice(idx, 1); await set(ref(db, 'bbe_app/owners'), list);
       await writeAudit("DELETE", "owners", removed); alert("টিম মালিক ডিলিট হয়েছে!");
     };
