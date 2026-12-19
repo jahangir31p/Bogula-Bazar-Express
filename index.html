@@ -35,128 +35,67 @@
       padding-bottom: 82px;
     }
 
-    /* Header */
     .top-header {
       background: linear-gradient(135deg, #0d2e1a 0%, #14532d 100%);
       padding: 10px 12px;
       border-bottom: 1.5px solid var(--border-gold);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
     }
-
     .brand-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-
     .menu-btn {
-      background: rgba(7, 17, 12, 0.55);
-      border: 1px solid var(--border-gold);
-      color: var(--gold);
-      border-radius: 10px;
-      width: 36px;
-      height: 36px;
-      font-size: 1.15rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
+      background: rgba(7, 17, 12, 0.55); border: 1px solid var(--border-gold); color: var(--gold);
+      border-radius: 10px; width: 36px; height: 36px; font-size: 1.15rem;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
     }
-
     .brand-logo {
-      width: 38px; height: 38px; border-radius: 50%;
-      border: 2px solid var(--gold); background: var(--surface-1);
-      object-fit: cover; flex-shrink: 0; display: flex;
-      align-items: center; justify-content: center;
+      width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--gold); background: var(--surface-1);
+      object-fit: cover; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
       font-weight: 800; color: var(--gold); font-size: 0.78rem;
     }
-
     .brand-title { font-size: 0.92rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-address { font-size: 0.65rem; color: var(--gold-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
     .header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-
-    .user-corner-avatar {
-      width: 32px; height: 32px; border-radius: 50%;
-      border: 1.5px solid var(--gold); object-fit: cover;
-      cursor: pointer; background: var(--surface-1); flex-shrink: 0;
-    }
-
-    .clock-pill {
-      background: rgba(7, 17, 12, 0.72);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      border-radius: 10px; padding: 4px 7px; text-align: right;
-    }
+    .user-corner-avatar { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--gold); object-fit: cover; cursor: pointer; background: var(--surface-1); flex-shrink: 0; }
+    .clock-pill { background: rgba(7, 17, 12, 0.72); border: 1px solid rgba(250, 204, 21, 0.35); border-radius: 10px; padding: 4px 7px; text-align: right; }
     .clock-time { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.68rem; font-weight: 700; color: var(--gold); line-height: 1.15; }
     .clock-date { font-size: 0.58rem; color: #e5e7eb; line-height: 1.15; }
     .clock-tz { font-size: 0.52rem; color: #86efac; line-height: 1.1; }
 
-    /* Drawer */
     .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(4, 9, 6, 0.82); z-index: 150; }
     .drawer-backdrop.open { display: block; }
     .drawer {
       position: fixed; top: 0; left: -300px; width: 280px; height: 100%;
-      background: #091810; border-right: 1px solid var(--border-gold);
-      z-index: 160; padding: 16px 14px; display: flex; flex-direction: column; gap: 8px;
-      transition: left 0.22s ease; overflow-y: auto;
+      background: #091810; border-right: 1px solid var(--border-gold); z-index: 160;
+      padding: 16px 14px; display: flex; flex-direction: column; gap: 8px; transition: left 0.22s ease; overflow-y: auto;
     }
     .drawer.open { left: 0; }
     .drawer-head { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border-soft); margin-bottom: 4px; }
     .drawer-head img { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; }
-    .drawer-item {
-      background: var(--surface-1); border: 1px solid var(--border-soft); color: var(--text-main);
-      border-radius: 10px; padding: 10px 12px; text-align: left; font-size: 0.88rem; font-weight: 600;
-      cursor: pointer; font-family: inherit;
-    }
+    .drawer-item { background: var(--surface-1); border: 1px solid var(--border-soft); color: var(--text-main); border-radius: 10px; padding: 10px 12px; text-align: left; font-size: 0.88rem; font-weight: 600; cursor: pointer; font-family: inherit; }
     .drawer-item:hover { border-color: var(--border-gold); background: var(--surface-2); }
     .hidden { display: none !important; }
 
-    /* Ticker */
-    .ticker-wrap {
-      background: #040906; border-bottom: 1px solid var(--border-soft);
-      overflow: hidden; padding: 7px 10px; display: flex; align-items: center; gap: 8px;
-    }
-    .ticker-label {
-      background: var(--danger); color: #fff; font-size: 0.72rem; font-weight: 700;
-      padding: 2px 8px; border-radius: 4px; flex-shrink: 0; position: relative; z-index: 2;
-    }
+    .ticker-wrap { background: #040906; border-bottom: 1px solid var(--border-soft); overflow: hidden; padding: 7px 10px; display: flex; align-items: center; gap: 8px; }
+    .ticker-label { background: var(--danger); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; flex-shrink: 0; }
     .ticker-track { flex: 1; overflow: hidden; white-space: nowrap; }
     .ticker { display: inline-block; padding-left: 100%; animation: marquee 24s linear infinite; font-size: 0.85rem; color: var(--gold-soft); }
     @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
     .container { max-width: 640px; margin: 0 auto; padding: 12px 14px 16px; }
-
-    /* Action Bar */
     .action-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 14px; }
-    .mini-btn {
-      position: relative; background: var(--surface-1); border: 1px solid var(--border-soft);
-      color: var(--text-main); border-radius: 12px; padding: 8px 6px; font-size: 0.74rem; font-weight: 600;
-      display: flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; text-decoration: none; font-family: inherit;
-    }
+    .mini-btn { position: relative; background: var(--surface-1); border: 1px solid var(--border-soft); color: var(--text-main); border-radius: 12px; padding: 8px 6px; font-size: 0.74rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; text-decoration: none; font-family: inherit; }
     .mini-btn.fb { border-color: rgba(59, 130, 246, 0.45); color: #93c5fd; }
-    .mini-btn.scorer-active {
-      border-color: var(--gold); color: var(--gold-soft);
-      background: linear-gradient(135deg, #1b3b27 0%, #0e2217 100%);
-    }
+    .mini-btn.scorer-active { border-color: var(--gold); color: var(--gold-soft); background: linear-gradient(135deg, #1b3b27 0%, #0e2217 100%); }
     .badge-dot { position: absolute; top: -5px; right: -3px; background: var(--danger); color: #fff; font-size: 0.62rem; font-weight: 700; min-width: 16px; height: 16px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; padding: 0 4px; }
 
     .section { display: none; animation: fadeIn 0.2s ease; }
     .section.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     .section-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border-soft); flex-wrap: wrap; }
-    .section-title { font-size: 1.1rem; color: var(--gold); margin: 0; padding: 0; border: none; }
+    .section-title { font-size: 1.1rem; color: var(--gold); margin: 0; }
 
-    /* Score Card */
-    .score-card {
-      position: relative; overflow: hidden;
-      background: linear-gradient(155deg, #133120 0%, #0b1b12 58%, #08120c 100%);
-      border: 1px solid rgba(250, 204, 21, 0.42); border-radius: 18px; padding: 15px; margin-bottom: 10px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5); cursor: pointer;
-    }
+    .score-card { position: relative; overflow: hidden; background: linear-gradient(155deg, #133120 0%, #0b1b12 58%, #08120c 100%); border: 1px solid rgba(250, 204, 21, 0.42); border-radius: 18px; padding: 15px; margin-bottom: 10px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5); cursor: pointer; }
     .score-card.no-click { cursor: default; }
     .score-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
     .score-badges { display: flex; align-items: center; gap: 6px; }
@@ -178,18 +117,11 @@
     .sync-footer-row { display: flex; justify-content: space-between; margin-top: 6px; font-size: 0.69rem; color: #9ca3af; }
 
     .hub-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
-    .hub-chip {
-      background: var(--surface-1); border: 1px solid var(--border-gold); color: var(--gold-soft);
-      border-radius: 12px; padding: 8px 6px; font-size: 0.76rem; font-weight: 700; cursor: pointer; font-family: inherit; text-align: center;
-    }
-    .hub-chip:hover { background: var(--surface-2); }
-
+    .hub-chip { background: var(--surface-1); border: 1px solid var(--border-gold); color: var(--gold-soft); border-radius: 12px; padding: 8px 6px; font-size: 0.76rem; font-weight: 700; cursor: pointer; font-family: inherit; text-align: center; }
     .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .util-card { background: var(--surface-1); border: 1px solid var(--border-soft); border-radius: 14px; padding: 12px; text-align: left; cursor: pointer; color: var(--text-main); font-family: inherit; }
-    .util-card:hover { border-color: var(--border-gold); background: var(--surface-2); }
     .util-card strong { display: block; font-size: 0.88rem; color: var(--gold-soft); margin-bottom: 3px; }
     .util-card span { font-size: 0.74rem; color: var(--text-muted); line-height: 1.3; display: block; }
-
     .budget-box { background: var(--surface-1); border: 1px solid var(--border-soft); border-radius: 12px; padding: 12px; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; gap: 8px; margin-bottom: 14px; }
     .budget-item span { display: block; font-size: 0.74rem; color: var(--text-muted); }
     .budget-item strong { font-size: 0.94rem; color: var(--gold-soft); }
@@ -207,18 +139,8 @@
 
     .dev-card, .detail-panel { background: var(--surface-1); border: 1px solid var(--border-gold); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
     .dev-card { text-align: center; }
-    .dev-card h3 { color: var(--gold-soft); margin: 10px 0 4px; }
-    .dev-card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 6px; }
+    .back-btn { display: inline-flex; align-items: center; gap: 6px; background: #142b1e; color: var(--gold-soft); border: 1px solid var(--border-gold); border-radius: 10px; padding: 7px 13px; font-size: 0.84rem; font-weight: 700; cursor: pointer; font-family: inherit; }
 
-    .back-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: #142b1e; color: var(--gold-soft);
-      border: 1px solid var(--border-gold); border-radius: 10px;
-      padding: 7px 13px; font-size: 0.84rem; font-weight: 700;
-      cursor: pointer; font-family: inherit;
-    }
-
-    /* Scorecard Tables */
     .table-wrap { overflow-x: auto; }
     table.score-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
     table.score-table th, table.score-table td { padding: 8px 6px; border-bottom: 1px solid var(--border-soft); text-align: left; }
@@ -229,12 +151,8 @@
     .status-out { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
     .status-bench { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
 
-    /* Ball-by-ball console */
     .ball-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 10px 0; }
-    .ball-btn {
-      background: #06100a; border: 1px solid var(--border-gold); color: var(--gold-soft);
-      border-radius: 10px; padding: 11px 6px; font-weight: 800; font-size: 0.9rem; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif;
-    }
+    .ball-btn { background: #06100a; border: 1px solid var(--border-gold); color: var(--gold-soft); border-radius: 10px; padding: 11px 6px; font-weight: 800; font-size: 0.9rem; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; }
     .ball-btn.four { background: rgba(22, 163, 74, 0.28); color: #86efac; }
     .ball-btn.six { background: rgba(250, 204, 21, 0.24); color: #fef08a; }
     .ball-chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
@@ -242,43 +160,24 @@
 
     .admin-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .admin-mini-list { margin-top: 12px; }
-    .admin-row-card {
-      background: #06100a; border: 1px solid var(--border-soft); border-radius: 10px;
-      padding: 9px 11px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
+    .admin-row-card { background: #06100a; border: 1px solid var(--border-soft); border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .admin-row-actions { display: flex; gap: 6px; flex-shrink: 0; }
     .btn-sm { padding: 5px 9px; font-size: 0.74rem; border-radius: 8px; cursor: pointer; border: none; font-family: inherit; font-weight: 700; }
 
     .club-footer { padding: 14px 10px 12px; border-top: 1px solid var(--border-gold); margin-top: 18px; text-align: center; }
     .powered-badge { display: inline-block; font-size: 0.76rem; font-weight: 700; color: var(--gold-soft); background: rgba(250, 204, 21, 0.08); border: 1px solid rgba(250, 204, 21, 0.28); padding: 6px 14px; border-radius: 999px; }
-
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #06140c; border-top: 1px solid var(--border-soft); display: grid; grid-template-columns: repeat(5, 1fr); padding: 7px 2px; z-index: 100; }
     .nav-btn { background: none; border: none; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; font-size: 0.7rem; cursor: pointer; gap: 2px; font-family: inherit; }
     .nav-btn.active { color: var(--gold-soft); font-weight: 700; }
 
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(3, 8, 5, 0.92) !important;
-      display: none; z-index: 300; padding: 28px 14px 36px; overflow-y: auto; -webkit-overflow-scrolling: touch;
-    }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(3, 8, 5, 0.92) !important; display: none; z-index: 300; padding: 28px 14px 36px; overflow-y: auto; }
     .modal-overlay.show { display: block; }
-    .modal-box {
-      background: #0d1f15 !important; border: 1.5px solid var(--gold) !important; border-radius: 16px;
-      max-width: 390px; width: 100%; margin: 28px auto 28px; padding: 22px 18px 20px;
-      text-align: center; position: relative; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
-    }
-    .modal-close {
-      position: sticky; float: right; top: 0; background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.35); color: #fff; width: 32px; height: 32px;
-      border-radius: 50%; font-size: 1.2rem; line-height: 1; cursor: pointer; z-index: 5;
-    }
+    .modal-box { background: #0d1f15 !important; border: 1.5px solid var(--gold) !important; border-radius: 16px; max-width: 390px; width: 100%; margin: 28px auto; padding: 22px 18px 20px; text-align: center; position: relative; }
+    .modal-close { position: sticky; float: right; top: 0; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(250, 204, 21, 0.35); color: #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
     .modal-avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); margin: 8px auto 10px; display: block; background: #1f2937; }
     .modal-details { text-align: left; margin-top: 12px; background: rgba(0, 0, 0, 0.35); padding: 12px; border-radius: 10px; font-size: 0.88rem; line-height: 1.6; }
 
-    .field {
-      display: block; width: 100%; background: #06100a !important;
-      border: 1px solid rgba(250, 204, 21, 0.3) !important; color: #ffffff !important;
-      border-radius: 10px; padding: 9px 11px; font-size: 0.86rem; margin-bottom: 9px; font-family: inherit;
-    }
+    .field { display: block; width: 100%; background: #06100a !important; border: 1px solid rgba(250, 204, 21, 0.3) !important; color: #ffffff !important; border-radius: 10px; padding: 9px 11px; font-size: 0.86rem; margin-bottom: 9px; font-family: inherit; }
     label.lbl { display: block; font-size: 0.74rem; color: var(--gold-soft); margin-bottom: 4px; font-weight: 600; }
     .btn-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; flex-wrap: wrap; }
     .btn-gold { background: var(--gold); color: #07110c; border: none; border-radius: 10px; padding: 8px 13px; font-weight: 700; font-size: 0.82rem; cursor: pointer; font-family: inherit; }
@@ -408,7 +307,6 @@
       </div>
     </section>
 
-    <!-- Detailed Scorecard with Batting Squad + Bowling Figures -->
     <section id="score-detail" class="section">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
         <button class="back-btn" type="button" onclick="switchTab('home')">‹ হোমে ফিরে যান</button>
@@ -548,10 +446,9 @@
       <div class="section-head-row"><h2 class="section-title">ডেভেলপার পরিচিতি</h2></div>
       <div class="dev-card">
         <img src="Jahangir.png" alt="মোঃ জাহাঙ্গীর আলম" class="modal-avatar" onerror="this.style.display='none'" />
-        <h3>মোঃ জাহাঙ্গীর আলম</h3>
+        <h3 style="color:var(--gold-soft);margin:10px 0 4px;">মোঃ জাহাঙ্গীর আলম</h3>
         <p style="color:#4ade80;font-weight:600;">মিডিয়া ম্যানেজার ও অ্যাপ ডেভেলপার</p>
-        <p>বোগলাবাজার এক্সপ্রেস (BBE) — বগুলা বাজার, দোয়ারা বাজার, সুনামগঞ্জ।</p>
-        <p style="margin-top:10px;font-size:0.84rem;color:#d1d5db;">বোগলাবাজার এক্সপ্রেসের ডিজিটাল ব্র্যান্ডিং, গ্রাফিক্স এবং অফিসিয়াল ওয়েব অ্যাপটি তৈরি ও পরিচালনা করছেন মোঃ জাহাঙ্গীর আলম।</p>
+        <p style="font-size:0.88rem;color:var(--text-muted);">বোগলাবাজার এক্সপ্রেস (BBE) — বগুলা বাজার, দোয়ারা বাজার, সুনামগঞ্জ।</p>
       </div>
     </section>
 
@@ -568,7 +465,6 @@
       </div>
     </section>
 
-    <!-- Scorer Management Panel -->
     <section id="admin-crud" class="section admin-only hidden">
       <div class="section-head-row">
         <h2 class="section-title">🛠️ Scorer ম্যানেজমেন্ট প্যানেল</h2>
@@ -592,8 +488,8 @@
             <select class="field" id="bbb-striker"></select>
           </div>
           <div>
-            <label class="lbl">বোলার (মাঝেরগাও)</label>
-            <select class="field" id="bbb-bowler"></select>
+            <label class="lbl">বোলার (মাঝেরগাও স্কোয়াড)</label>
+            <select class="field" id="bbb-bowler" onchange="syncWicketByFromBowler()"></select>
           </div>
         </div>
         <div class="admin-grid-2">
@@ -608,8 +504,9 @@
             </select>
           </div>
           <div>
-            <label class="lbl">বোলার/ফিল্ডারের নাম</label>
-            <input class="field" id="bbb-wicket-by" placeholder="যেমন: রনি / সাব্বির" />
+            <label class="lbl">বোলার/ফিল্ডারের নাম (অটো সাজেশন)</label>
+            <input class="field" id="bbb-wicket-by" list="opponent-players-datalist" placeholder="যেমন: রনি / সাব্বির" />
+            <datalist id="opponent-players-datalist"></datalist>
           </div>
         </div>
 
@@ -658,9 +555,17 @@
         <div class="admin-mini-list" id="adm-bat-list"></div>
 
         <hr style="border:none;border-top:1px solid var(--border-soft);margin:14px 0;" />
+        <h3 style="color:var(--gold-soft);font-size:0.95rem;margin-bottom:10px;">মাঝেরগাও সিক্সার্স — বিপক্ষ স্কোয়াড এন্ট্রি</h3>
+        <div style="display:flex;gap:8px;">
+          <input class="field" id="opp-player-name" placeholder="বিপক্ষ খেলোয়াড়ের নাম (যেমন: রনি, সাব্বির)" style="margin-bottom:0;" />
+          <button class="btn-gold" type="button" onclick="window.addOpponentPlayer()">+ স্কোয়াডে যোগ</button>
+        </div>
+        <div class="admin-mini-list" id="adm-opp-squad-list"></div>
+
+        <hr style="border:none;border-top:1px solid var(--border-soft);margin:14px 0;" />
         <h3 style="color:var(--gold-soft);font-size:0.95rem;margin-bottom:10px;">বিপক্ষ বোলার যোগ/আপডেট</h3>
         <div class="admin-grid-2">
-          <input class="field" id="bowl-name" placeholder="বোলারের নাম" />
+          <input class="field" id="bowl-name" list="opponent-players-datalist" placeholder="বোলারের নাম (স্কোয়াড থেকে বাছুন)" />
           <input class="field" id="bowl-overs" placeholder="ওভার (যেমন: 2.0)" />
         </div>
         <div class="admin-grid-2">
@@ -701,7 +606,15 @@
           <input class="field" id="pl-role" placeholder="রোল (অলরাউন্ডার / ব্যাটার / বোলার)" />
           <input class="field" id="pl-price" placeholder="মূল্য (যেমন: ৳25,000)" />
         </div>
-        <input class="field" id="pl-photo" placeholder="ছবির ফাইল (যেমন: Ahmed Habib.png)" />
+        <input type="hidden" id="pl-photo" value="" />
+        <label class="lbl">খেলোয়াড়ের ছবি (গ্যালারি থেকে বাছুন)</label>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px;">
+          <img id="pl-photo-preview" src="logo.png" alt="Preview" class="avatar" style="width:44px;height:44px;display:none;" onerror="this.style.display='none'" />
+          <div style="flex:1;min-width:0;">
+            <input type="file" accept="image/*" class="field" id="pl-photo-file" style="margin-bottom:4px;padding:6px;" onchange="window.handleImagePick('player', this)" />
+            <div id="pl-photo-status" style="font-size:0.72rem;color:var(--text-muted);">কোনো নতুন ছবি বাছা হয়নি</div>
+          </div>
+        </div>
         <input class="field" id="pl-note" placeholder="নোট / ঠিকানা" />
         <div class="btn-row">
           <button class="btn-muted" type="button" onclick="resetPlayerForm()">ক্লিয়ার</button>
@@ -718,7 +631,16 @@
         <input class="field" id="ow-role" placeholder="পদবি (যেমন: প্রধান স্বত্বাধিকারী)" />
         <div class="admin-grid-2">
           <input class="field" id="ow-phone" placeholder="মোবাইল নম্বর" />
-          <input class="field" id="ow-photo" placeholder="ছবির ফাইল (যেমন: Rehan.png)" />
+          <input type="hidden" id="ow-photo" value="" />
+          <div>
+            <label class="lbl">মালিকের ছবি (গ্যালারি)</label>
+            <input type="file" accept="image/*" class="field" id="ow-photo-file" style="margin-bottom:4px;padding:6px;" onchange="window.handleImagePick('owner', this)" />
+            <div id="ow-photo-status" style="font-size:0.72rem;color:var(--text-muted);">কোনো নতুন ছবি বাছা হয়নি</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px;">
+          <img id="ow-photo-preview" src="logo.png" alt="Preview" class="avatar" style="width:44px;height:44px;display:none;" onerror="this.style.display='none'" />
+          <span style="font-size:0.76rem;color:var(--text-muted);">প্রিভিউ</span>
         </div>
         <input class="field" id="ow-address" placeholder="ঠিকানা" />
         <input class="field" id="ow-bio" placeholder="পরিচিতি" />
@@ -817,40 +739,54 @@
       { name: "সাব্বির", balls: 6, runs: 5, wickets: 0 }
     ];
 
+    const DEFAULT_OPPONENT_SQUAD = ["রনি", "সাব্বির"];
+
     function cloneData(obj) { return typeof structuredClone === "function" ? structuredClone(obj) : JSON.parse(JSON.stringify(obj)); }
 
     let ownersData = cloneData(DEFAULT_OWNERS);
     let playersData = cloneData(DEFAULT_PLAYERS);
     let battingData = cloneData(DEFAULT_BATTING);
     let bowlingData = cloneData(DEFAULT_BOWLING);
+    let opponentSquadData = cloneData(DEFAULT_OPPONENT_SQUAD);
     let ballHistory = [];
     let undoStack = [];
     let currentSeason = "2026";
     let isScorerLoggedIn = false;
-    let matchMeta = {
-      toss: "BBE টসে জিতে ব্যাটিংয়ে",
-      t1Runs: "14/2",
-      t1Overs: "2.5",
-      t2Runs: "0/0",
-      t2Overs: "0.0",
-      status: "লাইভ"
-    };
+    let matchMeta = { toss: "BBE টসে জিতে ব্যাটিংয়ে", t1Runs: "14/2", t1Overs: "2.5", t2Runs: "0/0", t2Overs: "0.0", status: "লাইভ" };
     const MATCH_START_MS = Date.parse("2026-12-22T13:30:00+06:00");
 
-    function ballsToOvers(balls) {
-      const b = Math.max(0, Number(balls) || 0);
-      return `${Math.floor(b / 6)}.${b % 6}`;
+    function ballsToOvers(balls) { const b = Math.max(0, Number(balls) || 0); return `${Math.floor(b / 6)}.${b % 6}`; }
+    function oversToBalls(oversStr) { const parts = String(oversStr || "0.0").split("."); return (Number(parts[0]) || 0) * 6 + (Number(parts[1]) || 0); }
+
+    function getAllOpponentNames() {
+      const merged = new Set([
+        ...(opponentSquadData || []),
+        ...(bowlingData || []).map(bw => bw.name)
+      ].map(n => String(n || "").trim()).filter(Boolean));
+      return [...merged];
     }
-    function oversToBalls(oversStr) {
-      const parts = String(oversStr || "0.0").split(".");
-      return (Number(parts[0]) || 0) * 6 + (Number(parts[1]) || 0);
+
+    function ensureBowlerInBowlingData(name) {
+      const clean = String(name || "").trim();
+      if (!clean) return -1;
+      let idx = bowlingData.findIndex(bw => bw.name === clean);
+      if (idx === -1) {
+        bowlingData.push({ name: clean, balls: 0, runs: 0, wickets: 0 });
+        idx = bowlingData.length - 1;
+      }
+      return idx;
+    }
+
+    function syncWicketByFromBowler() {
+      const sel = document.getElementById('bbb-bowler');
+      const wBy = document.getElementById('bbb-wicket-by');
+      if (!sel || !wBy || !sel.value) return;
+      if (!wBy.value.trim()) wBy.value = sel.value;
     }
 
     function getSquadNamesForSeason(season = "2026") {
       const list = playersData[season] || playersData["2026"] || [];
-      return list
-        .map(p => (p && p.name ? String(p.name).trim() : ""))
-        .filter(name => name && !name.includes("পূর্ববর্তী সিজনের তথ্য"));
+      return list.map(p => (p && p.name ? String(p.name).trim() : "")).filter(n => n && !n.includes("পূর্ববর্তী সিজনের তথ্য"));
     }
 
     function toggleCustomBatterInput() {
@@ -863,25 +799,63 @@
     function populateBatterDropdown() {
       const sel = document.getElementById("bat-name-select");
       if (!sel) return;
-
       const prevVal = sel.value;
       const squadNames = getSquadNamesForSeason(currentSeason || "2026");
       const activeNames = new Set(battingData.map(b => b.name));
-
       let html = `<option value="">স্কোয়াড থেকে ব্যাটার নির্বাচন করুন</option>`;
-      html += squadNames
-        .map(name => {
-          const tag = activeNames.has(name) ? " (লাইনে আছে)" : "";
-          return `<option value="${name}">${name}${tag}</option>`;
-        })
-        .join("");
+      html += squadNames.map(name => `<option value="${name}">${name}${activeNames.has(name) ? " (লাইনে আছে)" : ""}</option>`).join("");
       html += `<option value="__custom__">+ অন্য নাম লিখুন...</option>`;
-
       sel.innerHTML = html;
-      if (prevVal && [...sel.options].some(o => o.value === prevVal)) {
-        sel.value = prevVal;
-      }
+      if (prevVal && [...sel.options].some(o => o.value === prevVal)) sel.value = prevVal;
       toggleCustomBatterInput();
+    }
+
+    function setPhotoPreview(prefix, value, statusText) {
+      const hidden = document.getElementById(`${prefix}-photo`);
+      const img = document.getElementById(`${prefix}-photo-preview`);
+      const st = document.getElementById(`${prefix}-photo-status`);
+      if (hidden) hidden.value = value || "";
+      if (img) {
+        if (value) { img.src = value; img.style.display = "block"; }
+        else { img.removeAttribute("src"); img.style.display = "none"; }
+      }
+      if (st && statusText) st.textContent = statusText;
+    }
+
+    function resetPlayerForm() {
+      ['pl-edit-idx', 'pl-name', 'pl-role', 'pl-price', 'pl-note'].forEach(id => { document.getElementById(id).value = ''; });
+      const f = document.getElementById('pl-photo-file'); if (f) f.value = '';
+      setPhotoPreview('pl', '', 'কোনো নতুন ছবি বাছা হয়নি');
+    }
+
+    function editPlayerRow(sec, idx) {
+      const p = playersData[sec]?.[idx]; if (!p) return;
+      document.getElementById('pl-season').value = sec;
+      document.getElementById('pl-edit-idx').value = String(idx);
+      document.getElementById('pl-name').value = p.name || '';
+      document.getElementById('pl-role').value = p.role || '';
+      document.getElementById('pl-price').value = p.price || '';
+      document.getElementById('pl-note').value = p.note || '';
+      const f = document.getElementById('pl-photo-file'); if (f) f.value = '';
+      setPhotoPreview('pl', p.photo || '', p.photo ? 'বর্তমান ছবি সংরক্ষিত আছে' : 'কোনো ছবি নেই');
+    }
+
+    function resetOwnerForm() {
+      ['ow-edit-idx', 'ow-name', 'ow-role', 'ow-phone', 'ow-address', 'ow-bio'].forEach(id => { document.getElementById(id).value = ''; });
+      const f = document.getElementById('ow-photo-file'); if (f) f.value = '';
+      setPhotoPreview('ow', '', 'কোনো নতুন ছবি বাছা হয়নি');
+    }
+
+    function editOwnerRow(idx) {
+      const o = ownersData[idx]; if (!o) return;
+      document.getElementById('ow-edit-idx').value = String(idx);
+      document.getElementById('ow-name').value = o.name || '';
+      document.getElementById('ow-role').value = o.role || '';
+      document.getElementById('ow-phone').value = o.phone || '';
+      document.getElementById('ow-address').value = o.address || '';
+      document.getElementById('ow-bio').value = o.bio || '';
+      const f = document.getElementById('ow-photo-file'); if (f) f.value = '';
+      setPhotoPreview('ow', o.photo || '', o.photo ? 'বর্তমান ছবি সংরক্ষিত আছে' : 'কোনো ছবি নেই');
     }
 
     function toggleDrawer(open) {
@@ -903,17 +877,13 @@
       switchAdminTab(tabKey);
     }
 
-    function handleAuthButtonClick() {
-      if (isScorerLoggedIn) openAdminPanel('bbb');
-      else openSheet('login');
-    }
+    function handleAuthButtonClick() { if (isScorerLoggedIn) openAdminPanel('bbb'); else openSheet('login'); }
 
     function updateCountdownAndSync() {
       const diff = MATCH_START_MS - Date.now();
       let label = "LIVE", isLive = true;
       if (diff > 0) {
-        isLive = false;
-        const s = Math.floor(diff / 1000);
+        isLive = false; const s = Math.floor(diff / 1000);
         label = `বাকি ${Math.floor(s / 86400)}d ${Math.floor((s % 86400) / 3600)}h ${Math.floor((s % 3600) / 60)}m`;
       }
       document.querySelectorAll('.match-countdown').forEach(el => { el.textContent = label; el.classList.toggle('is-live', isLive); });
@@ -923,8 +893,7 @@
 
     function updateLocalClock() {
       const now = new Date();
-      let tz = 'Local';
-      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local'; } catch (e) {}
+      let tz = 'Local'; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local'; } catch (e) {}
       let h = now.getHours(); const ampm = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
       document.getElementById('live-time').textContent = `${String(h).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')} ${ampm}`;
       document.getElementById('live-date').textContent = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
@@ -964,42 +933,39 @@
           : b.status === "out"
             ? `<span class="status-pill status-out">${b.dismissal || "আউট"}</span>`
             : `<span class="status-pill status-bench">${b.dismissal || "বাকি"}</span>`;
-        return `<tr>
-          <td><strong>${b.name}</strong></td>
-          <td class="num">${b.runs}</td>
-          <td class="num">${b.balls}</td>
-          <td class="num">${sr}</td>
-          <td>${badge}</td>
-        </tr>`;
+        return `<tr><td><strong>${b.name}</strong></td><td class="num">${b.runs}</td><td class="num">${b.balls}</td><td class="num">${sr}</td><td>${badge}</td></tr>`;
       }).join('');
 
       document.getElementById('bowling-table-body').innerHTML = bowlingData.map(bw => {
         const overs = ballsToOvers(bw.balls);
         const econ = bw.balls > 0 ? (bw.runs / (bw.balls / 6)).toFixed(2) : "0.00";
-        return `<tr>
-          <td><strong>${bw.name}</strong></td>
-          <td class="num">${overs}</td>
-          <td class="num">${bw.runs}</td>
-          <td class="num">${bw.wickets}</td>
-          <td class="num">${econ}</td>
-        </tr>`;
+        return `<tr><td><strong>${bw.name}</strong></td><td class="num">${overs}</td><td class="num">${bw.runs}</td><td class="num">${bw.wickets}</td><td class="num">${econ}</td></tr>`;
       }).join('');
 
       const logHtml = (ballHistory || []).slice(-12).reverse().map(x => `<span class="ball-chip">${x}</span>`).join('');
       document.getElementById('detail-ball-log').innerHTML = logHtml || `<span class="ball-chip">এখনও কোনো বল রেকর্ড হয়নি</span>`;
       document.getElementById('admin-ball-log').innerHTML = logHtml || `<span class="ball-chip">সাম্প্রতিক বল নেই</span>`;
 
+      const oppNames = getAllOpponentNames();
+      const datalist = document.getElementById('opponent-players-datalist');
+      if (datalist) datalist.innerHTML = oppNames.map(n => `<option value="${n}"></option>`).join('');
+
       const strikerSel = document.getElementById('bbb-striker');
-      const bowlerSel = document.getElementById('bbb-bowler');
       if (strikerSel) {
         const prev = strikerSel.value;
         strikerSel.innerHTML = battingData.map((b, i) => `<option value="${i}">${b.name} (${b.runs}/${b.balls})</option>`).join('');
         if (prev) strikerSel.value = prev;
       }
+
+      const bowlerSel = document.getElementById('bbb-bowler');
       if (bowlerSel) {
         const prevB = bowlerSel.value;
-        bowlerSel.innerHTML = bowlingData.map((bw, i) => `<option value="${i}">${bw.name} (${ballsToOvers(bw.balls)})</option>`).join('');
-        if (prevB) bowlerSel.value = prevB;
+        bowlerSel.innerHTML = oppNames.map(name => {
+          const bw = bowlingData.find(x => x.name === name);
+          const meta = bw ? `${ballsToOvers(bw.balls)} ov, ${bw.wickets}W` : "নতুন";
+          return `<option value="${name}">${name} (${meta})</option>`;
+        }).join('');
+        if (prevB && oppNames.includes(prevB)) bowlerSel.value = prevB;
       }
     }
 
@@ -1032,6 +998,12 @@
           <button class="btn-sm btn-danger" type="button" onclick="window.removeBatter(${i})">রিমুভ</button>
         </div>`).join('');
 
+      document.getElementById('adm-opp-squad-list').innerHTML = (opponentSquadData || []).map((name, i) => `
+        <div class="admin-row-card">
+          <div><strong style="color:#fff;font-size:0.84rem;">${name}</strong><div style="font-size:0.72rem;color:var(--text-muted);">মাঝেরগাও সিক্সার্স স্কোয়াড</div></div>
+          <button class="btn-sm btn-danger" type="button" onclick="window.removeOpponentPlayer(${i})">রিমুভ</button>
+        </div>`).join('') || `<div style="font-size:0.78rem;color:var(--text-muted);">বিপক্ষ স্কোয়াডে কোনো নাম নেই।</div>`;
+
       document.getElementById('adm-bowl-list').innerHTML = bowlingData.map((bw, i) => `
         <div class="admin-row-card">
           <div><strong style="color:#fff;font-size:0.84rem;">${bw.name}</strong><div style="font-size:0.72rem;color:var(--text-muted);">${ballsToOvers(bw.balls)} ওভার • ${bw.runs} রান • ${bw.wickets} W</div></div>
@@ -1039,8 +1011,7 @@
         </div>`).join('');
 
       const pSec = document.getElementById('pl-season')?.value || '2026';
-      const pList = playersData[pSec] || [];
-      document.getElementById('adm-players-list').innerHTML = pList.map((p, i) => `
+      document.getElementById('adm-players-list').innerHTML = (playersData[pSec] || []).map((p, i) => `
         <div class="admin-row-card">
           <div><strong style="color:#fff;font-size:0.86rem;">${p.name}</strong><div style="font-size:0.74rem;color:var(--text-muted);">${p.role} • ${p.price}</div></div>
           <div class="admin-row-actions">
@@ -1058,32 +1029,6 @@
           </div>
         </div>`).join('');
     }
-
-    function editPlayerRow(sec, idx) {
-      const p = playersData[sec]?.[idx]; if (!p) return;
-      document.getElementById('pl-season').value = sec;
-      document.getElementById('pl-edit-idx').value = String(idx);
-      document.getElementById('pl-name').value = p.name || '';
-      document.getElementById('pl-role').value = p.role || '';
-      document.getElementById('pl-price').value = p.price || '';
-      document.getElementById('pl-photo').value = p.photo || '';
-      document.getElementById('pl-note').value = p.note || '';
-    }
-
-    function resetPlayerForm() { ['pl-edit-idx', 'pl-name', 'pl-role', 'pl-price', 'pl-photo', 'pl-note'].forEach(id => { document.getElementById(id).value = ''; }); }
-
-    function editOwnerRow(idx) {
-      const o = ownersData[idx]; if (!o) return;
-      document.getElementById('ow-edit-idx').value = String(idx);
-      document.getElementById('ow-name').value = o.name || '';
-      document.getElementById('ow-role').value = o.role || '';
-      document.getElementById('ow-phone').value = o.phone || '';
-      document.getElementById('ow-photo').value = o.photo || '';
-      document.getElementById('ow-address').value = o.address || '';
-      document.getElementById('ow-bio').value = o.bio || '';
-    }
-
-    function resetOwnerForm() { ['ow-edit-idx', 'ow-name', 'ow-role', 'ow-phone', 'ow-photo', 'ow-address', 'ow-bio'].forEach(id => { document.getElementById(id).value = ''; }); }
 
     function showOwnerDetail(i) {
       const o = ownersData[i]; if (!o) return;
@@ -1105,11 +1050,7 @@
 
     function closeModal() { document.getElementById('detailModal').classList.remove('show'); }
     function closeSheet() { document.getElementById('sheetModal').classList.remove('show'); }
-
-    function shareApp() {
-      if (navigator.share) navigator.share({ title: 'বোগলা বাজার এক্সপ্রেস', url: window.location.href }).catch(() => {});
-      else alert('শেয়ার লিংক: ' + window.location.href);
-    }
+    function shareApp() { if (navigator.share) navigator.share({ title: 'বোগলা বাজার এক্সপ্রেস', url: window.location.href }).catch(() => {}); else alert('শেয়ার লিংক: ' + window.location.href); }
 
     function openSheet(type) {
       const box = document.getElementById('sheet-box');
@@ -1149,6 +1090,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, updateEmail, updatePassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getDatabase, ref, onValue, set, push, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAsy1AgbchyjlTX72CEEciTzMiFcj0wvug",
@@ -1164,9 +1106,54 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getDatabase(app);
+    const storage = getStorage(app);
     const SCORER_UIDS = new Set(["OvlT4rTOFQTogqjFC1FnKn2tDkD3"]);
     const ADMIN_AVATARS = { "OvlT4rTOFQTogqjFC1FnKn2tDkD3": "Jahangir.png" };
     let currentUser = null, currentRole = "viewer";
+
+    function compressImageToDataUrl(file, maxSize = 600, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.handleImagePick = async (kind, inputEl) => {
+      if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
+      const file = inputEl?.files?.[0]; if (!file) return;
+      const prefix = kind === "owner" ? "ow" : "pl";
+      const statusEl = document.getElementById(`${prefix}-photo-status`);
+      if (statusEl) statusEl.textContent = "ছবি আপলোড হচ্ছে...";
+      try {
+        const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+        const sRef = storageRef(storage, `bbe_app/${kind}s/${safeName}`);
+        await uploadBytes(sRef, file);
+        const url = await getDownloadURL(sRef);
+        setPhotoPreview(prefix, url, "Storage-এ আপলোড সম্পন্ন");
+      } catch (err) {
+        try {
+          const compressed = await compressImageToDataUrl(file);
+          setPhotoPreview(prefix, compressed, "লোকাল কম্প্রেসড ছবি প্রস্তুত");
+        } catch (e2) {
+          if (statusEl) statusEl.textContent = "ছবি লোড করা যায়নি";
+          alert("ছবি প্রসেস করতে সমস্যা হয়েছে: " + e2.message);
+        }
+      }
+    };
 
     window.fbLogin = async () => {
       const email = document.getElementById('fb-email').value.trim();
@@ -1228,6 +1215,7 @@
       }
       if (data.scorecard?.batting) battingData = Object.values(data.scorecard.batting);
       if (data.scorecard?.bowling) bowlingData = Object.values(data.scorecard.bowling);
+      if (data.scorecard?.opponentSquad) opponentSquadData = Object.values(data.scorecard.opponentSquad);
       if (data.scorecard?.ballHistory) ballHistory = Object.values(data.scorecard.ballHistory);
       if (data.owners) { ownersData = Object.values(data.owners); renderOwners(); }
       if (data.players) {
@@ -1258,18 +1246,45 @@
 
     async function syncScorecardToFirebase(actionLabel) {
       await set(ref(db, 'bbe_app/matches/current'), matchMeta);
-      await set(ref(db, 'bbe_app/scorecard'), { batting: battingData, bowling: bowlingData, ballHistory: ballHistory.slice(-40) });
+      await set(ref(db, 'bbe_app/scorecard'), {
+        batting: battingData,
+        bowling: bowlingData,
+        opponentSquad: opponentSquadData,
+        ballHistory: ballHistory.slice(-40)
+      });
       await writeAudit(actionLabel, "scorecard", matchMeta.t1Runs);
     }
+
+    window.addOpponentPlayer = async () => {
+      if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
+      const inp = document.getElementById('opp-player-name');
+      const name = (inp?.value || '').trim();
+      if (!name) return;
+      if (!opponentSquadData.includes(name)) opponentSquadData.push(name);
+      ensureBowlerInBowlingData(name);
+      inp.value = '';
+      await syncScorecardToFirebase("OPP_SQUAD_ADD");
+      renderScorecard(); renderAdminLists();
+    };
+
+    window.removeOpponentPlayer = async (i) => {
+      if (currentRole !== "scorer") return;
+      const target = opponentSquadData[i] || "এই খেলোয়াড়";
+      if (!confirm(`বিপক্ষ স্কোয়াড থেকে "${target}" ডিলিট করবেন?`)) return;
+      opponentSquadData.splice(i, 1);
+      await syncScorecardToFirebase("OPP_SQUAD_DEL");
+      renderScorecard(); renderAdminLists();
+    };
 
     window.recordBall = async (runs, isWicket, extraType) => {
       if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
       undoStack.push({ matchMeta: cloneData(matchMeta), battingData: cloneData(battingData), bowlingData: cloneData(bowlingData), ballHistory: cloneData(ballHistory) });
 
       const batIdx = Number(document.getElementById('bbb-striker').value || 0);
-      const bowlIdx = Number(document.getElementById('bbb-bowler').value || 0);
+      const bowlerName = document.getElementById('bbb-bowler').value || opponentSquadData[0] || "বোলার";
+      const bowlIdx = ensureBowlerInBowlingData(bowlerName);
       const batter = battingData[batIdx] || { name: "ব্যাটার", runs: 0, balls: 0, status: "batting", dismissal: "ব্যাটিংয়ে" };
-      const bowler = bowlingData[bowlIdx] || { name: "বোলার", balls: 0, runs: 0, wickets: 0 };
+      const bowler = bowlingData[bowlIdx];
 
       let [curR, curW] = String(matchMeta.t1Runs || "0/0").split("/").map(n => Number(n) || 0);
       let totalBalls = oversToBalls(matchMeta.t1Overs);
@@ -1286,6 +1301,7 @@
           curW += 1; bowler.wickets += 1; batter.status = "out";
           const wType = document.getElementById('bbb-wicket-type').value;
           const wBy = document.getElementById('bbb-wicket-by').value.trim() || bowler.name;
+          if (!opponentSquadData.includes(wBy)) opponentSquadData.push(wBy);
           batter.dismissal = `${wType} ${wBy}`;
           const nextBat = battingData.find(x => x.status === "bench");
           if (nextBat) { nextBat.status = "batting"; nextBat.dismissal = "ব্যাটিংয়ে"; }
@@ -1311,20 +1327,11 @@
     window.resetScorecardAll = async () => {
       if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
       if (!confirm("পুরো স্কোরকার্ড (ব্যাটার, বোলার, ওভার ও বল লগ) রিসেট করে 0/0 করবেন?")) return;
-
       undoStack.push({ matchMeta: cloneData(matchMeta), battingData: cloneData(battingData), bowlingData: cloneData(bowlingData), ballHistory: cloneData(ballHistory) });
-
-      battingData = battingData.map((b, idx) => ({
-        ...b,
-        runs: 0,
-        balls: 0,
-        status: idx < 2 ? "batting" : "bench",
-        dismissal: idx < 2 ? "ব্যাটিংয়ে" : "বাকি"
-      }));
+      battingData = battingData.map((b, idx) => ({ ...b, runs: 0, balls: 0, status: idx < 2 ? "batting" : "bench", dismissal: idx < 2 ? "ব্যাটিংয়ে" : "বাকি" }));
       bowlingData = bowlingData.map(bw => ({ ...bw, balls: 0, runs: 0, wickets: 0 }));
       ballHistory = [];
       matchMeta = { ...matchMeta, t1Runs: "0/0", t1Overs: "0.0", t2Runs: "0/0", t2Overs: "0.0", status: "নতুন ইনিংস শুরু" };
-
       await syncScorecardToFirebase("RESET_SCORECARD");
       alert("স্কোরকার্ড রিসেট হয়েছে!");
     };
@@ -1333,44 +1340,28 @@
       if (currentRole !== "scorer") return;
       const sel = document.getElementById("bat-name-select");
       const customInp = document.getElementById("bat-name-custom");
-      const name = sel?.value === "__custom__"
-        ? (customInp?.value || "").trim()
-        : (sel?.value || "").trim();
+      const name = sel?.value === "__custom__" ? (customInp?.value || "").trim() : (sel?.value || "").trim();
       if (!name) return alert("স্কোয়াড থেকে ব্যাটার নির্বাচন করুন বা নাম লিখুন।");
-
-      const row = {
-        name,
-        status: document.getElementById('bat-status').value,
-        runs: Number(document.getElementById('bat-runs').value) || 0,
-        balls: Number(document.getElementById('bat-balls').value) || 0,
-        dismissal: document.getElementById('bat-dismissal').value.trim() || "ব্যাটিংয়ে"
-      };
+      const row = { name, status: document.getElementById('bat-status').value, runs: Number(document.getElementById('bat-runs').value) || 0, balls: Number(document.getElementById('bat-balls').value) || 0, dismissal: document.getElementById('bat-dismissal').value.trim() || "ব্যাটিংয়ে" };
       const idx = battingData.findIndex(x => x.name === name);
       if (idx >= 0) battingData[idx] = row; else battingData.push(row);
       if (customInp) customInp.value = "";
       await syncScorecardToFirebase("BAT_SAVE");
-      populateBatterDropdown();
-      renderAdminLists();
-      alert("ব্যাটার সেভ হয়েছে!");
+      populateBatterDropdown(); renderAdminLists(); alert("ব্যাটার সেভ হয়েছে!");
     };
 
     window.removeBatter = async (i) => {
       if (currentRole !== "scorer") return;
       const target = battingData[i]?.name || "এই ব্যাটার";
       if (!confirm(`"${target}"-কে ব্যাটিং তালিকা থেকে ডিলিট করবেন?`)) return;
-      battingData.splice(i, 1);
-      await syncScorecardToFirebase("BAT_DEL");
+      battingData.splice(i, 1); await syncScorecardToFirebase("BAT_DEL");
     };
 
     window.addOrUpdateBowler = async () => {
       if (currentRole !== "scorer") return;
       const name = document.getElementById('bowl-name').value.trim(); if (!name) return;
-      const row = {
-        name,
-        balls: oversToBalls(document.getElementById('bowl-overs').value || "0.0"),
-        runs: Number(document.getElementById('bowl-runs').value) || 0,
-        wickets: Number(document.getElementById('bowl-wkts').value) || 0
-      };
+      if (!opponentSquadData.includes(name)) opponentSquadData.push(name);
+      const row = { name, balls: oversToBalls(document.getElementById('bowl-overs').value || "0.0"), runs: Number(document.getElementById('bowl-runs').value) || 0, wickets: Number(document.getElementById('bowl-wkts').value) || 0 };
       const idx = bowlingData.findIndex(x => x.name === name);
       if (idx >= 0) bowlingData[idx] = row; else bowlingData.push(row);
       await syncScorecardToFirebase("BOWL_SAVE");
@@ -1381,8 +1372,7 @@
       if (currentRole !== "scorer") return;
       const target = bowlingData[i]?.name || "এই বোলার";
       if (!confirm(`"${target}"-কে বোলিং তালিকা থেকে ডিলিট করবেন?`)) return;
-      bowlingData.splice(i, 1);
-      await syncScorecardToFirebase("BOWL_DEL");
+      bowlingData.splice(i, 1); await syncScorecardToFirebase("BOWL_DEL");
     };
 
     window.saveScoreForm = async () => {
@@ -1395,8 +1385,7 @@
         t2Overs: document.getElementById('sc-t2-overs').value.trim() || '0.0',
         status: document.getElementById('sc-status').value.trim() || 'লাইভ'
       };
-      await syncScorecardToFirebase("SCORE_SAVE");
-      alert("লাইভ স্কোর আপডেট হয়েছে!");
+      await syncScorecardToFirebase("SCORE_SAVE"); alert("লাইভ স্কোর আপডেট হয়েছে!");
     };
 
     window.savePlayerForm = async () => {
