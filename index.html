@@ -164,7 +164,7 @@
     .countdown-pill { background: rgba(22, 163, 74, 0.18); color: #86efac; border: 1px solid rgba(134, 239, 172, 0.32); font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
     .countdown-pill.is-live { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border-color: rgba(239, 68, 68, 0.5); }
     .detail-hint { font-size: 0.74rem; color: var(--gold-soft); font-weight: 600; }
-    .match-meta-row { display: flex; justify-content: space-between; font-size: 0.75rem; color: #cbd5e1; margin-bottom: 8px; gap: 8px; }
+    .match-meta-row { display: flex; justify-content: space-between; font-size: 0.75rem; color: #cbd5e1; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
     .match-teams { display: flex; justify-content: space-between; align-items: center; margin: 8px 0; gap: 8px; }
     .team-score { flex: 1; min-width: 0; }
     .team-head { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
@@ -508,12 +508,39 @@
         <h2 class="section-title">খেলার লাইভ স্কোর</h2>
         <button class="btn-gold admin-only hidden" type="button" onclick="openAdminPanel('bbb')">⚡ বল-বাই-বল</button>
       </div>
-      <div class="score-card no-click" onclick="switchTab('score-detail')">
+      <div class="score-card no-click" onclick="switchTab('score-detail')" style="cursor:pointer;">
         <div class="score-top">
-          <div class="score-badges"><span class="season-pill">DPL সিজন ১৩</span><span class="countdown-pill match-countdown">শুরু হতে বাকি...</span></div>
+          <div class="score-badges">
+            <span class="season-pill">DPL সিজন ১৩</span>
+            <span class="countdown-pill match-countdown">শুরু হতে বাকি...</span>
+          </div>
           <span class="detail-hint">স্কোরকার্ড দেখুন ›</span>
         </div>
-        <div class="match-meta-row"><span>ভেন্যু: দোয়ারাবাজার মডেল উচ্চ বিদ্যালয় মাঠ, সুনামগঞ্জ</span></div>
+        <div class="match-meta-row">
+          <span id="scores-toss">টস: টস এখনো হয়নি</span>
+          <span>ভেন্যু: দোয়ারাবাজার মডেল উচ্চ বিদ্যালয় মাঠ</span>
+        </div>
+        <div class="match-teams">
+          <div class="team-score">
+            <div class="team-head">
+              <img src="logo.png" alt="BBE" class="team-logo" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline-flex';">
+              <span class="team-logo" style="display:none;">BBE</span>
+              <h3>বোগলা বাজার এক্সপ্রেস</h3>
+            </div>
+            <div class="runs" id="scores-t1-runs">0/0</div>
+            <div class="overs" id="scores-t1-overs">ওভার 0.0</div>
+          </div>
+          <div class="vs">VS</div>
+          <div class="team-score right" style="text-align:right;">
+            <div class="team-head">
+              <h3>মাঝেরগাও সিক্সার্স</h3>
+              <img src="mg.png" alt="MS" class="team-logo" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline-flex';">
+              <span class="team-logo" style="display:none;">MS</span>
+            </div>
+            <div class="runs" id="scores-t2-runs" style="color:#d1d5db;">0/0</div>
+            <div class="overs" id="scores-t2-overs">ওভার 0.0</div>
+          </div>
+        </div>
         <div class="match-status" id="scores-tab-summary">0/0 (0.0 ওভার) • বিস্তারিত দেখতে ক্লিক করুন</div>
       </div>
     </section>
@@ -642,8 +669,8 @@
         <h3 style="color:var(--gold-soft);font-size:0.95rem;margin-bottom:10px;">ম্যানুয়াল স্কোর ও টস আপডেট</h3>
         <input class="field" id="sc-toss" placeholder="টস (যেমন: BBE টসে জিতে ব্যাটিংয়ে)" />
         <div class="admin-grid-2">
-          <input class="field" id="sc-t1-runs" placeholder="BBE রান/উইকেট (যেমন: 12/1)" />
-          <input class="field" id="sc-t1-overs" placeholder="BBE ওভার (যেমন: 2.4)" />
+          <input class="field" id="sc-t1-runs" placeholder="BBE রান/উইকেট (যেমন: 14/2)" />
+          <input class="field" id="sc-t1-overs" placeholder="BBE ওভার (যেমন: 2.5)" />
           <input class="field" id="sc-t2-runs" placeholder="বিপক্ষ রান/উইকেট (যেমন: 0/0)" />
           <input class="field" id="sc-t2-overs" placeholder="বিপক্ষ ওভার (যেমন: 0.0)" />
         </div>
@@ -792,8 +819,8 @@
     let isScorerLoggedIn = false;
     let matchMeta = {
       toss: "BBE টসে জিতে ব্যাটিংয়ে",
-      t1Runs: "12/1",
-      t1Overs: "2.4",
+      t1Runs: "14/2",
+      t1Overs: "2.5",
       t2Runs: "0/0",
       t2Overs: "0.0",
       status: "লাইভ"
@@ -866,10 +893,15 @@
     function renderScorecard() {
       document.getElementById('live-toss').textContent = `টস: ${matchMeta.toss}`;
       document.getElementById('detail-toss').textContent = `টস: ${matchMeta.toss}`;
+      document.getElementById('scores-toss').textContent = `টস: ${matchMeta.toss}`;
       document.getElementById('live-t1-runs').textContent = matchMeta.t1Runs;
       document.getElementById('live-t1-overs').textContent = `ওভার ${matchMeta.t1Overs}`;
       document.getElementById('live-t2-runs').textContent = matchMeta.t2Runs;
       document.getElementById('live-t2-overs').textContent = `ওভার ${matchMeta.t2Overs}`;
+      document.getElementById('scores-t1-runs').textContent = matchMeta.t1Runs;
+      document.getElementById('scores-t1-overs').textContent = `ওভার ${matchMeta.t1Overs}`;
+      document.getElementById('scores-t2-runs').textContent = matchMeta.t2Runs;
+      document.getElementById('scores-t2-overs').textContent = `ওভার ${matchMeta.t2Overs}`;
       document.getElementById('live-status-text').textContent = matchMeta.status;
       document.getElementById('detail-t1-runs').textContent = matchMeta.t1Runs;
       document.getElementById('detail-t1-overs').textContent = `ওভার ${matchMeta.t1Overs}`;
