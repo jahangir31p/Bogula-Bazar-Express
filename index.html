@@ -226,7 +226,7 @@
       background: rgba(3, 8, 5, 0.92) !important;
       display: none;
       z-index: 300;
-      padding: 24px 14px 36px;
+      padding: 28px 14px 36px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
@@ -237,7 +237,7 @@
       border-radius: 16px;
       max-width: 390px;
       width: 100%;
-      margin: 24px auto 28px;
+      margin: 28px auto 28px;
       padding: 22px 18px 20px;
       text-align: center;
       position: relative;
@@ -595,8 +595,12 @@
       "2024": [{ name: "পূর্ববর্তী সিজনের তথ্য", price: "-", role: "খেলোয়াড় তালিকা", photo: "", note: "সিজন ১২-এর খেলোয়াড়দের নাম আপডেট হবে শিঘ্রই।" }]
     };
 
-    let ownersData = structuredClone(DEFAULT_OWNERS);
-    let playersData = structuredClone(DEFAULT_PLAYERS);
+    function cloneData(obj) {
+      return typeof structuredClone === "function" ? structuredClone(obj) : JSON.parse(JSON.stringify(obj));
+    }
+
+    let ownersData = cloneData(DEFAULT_OWNERS);
+    let playersData = cloneData(DEFAULT_PLAYERS);
     let currentSeason = "2026";
     const MATCH_START_MS = Date.parse("2026-12-22T13:30:00+06:00");
 
@@ -802,6 +806,7 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getDatabase(app);
+    const SCORER_UIDS = new Set(["OvlT4rTOFQTogqjFC1FnKn2tDkD3"]);
     const ADMIN_AVATARS = { "OvlT4rTOFQTogqjFC1FnKn2tDkD3": "Jahangir.png" };
     let currentUser = null, currentRole = "viewer";
 
@@ -831,12 +836,21 @@
     }
 
     onAuthStateChanged(auth, (user) => {
-      currentUser = user; currentRole = "viewer";
+      currentUser = user;
+      currentRole = "viewer";
       if (user) {
-        onValue(ref(db, `roles/${user.uid}`), (snap) => {
-          currentRole = snap.val() === "scorer" ? "scorer" : "viewer";
+        if (SCORER_UIDS.has(user.uid) || user.email?.toLowerCase() === "jalam3266@gmail.com") {
+          currentRole = "scorer";
           applyUI();
-          if (currentRole === "scorer") bindAudit();
+          bindAudit();
+        }
+        onValue(ref(db, `roles/${user.uid}`), (snap) => {
+          const roleVal = String(snap.val() || "").trim().toLowerCase();
+          if (roleVal === "scorer" || SCORER_UIDS.has(user.uid)) {
+            currentRole = "scorer";
+            applyUI();
+            bindAudit();
+          }
         });
       }
       applyUI();
