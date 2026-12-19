@@ -165,24 +165,11 @@
     .match-status { font-size: 0.82rem; color: #fef08a; margin-top: 10px; border-top: 1px dashed rgba(250, 204, 21, 0.25); padding-top: 8px; text-align: center; font-weight: 600; }
     .sync-footer-row { display: flex; justify-content: space-between; margin-top: 6px; font-size: 0.69rem; color: #9ca3af; }
 
-    /* Compact 3-Chip Hub Strip (replaces bulky banner) */
-    .hub-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin-bottom: 10px;
-    }
+    /* Compact 3-Chip Hub Strip */
+    .hub-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
     .hub-chip {
-      background: var(--surface-1);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-soft);
-      border-radius: 12px;
-      padding: 8px 6px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      text-align: center;
+      background: var(--surface-1); border: 1px solid var(--border-gold); color: var(--gold-soft);
+      border-radius: 12px; padding: 8px 6px; font-size: 0.76rem; font-weight: 700; cursor: pointer; font-family: inherit; text-align: center;
     }
     .hub-chip:hover { background: var(--surface-2); }
 
@@ -196,16 +183,16 @@
     .budget-item span { display: block; font-size: 0.74rem; color: var(--text-muted); }
     .budget-item strong { font-size: 0.94rem; color: var(--gold-soft); }
 
-    .season-bar { display: flex; gap: 8px; margin-bottom: 14px; }
+    .season-bar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
     .season-btn { background: var(--surface-1); color: var(--text-main); border: 1px solid var(--border-soft); padding: 6px 14px; border-radius: 20px; font-size: 0.84rem; cursor: pointer; font-family: inherit; }
     .season-btn.active { background: var(--primary); border-color: var(--gold); color: #fff; font-weight: 600; }
 
-    .list-item { background: var(--surface-1); border: 1px solid var(--border-soft); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; cursor: pointer; }
-    .list-left { display: flex; align-items: center; gap: 12px; }
+    .list-item { background: var(--surface-1); border: 1px solid var(--border-soft); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; cursor: pointer; }
+    .list-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); background: #1f2937; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--gold-soft); flex-shrink: 0; }
     .item-name { font-size: 0.98rem; font-weight: 600; }
     .item-sub { font-size: 0.78rem; color: var(--text-muted); }
-    .item-tag { font-size: 0.76rem; color: var(--gold-soft); font-weight: 600; }
+    .item-tag { font-size: 0.76rem; color: var(--gold-soft); font-weight: 600; flex-shrink: 0; }
 
     .dev-card, .detail-panel { background: var(--surface-1); border: 1px solid var(--border-gold); border-radius: 14px; padding: 16px; }
     .dev-card { text-align: center; }
@@ -216,6 +203,15 @@
     .stat-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--border-soft); font-size: 0.86rem; }
     .stat-row:last-child { border-bottom: none; }
 
+    .admin-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .admin-mini-list { margin-top: 12px; }
+    .admin-row-card {
+      background: #06100a; border: 1px solid var(--border-soft); border-radius: 10px;
+      padding: 9px 11px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .admin-row-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .btn-sm { padding: 5px 9px; font-size: 0.74rem; border-radius: 8px; cursor: pointer; border: none; font-family: inherit; font-weight: 700; }
+
     .club-footer { padding: 14px 10px 12px; border-top: 1px solid var(--border-gold); margin-top: 18px; text-align: center; }
     .powered-badge { display: inline-block; font-size: 0.76rem; font-weight: 700; color: var(--gold-soft); background: rgba(250, 204, 21, 0.08); border: 1px solid rgba(250, 204, 21, 0.28); padding: 6px 14px; border-radius: 999px; }
 
@@ -225,15 +221,16 @@
 
     .modal-overlay {
       position: fixed; inset: 0;
-      background: rgba(3, 8, 5, 0.9) !important;
+      background: rgba(3, 8, 5, 0.92) !important;
       display: none; align-items: center; justify-content: center;
-      z-index: 300; padding: 16px;
+      z-index: 300; padding: 16px; overflow-y: auto;
     }
     .modal-overlay.show { display: flex; }
     .modal-box {
       background: #0d1f15 !important;
       border: 1.5px solid var(--gold) !important;
       border-radius: 16px; max-width: 390px; width: 100%;
+      min-height: 220px; flex-shrink: 0;
       padding: 20px 18px; text-align: center; position: relative;
       max-height: 88vh; overflow-y: auto;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
@@ -247,7 +244,7 @@
       border: 1px solid rgba(250, 204, 21, 0.3) !important; color: #ffffff !important;
       border-radius: 10px; padding: 10px 12px; font-size: 0.9rem; margin-bottom: 10px; font-family: inherit;
     }
-    .btn-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
+    .btn-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; flex-wrap: wrap; }
     .btn-gold { background: var(--gold); color: #07110c; border: none; border-radius: 10px; padding: 9px 14px; font-weight: 700; font-size: 0.84rem; cursor: pointer; font-family: inherit; }
     .btn-danger { background: var(--danger); color: #fff; border: none; border-radius: 10px; padding: 9px 14px; font-weight: 700; font-size: 0.84rem; cursor: pointer; font-family: inherit; }
     .btn-muted { background: rgba(255,255,255,0.08); color: #e5e7eb; border: 1px solid var(--border-soft); border-radius: 10px; padding: 9px 12px; font-size: 0.84rem; cursor: pointer; font-family: inherit; }
@@ -290,7 +287,7 @@
     <button class="drawer-item" onclick="switchTab('owners'); toggleDrawer(false);">👔 টিম মালিক লিস্ট</button>
     <button class="drawer-item" onclick="switchTab('players'); toggleDrawer(false);">🏏 খেলোয়াড়দের লিস্ট</button>
     <button class="drawer-item" onclick="switchTab('ai-panel'); toggleDrawer(false);">🤖 BBE AI অ্যাসিস্ট্যান্ট</button>
-    <button class="drawer-item admin-only hidden" onclick="switchTab('admin-crud'); toggleDrawer(false);">🛠️ অ্যাডমিন CRUD প্যানেল</button>
+    <button class="drawer-item admin-only hidden" onclick="switchTab('admin-crud'); toggleDrawer(false);">🛠️ Scorer ম্যানেজমেন্ট (স্কোর/টিম)</button>
     <button class="drawer-item admin-only hidden" onclick="switchTab('audit-log'); toggleDrawer(false);">📜 Audit Log (Scorer)</button>
     <button class="drawer-item" onclick="switchTab('settings'); toggleDrawer(false);">⚙️ Settings & Privacy</button>
     <button class="drawer-item" id="drawerLoginBtn" onclick="toggleDrawer(false); openSheet('login');">🔐 অ্যাডমিন লগইন</button>
@@ -356,7 +353,7 @@
       <div class="hub-strip">
         <button class="hub-chip" type="button" onclick="switchTab('score-detail')">📊 স্কোরকার্ড</button>
         <button class="hub-chip" type="button" onclick="switchTab('ai-panel')">🤖 BBE AI</button>
-        <button class="hub-chip" type="button" onclick="switchTab('scores')">🏏 লাইভ হাব</button>
+        <button class="hub-chip admin-only hidden" type="button" onclick="switchTab('admin-crud')">🛠️ Scorer প্যানেল</button>
       </div>
 
       <div class="quick-grid">
@@ -437,24 +434,71 @@
       </div>
     </section>
 
+    <!-- Scorer Management Panel (Score + Players + Owners Form CRUD) -->
     <section id="admin-crud" class="section admin-only hidden">
-      <h2 class="section-title">🛠️ অ্যাডমিন CRUD প্যানেল (Scorer)</h2>
-      <div class="detail-panel">
-        <select class="field" id="crud-section" onchange="previewCrud()">
-          <option value="matches">matches (লাইভ স্কোর)</option>
-          <option value="players">players (খেলোয়াড়)</option>
-          <option value="owners">owners (টিম মালিক)</option>
-          <option value="fixtures">fixtures (ফিক্সচার)</option>
-          <option value="pointsTable">pointsTable (পয়েন্ট টেবিল)</option>
-          <option value="history">history (হিস্ট্রি)</option>
-        </select>
-        <input class="field" id="crud-key" placeholder="কী / আইডি (যেমন: current)" />
-        <textarea class="field" id="crud-json" rows="4" placeholder='{"t1Runs":"45/1","t1Overs":"5.2","toss":"BBE টসে জিতেছে"}'></textarea>
-        <div class="btn-row">
-          <button class="btn-gold" type="button" onclick="crudSave()">সেভ / আপডেট</button>
-          <button class="btn-danger" type="button" onclick="crudDelete()">ডিলিট</button>
+      <h2 class="section-title">🛠️ Scorer ম্যানেজমেন্ট প্যানেল</h2>
+
+      <div class="season-bar">
+        <button class="season-btn active" id="adm-tab-score" type="button" onclick="switchAdminTab('score')">🏏 স্কোর আপডেট</button>
+        <button class="season-btn" id="adm-tab-player" type="button" onclick="switchAdminTab('player')">👤 খেলোয়াড়</button>
+        <button class="season-btn" id="adm-tab-owner" type="button" onclick="switchAdminTab('owner')">👔 টিম মালিক</button>
+      </div>
+
+      <!-- Score Form -->
+      <div class="detail-panel" id="adm-pane-score">
+        <h3 style="color:var(--gold-soft);font-size:0.95rem;margin-bottom:10px;">লাইভ স্কোর আপডেট</h3>
+        <input class="field" id="sc-toss" placeholder="টস (যেমন: BBE টসে জিতে ব্যাটিংয়ে)" />
+        <div class="admin-grid-2">
+          <input class="field" id="sc-t1-runs" placeholder="BBE রান/উইকেট (যেমন: 85/2)" />
+          <input class="field" id="sc-t1-overs" placeholder="BBE ওভার (যেমন: 10.4)" />
+          <input class="field" id="sc-t2-runs" placeholder="বিপক্ষ রান/উইকেট (যেমন: 0/0)" />
+          <input class="field" id="sc-t2-overs" placeholder="বিপক্ষ ওভার (যেমন: 0.0)" />
         </div>
-        <pre id="crud-preview" style="margin-top:10px;background:#040906;padding:8px;border-radius:8px;font-size:0.75rem;max-height:180px;overflow:auto;color:#86efac;"></pre>
+        <input class="field" id="sc-status" placeholder="স্ট্যাটাস (যেমন: ম্যাচ লাইভ চলছে)" />
+        <div class="btn-row">
+          <button class="btn-gold" type="button" onclick="window.saveScoreForm()">স্কোর সেভ করুন</button>
+        </div>
+      </div>
+
+      <!-- Player Form -->
+      <div class="detail-panel hidden" id="adm-pane-player">
+        <h3 style="color:var(--gold-soft);font-size:0.95rem;margin-bottom:10px;">খেলোয়াড় যোগ / এডিট / ডিলিট</h3>
+        <select class="field" id="pl-season" onchange="renderAdminLists()">
+          <option value="2026">সিজন ২০২৬</option>
+          <option value="2024">সিজন ২০২৪</option>
+        </select>
+        <input type="hidden" id="pl-edit-idx" value="" />
+        <input class="field" id="pl-name" placeholder="খেলোয়াড়ের নাম" />
+        <div class="admin-grid-2">
+          <input class="field" id="pl-role" placeholder="রোল (অলরাউন্ডার / ব্যাটার / বোলার)" />
+          <input class="field" id="pl-price" placeholder="মূল্য (যেমন: ৳25,000)" />
+        </div>
+        <input class="field" id="pl-photo" placeholder="ছবির ফাইল (যেমন: Ahmed Habib.png)" />
+        <input class="field" id="pl-note" placeholder="নোট / ঠিকানা" />
+        <div class="btn-row">
+          <button class="btn-muted" type="button" onclick="resetPlayerForm()">ক্লিয়ার</button>
+          <button class="btn-gold" type="button" onclick="window.savePlayerForm()">খেলোয়াড় সেভ</button>
+        </div>
+        <div class="admin-mini-list" id="adm-players-list"></div>
+      </div>
+
+      <!-- Owner Form -->
+      <div class="detail-panel hidden" id="adm-pane-owner">
+        <h3 style="color:var(--gold-soft);font-size:0.95rem;margin-bottom:10px;">টিম মালিক যোগ / এডিট / ডিলিট</h3>
+        <input type="hidden" id="ow-edit-idx" value="" />
+        <input class="field" id="ow-name" placeholder="মালিকের নাম" />
+        <input class="field" id="ow-role" placeholder="পদবি (যেমন: প্রধান স্বত্বাধিকারী)" />
+        <div class="admin-grid-2">
+          <input class="field" id="ow-phone" placeholder="মোবাইল নম্বর" />
+          <input class="field" id="ow-photo" placeholder="ছবির ফাইল (যেমন: Rehan.png)" />
+        </div>
+        <input class="field" id="ow-address" placeholder="ঠিকানা" />
+        <input class="field" id="ow-bio" placeholder="পরিচিতি" />
+        <div class="btn-row">
+          <button class="btn-muted" type="button" onclick="resetOwnerForm()">ক্লিয়ার</button>
+          <button class="btn-gold" type="button" onclick="window.saveOwnerForm()">মালিক সেভ</button>
+        </div>
+        <div class="admin-mini-list" id="adm-owners-list"></div>
       </div>
     </section>
 
@@ -509,13 +553,13 @@
   </nav>
 
   <script>
-    const ownersData = [
+    const DEFAULT_OWNERS = [
       { name: "রেহান উদ্দিন তুহিন", role: "প্রধান স্বত্বাধিকারী", photo: "Rehan.png", phone: "আপডেট করা হবে", address: "বগুলা বাজার,দোয়ারা বাজার,সুনামগঞ্জ।", bio: "বোগলাবাজার এক্সপ্রেসের অন্যতম প্রধান পৃষ্ঠপোষক ও সংগঠক।" },
       { name: "মোস্তফা", role: "স্বত্বাধিকারী", photo: "Mustafa.png", phone: "আপডেট করা হবে", address: "বগুলা বাজার,দোয়ারা বাজার,সুনামগঞ্জ।", bio: "দলের সাফল্য ও উন্নয়নে নিয়মিত কাজ করে যাচ্ছেন।" },
       { name: "আজিজুল হক সুমন", role: "প্রধান স্বত্বাধিকারী", photo: "Sumon.png", phone: "আপডেট করা হবে", address: "বগুলা বাজার,দোয়ারা বাজার,সুনামগঞ্জ।", bio: "বোগলাবাজার এক্সপ্রেসের অন্যতম প্রধান পৃষ্ঠপোষক ও সংগঠক।" }
     ];
 
-    const playersData = {
+    const DEFAULT_PLAYERS = {
       "2026": [
         { name: "AHMED HABIB", price: "৳20,000", role: "অলরাউন্ডার", photo: "Ahmed Habib.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
         { name: "SAJIB AL HASAN", price: "৳3,000", role: "ব্যাটার", photo: "Sajib al hasan.png", note: "DPL ১৩ তম সিজন নিলাম থেকে সংগৃহীত" },
@@ -532,11 +576,22 @@
       "2024": [{ name: "পূর্ববর্তী সিজনের তথ্য", price: "-", role: "খেলোয়াড় তালিকা", photo: "", note: "সিজন ১২-এর খেলোয়াড়দের নাম আপডেট হবে শিঘ্রই।" }]
     };
 
+    let ownersData = structuredClone(DEFAULT_OWNERS);
+    let playersData = structuredClone(DEFAULT_PLAYERS);
+    let currentSeason = "2026";
     const MATCH_START_MS = Date.parse("2026-12-22T13:30:00+06:00");
 
     function toggleDrawer(open) {
       document.getElementById('drawer').classList.toggle('open', open);
       document.getElementById('drawerBackdrop').classList.toggle('open', open);
+    }
+
+    function switchAdminTab(key) {
+      ['score', 'player', 'owner'].forEach(k => {
+        document.getElementById(`adm-tab-${k}`)?.classList.toggle('active', k === key);
+        document.getElementById(`adm-pane-${k}`)?.classList.toggle('hidden', k !== key);
+      });
+      renderAdminLists();
     }
 
     function updateCountdownAndSync() {
@@ -578,13 +633,66 @@
     }
 
     function loadSeason(season, btnEl) {
-      if (btnEl) { document.querySelectorAll('.season-btn').forEach(b => b.classList.remove('active')); btnEl.classList.add('active'); }
+      currentSeason = season;
+      if (btnEl) { document.querySelectorAll('.season-btn').forEach(b => { if (b.parentElement?.classList.contains('season-bar') && b.closest('#players')) b.classList.remove('active'); }); btnEl.classList.add('active'); }
       document.getElementById('season-budget').style.display = season === '2026' ? 'grid' : 'none';
       document.getElementById('players-list').innerHTML = (playersData[season] || []).map((p, i) => `
         <div class="list-item" onclick="showPlayerDetail('${season}', ${i})">
           <div class="list-left">${p.photo ? `<img src="${p.photo}" class="avatar" onerror="this.style.display='none'">` : `<div class="avatar">${p.name.charAt(0)}</div>`}<div><div class="item-name">${p.name}</div><div class="item-sub">${p.role} • ${p.price}</div></div></div>
           <span class="item-tag">দেখুন ›</span>
         </div>`).join('');
+    }
+
+    function renderAdminLists() {
+      const pSec = document.getElementById('pl-season')?.value || '2026';
+      const pList = playersData[pSec] || [];
+      document.getElementById('adm-players-list').innerHTML = pList.map((p, i) => `
+        <div class="admin-row-card">
+          <div><strong style="color:#fff;font-size:0.86rem;">${p.name}</strong><div style="font-size:0.74rem;color:var(--text-muted);">${p.role} • ${p.price}</div></div>
+          <div class="admin-row-actions">
+            <button class="btn-sm btn-gold" type="button" onclick="editPlayerRow('${pSec}', ${i})">এডিট</button>
+            <button class="btn-sm btn-danger" type="button" onclick="window.deletePlayerRow('${pSec}', ${i})">ডিলিট</button>
+          </div>
+        </div>`).join('');
+
+      document.getElementById('adm-owners-list').innerHTML = ownersData.map((o, i) => `
+        <div class="admin-row-card">
+          <div><strong style="color:#fff;font-size:0.86rem;">${o.name}</strong><div style="font-size:0.74rem;color:var(--text-muted);">${o.role}</div></div>
+          <div class="admin-row-actions">
+            <button class="btn-sm btn-gold" type="button" onclick="editOwnerRow(${i})">এডিট</button>
+            <button class="btn-sm btn-danger" type="button" onclick="window.deleteOwnerRow(${i})">ডিলিট</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function editPlayerRow(sec, idx) {
+      const p = playersData[sec]?.[idx]; if (!p) return;
+      document.getElementById('pl-season').value = sec;
+      document.getElementById('pl-edit-idx').value = String(idx);
+      document.getElementById('pl-name').value = p.name || '';
+      document.getElementById('pl-role').value = p.role || '';
+      document.getElementById('pl-price').value = p.price || '';
+      document.getElementById('pl-photo').value = p.photo || '';
+      document.getElementById('pl-note').value = p.note || '';
+    }
+
+    function resetPlayerForm() {
+      ['pl-edit-idx', 'pl-name', 'pl-role', 'pl-price', 'pl-photo', 'pl-note'].forEach(id => { document.getElementById(id).value = ''; });
+    }
+
+    function editOwnerRow(idx) {
+      const o = ownersData[idx]; if (!o) return;
+      document.getElementById('ow-edit-idx').value = String(idx);
+      document.getElementById('ow-name').value = o.name || '';
+      document.getElementById('ow-role').value = o.role || '';
+      document.getElementById('ow-phone').value = o.phone || '';
+      document.getElementById('ow-photo').value = o.photo || '';
+      document.getElementById('ow-address').value = o.address || '';
+      document.getElementById('ow-bio').value = o.bio || '';
+    }
+
+    function resetOwnerForm() {
+      ['ow-edit-idx', 'ow-name', 'ow-role', 'ow-phone', 'ow-photo', 'ow-address', 'ow-bio'].forEach(id => { document.getElementById(id).value = ''; });
     }
 
     function showOwnerDetail(i) {
@@ -644,14 +752,14 @@
       inp.value = "";
       let ans = "DPL সিজন ১৩-এ ২২ ডিসেম্বর মঙ্গলবার দুপুর ১:৩০-এ মাঝেরগাও সিক্সার্সের বিপক্ষে আমাদের ম্যাচ।";
       if (q.includes("বাজেট")) ans = "সিজন ২০২৬-এ মোট বাজেট ৳250,000, খরচ ৳249,000 এবং অবশিষ্ট ৳1,000।";
-      else if (q.includes("মালিক")) ans = "টিম মালিক: রেহান উদ্দিন তুহিন, মোস্তফা এবং আজিজুল হক সুমন।";
+      else if (q.includes("মালিক")) ans = "টিম মালিক: " + ownersData.map(o => o.name).join(", ") + "।";
       else if (q.includes("ডেভেলপার")) ans = "অ্যাপটির ডেভেলপার ও মিডিয়া ম্যানেজার মোঃ জাহাঙ্গীর আলম।";
       box.innerHTML += `<div class="notif-item"><strong>BBE AI</strong>${ans}</div>`;
       box.scrollTop = box.scrollHeight;
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      updateLocalClock(); updateCountdownAndSync(); renderOwners(); loadSeason('2026');
+      updateLocalClock(); updateCountdownAndSync(); renderOwners(); loadSeason('2026'); renderAdminLists();
       setInterval(updateLocalClock, 1000); setInterval(updateCountdownAndSync, 30000);
     });
   </script>
@@ -659,7 +767,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, updateEmail, updatePassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getDatabase, ref, onValue, set, remove, push, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, onValue, set, push, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAsy1AgbchyjlTX72CEEciTzMiFcj0wvug",
@@ -676,7 +784,7 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
     const ADMIN_AVATARS = { "OvlT4rTOFQTogqjFC1FnKn2tDkD3": "Jahangir.png" };
-    let currentUser = null, currentRole = "viewer", appDataCache = {};
+    let currentUser = null, currentRole = "viewer";
 
     window.fbLogin = async () => {
       const email = document.getElementById('fb-email').value.trim();
@@ -700,6 +808,7 @@
       document.getElementById('drawerAvatar').src = av;
       document.getElementById('drawerName').textContent = currentUser ? (isScorer ? "Scorer Admin" : "Member") : "অতিথি (Viewer)";
       document.getElementById('drawerEmail').textContent = currentUser ? currentUser.email : "লগইন করা নেই";
+      if (isScorer) renderAdminLists();
     }
 
     onAuthStateChanged(auth, (user) => {
@@ -721,8 +830,8 @@
     onValue(ref(db, 'bbe_app/metrics/totalViews'), (s) => { const el = document.getElementById('total-views'); if (el) el.textContent = s.val() || 0; });
 
     onValue(ref(db, 'bbe_app'), (snap) => {
-      appDataCache = snap.val() || {};
-      const m = appDataCache.matches?.current;
+      const data = snap.val() || {};
+      const m = data.matches?.current;
       if (m) {
         if (m.t1Runs) { document.getElementById('live-t1-runs').textContent = m.t1Runs; document.getElementById('detail-t1').textContent = `${m.t1Runs} (${m.t1Overs || '0.0'} ওভার)`; }
         if (m.t1Overs) document.getElementById('live-t1-overs').textContent = `ওভার ${m.t1Overs}`;
@@ -730,8 +839,22 @@
         if (m.t2Overs) document.getElementById('live-t2-overs').textContent = `ওভার ${m.t2Overs}`;
         if (m.toss) { document.getElementById('live-toss').textContent = `টস: ${m.toss}`; document.getElementById('detail-toss').textContent = m.toss; }
         if (m.status) document.getElementById('live-status-text').textContent = m.status;
+        document.getElementById('sc-toss').value = m.toss || '';
+        document.getElementById('sc-t1-runs').value = m.t1Runs || '';
+        document.getElementById('sc-t1-overs').value = m.t1Overs || '';
+        document.getElementById('sc-t2-runs').value = m.t2Runs || '';
+        document.getElementById('sc-t2-overs').value = m.t2Overs || '';
+        document.getElementById('sc-status').value = m.status || '';
       }
-      window.previewCrud();
+      if (data.owners) { ownersData = Object.values(data.owners); renderOwners(); }
+      if (data.players) {
+        playersData = {
+          "2026": data.players["2026"] ? Object.values(data.players["2026"]) : DEFAULT_PLAYERS["2026"],
+          "2024": data.players["2024"] ? Object.values(data.players["2024"]) : DEFAULT_PLAYERS["2024"]
+        };
+        loadSeason(currentSeason);
+      }
+      renderAdminLists();
     });
 
     let auditBound = false;
@@ -749,29 +872,83 @@
       await set(push(ref(db, 'bbe_app/auditLogs')), { action, section, key, by: currentUser.email, uid: currentUser.uid, time: new Date().toISOString() });
     }
 
-    window.previewCrud = () => {
-      const sec = document.getElementById('crud-section')?.value;
-      const el = document.getElementById('crud-preview');
-      if (el && sec) el.textContent = JSON.stringify(appDataCache[sec] || {}, null, 2);
+    window.saveScoreForm = async () => {
+      if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
+      const payload = {
+        toss: document.getElementById('sc-toss').value.trim() || 'টস এখনো হয়নি',
+        t1Runs: document.getElementById('sc-t1-runs').value.trim() || '0/0',
+        t1Overs: document.getElementById('sc-t1-overs').value.trim() || '0.0',
+        t2Runs: document.getElementById('sc-t2-runs').value.trim() || '0/0',
+        t2Overs: document.getElementById('sc-t2-overs').value.trim() || '0.0',
+        status: document.getElementById('sc-status').value.trim() || 'ম্যাচ শুরুর তারিখ ও সময়: ২২ ডিসেম্বর, মঙ্গলবার • দুপুর ১:৩০'
+      };
+      await set(ref(db, 'bbe_app/matches/current'), payload);
+      await writeAudit("SAVE", "matches", "current");
+      alert("লাইভ স্কোর আপডেট হয়েছে!");
     };
-    window.crudSave = async () => {
-      if (currentRole !== "scorer") return alert("অনুমতি নেই");
-      const sec = document.getElementById('crud-section').value;
-      const key = document.getElementById('crud-key').value.trim();
-      if (!key) return alert("কী/আইডি দিন");
-      let val; try { val = JSON.parse(document.getElementById('crud-json').value); } catch { return alert("সঠিক JSON দিন"); }
-      await set(ref(db, `bbe_app/${sec}/${key}`), val);
-      await writeAudit("SAVE", sec, key);
-      alert("সেভ হয়েছে!");
+
+    window.savePlayerForm = async () => {
+      if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
+      const sec = document.getElementById('pl-season').value;
+      const idxRaw = document.getElementById('pl-edit-idx').value;
+      const name = document.getElementById('pl-name').value.trim();
+      if (!name) return alert("খেলোয়াড়ের নাম দিন");
+      const entry = {
+        name,
+        role: document.getElementById('pl-role').value.trim() || "খেলোয়াড়",
+        price: document.getElementById('pl-price').value.trim() || "৳0",
+        photo: document.getElementById('pl-photo').value.trim() || "",
+        note: document.getElementById('pl-note').value.trim() || "DPL ১৩ তম সিজন"
+      };
+      const list = [...(playersData[sec] || [])];
+      if (idxRaw !== "") list[Number(idxRaw)] = entry;
+      else list.push(entry);
+      await set(ref(db, `bbe_app/players/${sec}`), list);
+      await writeAudit(idxRaw !== "" ? "EDIT" : "ADD", `players/${sec}`, name);
+      resetPlayerForm();
+      alert("খেলোয়াড় তালিকা সেভ হয়েছে!");
     };
-    window.crudDelete = async () => {
-      if (currentRole !== "scorer") return alert("অনুমতি নেই");
-      const sec = document.getElementById('crud-section').value;
-      const key = document.getElementById('crud-key').value.trim();
-      if (!key) return alert("কী/আইডি দিন");
-      await remove(ref(db, `bbe_app/${sec}/${key}`));
-      await writeAudit("DELETE", sec, key);
-      alert("ডিলিট হয়েছে!");
+
+    window.deletePlayerRow = async (sec, idx) => {
+      if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
+      const list = [...(playersData[sec] || [])];
+      const removed = list[idx]?.name || String(idx);
+      list.splice(idx, 1);
+      await set(ref(db, `bbe_app/players/${sec}`), list);
+      await writeAudit("DELETE", `players/${sec}`, removed);
+      alert("খেলোয়াড় ডিলিট হয়েছে!");
+    };
+
+    window.saveOwnerForm = async () => {
+      if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
+      const idxRaw = document.getElementById('ow-edit-idx').value;
+      const name = document.getElementById('ow-name').value.trim();
+      if (!name) return alert("মালিকের নাম দিন");
+      const entry = {
+        name,
+        role: document.getElementById('ow-role').value.trim() || "স্বত্বাধিকারী",
+        phone: document.getElementById('ow-phone').value.trim() || "আপডেট করা হবে",
+        photo: document.getElementById('ow-photo').value.trim() || "",
+        address: document.getElementById('ow-address').value.trim() || "বগুলা বাজার,দোয়ারা বাজার,সুনামগঞ্জ।",
+        bio: document.getElementById('ow-bio').value.trim() || "বোগলাবাজার এক্সপ্রেসের পৃষ্ঠপোষক।"
+      };
+      const list = [...ownersData];
+      if (idxRaw !== "") list[Number(idxRaw)] = entry;
+      else list.push(entry);
+      await set(ref(db, 'bbe_app/owners'), list);
+      await writeAudit(idxRaw !== "" ? "EDIT" : "ADD", "owners", name);
+      resetOwnerForm();
+      alert("টিম মালিক তালিকা সেভ হয়েছে!");
+    };
+
+    window.deleteOwnerRow = async (idx) => {
+      if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
+      const list = [...ownersData];
+      const removed = list[idx]?.name || String(idx);
+      list.splice(idx, 1);
+      await set(ref(db, 'bbe_app/owners'), list);
+      await writeAudit("DELETE", "owners", removed);
+      alert("টিম মালিক ডিলিট হয়েছে!");
     };
 
     window.handleUpdateEmail = async () => { try { await updateEmail(currentUser, document.getElementById('new-email-input').value.trim()); alert("ইমেইল আপডেট হয়েছে"); } catch (e) { alert(e.message); } };
