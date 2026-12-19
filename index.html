@@ -115,9 +115,28 @@
     .drawer-item:hover { border-color: var(--border-gold); background: var(--surface-2); }
     .hidden { display: none !important; }
 
-    /* Ticker */
-    .ticker-wrap { background: #040906; border-bottom: 1px solid var(--border-soft); overflow: hidden; white-space: nowrap; padding: 7px 0; display: flex; align-items: center; }
-    .ticker-label { background: var(--danger); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; margin: 0 10px; border-radius: 4px; flex-shrink: 0; }
+    /* Ticker (fixed flex layout so LIVE never overlaps text) */
+    .ticker-wrap {
+      background: #040906;
+      border-bottom: 1px solid var(--border-soft);
+      overflow: hidden;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ticker-label {
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+    .ticker-track { flex: 1; overflow: hidden; white-space: nowrap; }
     .ticker { display: inline-block; padding-left: 100%; animation: marquee 24s linear infinite; font-size: 0.85rem; color: var(--gold-soft); }
     @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
@@ -131,12 +150,14 @@
       display: flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; text-decoration: none; font-family: inherit;
     }
     .mini-btn.fb { border-color: rgba(59, 130, 246, 0.45); color: #93c5fd; }
+    .mini-btn.scorer-active { border-color: var(--gold); color: var(--gold-soft); background: rgba(250, 204, 21, 0.12); }
     .badge-dot { position: absolute; top: -5px; right: -3px; background: var(--danger); color: #fff; font-size: 0.62rem; font-weight: 700; min-width: 16px; height: 16px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; padding: 0 4px; }
 
     .section { display: none; animation: fadeIn 0.2s ease; }
     .section.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-    .section-title { font-size: 1.1rem; color: var(--gold); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border-soft); }
+    .section-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border-soft); }
+    .section-title { font-size: 1.1rem; color: var(--gold); margin: 0; padding: 0; border: none; }
 
     /* Score Card */
     .score-card {
@@ -199,7 +220,13 @@
     .dev-card h3 { color: var(--gold-soft); margin: 10px 0 4px; }
     .dev-card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 6px; }
 
-    .back-btn { display: inline-flex; align-items: center; gap: 6px; background: rgba(250, 204, 21, 0.12); color: var(--gold); border: 1px solid var(--border-gold); border-radius: 10px; padding: 6px 12px; font-size: 0.82rem; font-weight: 600; cursor: pointer; margin-bottom: 12px; font-family: inherit; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #142b1e; color: var(--gold-soft);
+      border: 1px solid var(--border-gold); border-radius: 10px;
+      padding: 7px 13px; font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; margin-bottom: 12px; font-family: inherit;
+    }
     .stat-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--border-soft); font-size: 0.86rem; }
     .stat-row:last-child { border-bottom: none; }
 
@@ -219,44 +246,20 @@
     .nav-btn { background: none; border: none; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; font-size: 0.7rem; cursor: pointer; gap: 2px; font-family: inherit; }
     .nav-btn.active { color: var(--gold-soft); font-weight: 700; }
 
-    /* Safe top-padded scroll overlay prevents top clipping in PWA/WebView */
     .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 8, 5, 0.92) !important;
-      display: none;
-      z-index: 300;
-      padding: 28px 14px 36px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+      position: fixed; inset: 0; background: rgba(3, 8, 5, 0.92) !important;
+      display: none; z-index: 300; padding: 28px 14px 36px; overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
     .modal-overlay.show { display: block; }
     .modal-box {
-      background: #0d1f15 !important;
-      border: 1.5px solid var(--gold) !important;
-      border-radius: 16px;
-      max-width: 390px;
-      width: 100%;
-      margin: 28px auto 28px;
-      padding: 22px 18px 20px;
-      text-align: center;
-      position: relative;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      background: #0d1f15 !important; border: 1.5px solid var(--gold) !important; border-radius: 16px;
+      max-width: 390px; width: 100%; margin: 28px auto 28px; padding: 22px 18px 20px;
+      text-align: center; position: relative; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
     }
     .modal-close {
-      position: sticky;
-      float: right;
-      top: 0;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      color: #fff;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 1.2rem;
-      line-height: 1;
-      cursor: pointer;
-      z-index: 5;
+      position: sticky; float: right; top: 0; background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.35); color: #fff; width: 32px; height: 32px;
+      border-radius: 50%; font-size: 1.2rem; line-height: 1; cursor: pointer; z-index: 5;
     }
     .modal-avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); margin: 8px auto 10px; display: block; background: #1f2937; }
     .modal-details { text-align: left; margin-top: 12px; background: rgba(0, 0, 0, 0.35); padding: 12px; border-radius: 10px; font-size: 0.88rem; line-height: 1.6; }
@@ -292,7 +295,7 @@
         <div id="live-date" class="clock-date">01/01/2026</div>
         <div id="live-tz" class="clock-tz">Local</div>
       </div>
-      <img id="headerUserAvatar" src="logo.png" alt="User" class="user-corner-avatar" onclick="openSheet('login')" onerror="this.style.display='none'" />
+      <img id="headerUserAvatar" src="logo.png" alt="User" class="user-corner-avatar" onclick="handleAuthButtonClick()" onerror="this.style.display='none'" />
     </div>
   </header>
 
@@ -309,7 +312,7 @@
     <button class="drawer-item" onclick="switchTab('owners'); toggleDrawer(false);">👔 টিম মালিক লিস্ট</button>
     <button class="drawer-item" onclick="switchTab('players'); toggleDrawer(false);">🏏 খেলোয়াড়দের লিস্ট</button>
     <button class="drawer-item" onclick="switchTab('ai-panel'); toggleDrawer(false);">🤖 BBE AI অ্যাসিস্ট্যান্ট</button>
-    <button class="drawer-item admin-only hidden" onclick="switchTab('admin-crud'); toggleDrawer(false);">🛠️ Scorer ম্যানেজমেন্ট (স্কোর/টিম)</button>
+    <button class="drawer-item admin-only hidden" onclick="openAdminPanel('score'); toggleDrawer(false);">🛠️ Scorer ম্যানেজমেন্ট (স্কোর/টিম)</button>
     <button class="drawer-item admin-only hidden" onclick="switchTab('audit-log'); toggleDrawer(false);">📜 Audit Log (Scorer)</button>
     <button class="drawer-item" onclick="switchTab('settings'); toggleDrawer(false);">⚙️ Settings & Privacy</button>
     <button class="drawer-item" id="drawerLoginBtn" onclick="toggleDrawer(false); openSheet('login');">🔐 অ্যাডমিন লগইন</button>
@@ -318,8 +321,10 @@
 
   <div class="ticker-wrap">
     <span class="ticker-label">LIVE</span>
-    <div class="ticker">
-      বোগলাবাজার এক্সপ্রেসের অফিসিয়াল অ্যাপে সবাইকে স্বাগতম! | DPL সিজন ১৩-এ ২২ ডিসেম্বর মাঝেরগাও সিক্সার্সের বিপক্ষে আমাদের ম্যাচ! | আমাদের টিমের সাথে থাকার জন্য সকল সমর্থক ও শুভানুধ্যায়ীদের জানাই আন্তরিক শুভেচ্ছা ও ভালোবাসা!
+    <div class="ticker-track">
+      <div class="ticker">
+        বোগলাবাজার এক্সপ্রেসের অফিসিয়াল অ্যাপে সবাইকে স্বাগতম! | DPL সিজন ১৩-এ ২২ ডিসেম্বর মাঝেরগাও সিক্সার্সের বিপক্ষে আমাদের ম্যাচ! | আমাদের টিমের সাথে থাকার জন্য সকল সমর্থক ও শুভানুধ্যায়ীদের জানাই আন্তরিক শুভেচ্ছা ও ভালোবাসা!
+      </div>
     </div>
   </div>
 
@@ -328,7 +333,7 @@
       <a class="mini-btn fb" href="https://www.facebook.com/bogulabazarexpress" target="_blank" rel="noopener noreferrer"><span>f</span><span>ফেসবুক</span></a>
       <button class="mini-btn" type="button" onclick="shareApp()"><span>↗</span><span>শেয়ার</span></button>
       <button class="mini-btn" type="button" onclick="openSheet('notifications')"><span>🔔</span><span>নোটিফিকেশন</span><span id="notif-badge" class="badge-dot">2</span></button>
-      <button class="mini-btn" type="button" onclick="openSheet('login')"><span>🔐</span><span id="login-label">লগইন</span></button>
+      <button class="mini-btn" id="auth-strip-btn" type="button" onclick="handleAuthButtonClick()"><span>🔐</span><span id="login-label">লগইন</span></button>
     </div>
 
     <section id="home" class="section active">
@@ -375,7 +380,7 @@
       <div class="hub-strip">
         <button class="hub-chip" type="button" onclick="switchTab('score-detail')">📊 স্কোরকার্ড</button>
         <button class="hub-chip" type="button" onclick="switchTab('ai-panel')">🤖 BBE AI</button>
-        <button class="hub-chip admin-only hidden" type="button" onclick="switchTab('admin-crud')">🛠️ Scorer প্যানেল</button>
+        <button class="hub-chip admin-only hidden" type="button" onclick="openAdminPanel('score')">🛠️ Scorer প্যানেল</button>
       </div>
 
       <div class="quick-grid">
@@ -391,9 +396,12 @@
     </section>
 
     <section id="score-detail" class="section">
-      <button class="back-btn" type="button" onclick="switchTab('home')">‹ হোমে ফিরে যান</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button class="back-btn" type="button" onclick="switchTab('home')">‹ হোমে ফিরে যান</button>
+        <button class="btn-gold admin-only hidden" type="button" onclick="openAdminPanel('score')">✏️ স্কোর এডিট</button>
+      </div>
       <div class="detail-panel">
-        <h2 class="section-title">ম্যাচের বিস্তারিত স্কোরকার্ড</h2>
+        <div class="section-head-row"><h2 class="section-title">ম্যাচের বিস্তারিত স্কোরকার্ড</h2></div>
         <div class="stat-row"><span>টুর্নামেন্ট</span><span>DPL সিজন ১৩</span></div>
         <div class="stat-row"><span>দল</span><span>বোগলা বাজার এক্সপ্রেস বনাম মাঝেরগাও সিক্সার্স</span></div>
         <div class="stat-row"><span>টস স্ট্যাটাস</span><span id="detail-toss">টস এখনো হয়নি</span></div>
@@ -405,10 +413,19 @@
       </div>
     </section>
 
-    <section id="owners" class="section"><h2 class="section-title">টিম মালিক লিস্ট</h2><div id="owners-list"></div></section>
+    <section id="owners" class="section">
+      <div class="section-head-row">
+        <h2 class="section-title">টিম মালিক লিস্ট</h2>
+        <button class="btn-gold admin-only hidden" type="button" onclick="openAdminPanel('owner')">+ মালিক যোগ/এডিট</button>
+      </div>
+      <div id="owners-list"></div>
+    </section>
 
     <section id="players" class="section">
-      <h2 class="section-title">খেলোয়াড়দের লিস্ট</h2>
+      <div class="section-head-row">
+        <h2 class="section-title">খেলোয়াড়দের লিস্ট</h2>
+        <button class="btn-gold admin-only hidden" type="button" onclick="openAdminPanel('player')">+ খেলোয়াড় যোগ/এডিট</button>
+      </div>
       <div class="season-bar">
         <button class="season-btn active" onclick="loadSeason('2026', this)">সিজন ২০২৬</button>
         <button class="season-btn" onclick="loadSeason('2024', this)">সিজন ২০২৪</button>
@@ -422,7 +439,10 @@
     </section>
 
     <section id="scores" class="section">
-      <h2 class="section-title">খেলার লাইভ স্কোর</h2>
+      <div class="section-head-row">
+        <h2 class="section-title">খেলার লাইভ স্কোর</h2>
+        <button class="btn-gold admin-only hidden" type="button" onclick="openAdminPanel('score')">✏️ স্কোর আপডেট</button>
+      </div>
       <div class="score-card no-click">
         <div class="score-top">
           <div class="score-badges"><span class="season-pill">DPL সিজন ১৩</span><span class="countdown-pill match-countdown">শুরু হতে বাকি...</span></div>
@@ -433,7 +453,7 @@
     </section>
 
     <section id="developer" class="section">
-      <h2 class="section-title">ডেভেলপার পরিচিতি</h2>
+      <div class="section-head-row"><h2 class="section-title">ডেভেলপার পরিচিতি</h2></div>
       <div class="dev-card">
         <img src="Jahangir.png" alt="মোঃ জাহাঙ্গীর আলম" class="modal-avatar" onerror="this.style.display='none'" />
         <h3>মোঃ জাহাঙ্গীর আলম</h3>
@@ -444,7 +464,7 @@
     </section>
 
     <section id="ai-panel" class="section">
-      <h2 class="section-title">🤖 BBE AI অ্যাসিস্ট্যান্ট</h2>
+      <div class="section-head-row"><h2 class="section-title">🤖 BBE AI অ্যাসিস্ট্যান্ট</h2></div>
       <div class="detail-panel">
         <div id="ai-chat-box" style="max-height:240px;overflow-y:auto;margin-bottom:10px;">
           <div class="notif-item"><strong>BBE AI</strong>আসসালামু আলাইকুম! DPL সিজন ১৩, স্কোয়াড, টিম মালিক বা ম্যাচ সময়সূচি নিয়ে প্রশ্ন করুন।</div>
@@ -458,7 +478,10 @@
 
     <!-- Scorer Management Panel -->
     <section id="admin-crud" class="section admin-only hidden">
-      <h2 class="section-title">🛠️ Scorer ম্যানেজমেন্ট প্যানেল</h2>
+      <div class="section-head-row">
+        <h2 class="section-title">🛠️ Scorer ম্যানেজমেন্ট প্যানেল</h2>
+        <button class="btn-muted" type="button" onclick="handleLogout()">লগআউট</button>
+      </div>
 
       <div class="season-bar">
         <button class="season-btn active" id="adm-tab-score" type="button" onclick="switchAdminTab('score')">🏏 স্কোর আপডেট</button>
@@ -522,12 +545,12 @@
     </section>
 
     <section id="audit-log" class="section admin-only hidden">
-      <h2 class="section-title">📜 Audit Log (শুধুমাত্র Scorer)</h2>
+      <div class="section-head-row"><h2 class="section-title">📜 Audit Log (শুধুমাত্র Scorer)</h2></div>
       <div id="audit-list" class="detail-panel">লোড হচ্ছে...</div>
     </section>
 
     <section id="settings" class="section">
-      <h2 class="section-title">⚙️ Settings & Privacy</h2>
+      <div class="section-head-row"><h2 class="section-title">⚙️ Settings & Privacy</h2></div>
       <div class="detail-panel">
         <div id="settings-logged-out" style="color:var(--text-muted);font-size:0.86rem;">ইমেইল, পাসওয়ার্ড ও প্রোফাইল আপডেট করতে প্রথমে অ্যাডমিন লগইন করুন।</div>
         <div id="settings-logged-in" class="hidden">
@@ -602,6 +625,7 @@
     let ownersData = cloneData(DEFAULT_OWNERS);
     let playersData = cloneData(DEFAULT_PLAYERS);
     let currentSeason = "2026";
+    let isScorerLoggedIn = false;
     const MATCH_START_MS = Date.parse("2026-12-22T13:30:00+06:00");
 
     function toggleDrawer(open) {
@@ -615,6 +639,17 @@
         document.getElementById(`adm-pane-${k}`)?.classList.toggle('hidden', k !== key);
       });
       renderAdminLists();
+    }
+
+    function openAdminPanel(tabKey = 'score') {
+      if (!isScorerLoggedIn) { openSheet('login'); return; }
+      switchTab('admin-crud');
+      switchAdminTab(tabKey);
+    }
+
+    function handleAuthButtonClick() {
+      if (isScorerLoggedIn) openAdminPanel('score');
+      else openSheet('login');
     }
 
     function updateCountdownAndSync() {
@@ -657,7 +692,7 @@
 
     function loadSeason(season, btnEl) {
       currentSeason = season;
-      if (btnEl) { document.querySelectorAll('.season-btn').forEach(b => { if (b.parentElement?.classList.contains('season-bar') && b.closest('#players')) b.classList.remove('active'); }); btnEl.classList.add('active'); }
+      if (btnEl) { document.querySelectorAll('#players .season-btn').forEach(b => b.classList.remove('active')); btnEl.classList.add('active'); }
       document.getElementById('season-budget').style.display = season === '2026' ? 'grid' : 'none';
       document.getElementById('players-list').innerHTML = (playersData[season] || []).map((p, i) => `
         <div class="list-item" onclick="showPlayerDetail('${season}', ${i})">
@@ -817,15 +852,18 @@
       try { errEl.textContent = "লগইন হচ্ছে..."; await signInWithEmailAndPassword(auth, email, pass); closeSheet(); }
       catch (e) { errEl.textContent = e.message; }
     };
-    window.handleLogout = async () => { await signOut(auth); toggleDrawer(false); };
+    window.handleLogout = async () => { await signOut(auth); toggleDrawer(false); switchTab('home'); };
 
     function applyUI() {
       const isScorer = currentRole === "scorer";
+      isScorerLoggedIn = isScorer;
       document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !isScorer));
       document.getElementById('drawerLoginBtn').classList.toggle('hidden', !!currentUser);
       document.getElementById('drawerLogoutBtn').classList.toggle('hidden', !currentUser);
       document.getElementById('settings-logged-out').classList.toggle('hidden', !!currentUser);
       document.getElementById('settings-logged-in').classList.toggle('hidden', !currentUser);
+      const authBtn = document.getElementById('auth-strip-btn');
+      authBtn.classList.toggle('scorer-active', isScorer);
       document.getElementById('login-label').textContent = currentUser ? (isScorer ? "Scorer" : "লগইন") : "লগইন";
       const av = currentUser ? (ADMIN_AVATARS[currentUser.uid] || "Rehan.png") : "logo.png";
       document.getElementById('headerUserAvatar').src = av;
