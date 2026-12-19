@@ -219,15 +219,16 @@
     .nav-btn { background: none; border: none; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; font-size: 0.7rem; cursor: pointer; gap: 2px; font-family: inherit; }
     .nav-btn.active { color: var(--gold-soft); font-weight: 700; }
 
-    /* Non-flex scroll overlay prevents PWA/WebView modal squashing */
+    /* Safe top-padded scroll overlay prevents top clipping in PWA/WebView */
     .modal-overlay {
       position: fixed;
       inset: 0;
       background: rgba(3, 8, 5, 0.92) !important;
       display: none;
       z-index: 300;
-      padding: 16px;
+      padding: 24px 14px 36px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .modal-overlay.show { display: block; }
     .modal-box {
@@ -236,14 +237,28 @@
       border-radius: 16px;
       max-width: 390px;
       width: 100%;
-      margin: 10vh auto;
-      padding: 20px 18px;
+      margin: 24px auto 28px;
+      padding: 22px 18px 20px;
       text-align: center;
       position: relative;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
     }
-    .modal-close { position: absolute; top: 10px; right: 12px; background: rgba(255,255,255,0.08); border: none; color: #fff; width: 30px; height: 30px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
-    .modal-avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); margin: 0 auto 10px; display: block; background: #1f2937; }
+    .modal-close {
+      position: sticky;
+      float: right;
+      top: 0;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 5;
+    }
+    .modal-avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); margin: 8px auto 10px; display: block; background: #1f2937; }
     .modal-details { text-align: left; margin-top: 12px; background: rgba(0, 0, 0, 0.35); padding: 12px; border-radius: 10px; font-size: 0.88rem; line-height: 1.6; }
 
     .field {
