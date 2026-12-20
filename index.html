@@ -498,7 +498,6 @@
         <button class="season-btn" id="adm-tab-media" type="button" onclick="switchAdminTab('media')">🎬 মিডিয়া টিম</button>
       </div>
 
-      <!-- Ball-by-Ball Scorer -->
       <div class="detail-panel" id="adm-pane-bbb">
         <h3 style="color:var(--gold-soft);font-size:0.95rem;margin-bottom:10px;">বল-বাই-বল লাইভ আপডেট</h3>
         <div class="admin-grid-2">
@@ -553,7 +552,6 @@
         <div class="ball-chip-row" id="admin-ball-log"></div>
       </div>
 
-      <!-- Squad & Bowlers Setup -->
       <div class="detail-panel hidden" id="adm-pane-squad">
         <h3 style="color:var(--gold-soft);font-size:0.95rem;margin-bottom:10px;">ব্যাটার / স্কোয়াড লাইন এডিট</h3>
         <div class="admin-grid-2">
@@ -599,7 +597,6 @@
         <div class="admin-mini-list" id="adm-bowl-list"></div>
       </div>
 
-      <!-- Manual Score -->
       <div class="detail-panel hidden" id="adm-pane-score">
         <h3 style="color:var(--gold-soft);font-size:0.95rem;margin-bottom:10px;">ম্যানুয়াল স্কোর ও টস আপডেট</h3>
         <input class="field" id="sc-toss" placeholder="টস (যেমন: BBE টসে জিতে ব্যাটিংয়ে)" />
@@ -619,7 +616,6 @@
         </div>
       </div>
 
-      <!-- Players CRUD -->
       <div class="detail-panel hidden" id="adm-pane-player">
         <h3 style="color:var(--gold-soft);font-size:0.95rem;margin-bottom:10px;">খেলোয়াড় যোগ / এডিট / ডিলিট</h3>
         <select class="field" id="pl-season" onchange="renderAdminLists()">
@@ -649,7 +645,6 @@
         <div class="admin-mini-list" id="adm-players-list"></div>
       </div>
 
-      <!-- Owners CRUD -->
       <div class="detail-panel hidden" id="adm-pane-owner">
         <h3 style="color:var(--gold-soft);font-size:0.95rem;margin-bottom:10px;">টিম মালিক যোগ / এডিট / ডিলিট</h3>
         <input type="hidden" id="ow-edit-idx" value="" />
@@ -677,7 +672,6 @@
         <div class="admin-mini-list" id="adm-owners-list"></div>
       </div>
 
-      <!-- Media Team CRUD -->
       <div class="detail-panel hidden" id="adm-pane-media">
         <h3 style="color:var(--gold-soft);font-size:0.95rem;margin-bottom:10px;">মিডিয়া ম্যানেজমেন্ট সদস্য যোগ / এডিট / ডিলিট</h3>
         <input type="hidden" id="md-edit-idx" value="" />
@@ -730,7 +724,15 @@
             <button class="btn-gold" type="button" onclick="handleUpdatePass()">বদলান</button>
           </div>
           <input class="field" id="staff-name-input" placeholder="নাম (যেমন: মোঃ জাহাঙ্গীর আলম)" />
-          <input class="field" id="staff-avatar-input" placeholder="ছবি (যেমন: Jahangir.png)" />
+          <input type="hidden" id="staff-avatar-input" value="logo.png" />
+          <label class="lbl">প্রোফাইল ছবি (গ্যালারি থেকে বাছুন)</label>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px;">
+            <img id="staff-avatar-preview" src="logo.png" alt="Preview" class="avatar" style="width:44px;height:44px;" onerror="this.style.display='none'" />
+            <div style="flex:1;min-width:0;">
+              <input type="file" accept="image/*" class="field" id="staff-avatar-file" style="margin-bottom:4px;padding:6px;" onchange="window.handleStaffAvatarPick(this)" />
+              <div id="staff-avatar-status" style="font-size:0.72rem;color:var(--text-muted);">কোনো নতুন ছবি বাছা হয়নি</div>
+            </div>
+          </div>
           <div class="btn-row"><button class="btn-gold" type="button" onclick="handleSaveProfile()">প্রোফাইল সেভ</button></div>
 
           <hr style="border:none;border-top:1px solid var(--border-soft);margin:14px 0;" />
@@ -1140,23 +1142,26 @@
     }
 
     function renderScorecard() {
+      const bowlTotalBalls = bowlingData.reduce((sum, bw) => sum + (Number(bw.balls) || 0), 0);
+      const computedOvers = bowlTotalBalls > 0 ? ballsToOvers(bowlTotalBalls) : (matchMeta.t1Overs || "0.0");
+
       document.getElementById('live-toss').textContent = `টস: ${matchMeta.toss}`;
       document.getElementById('detail-toss').textContent = `টস: ${matchMeta.toss}`;
       document.getElementById('scores-toss').textContent = `টস: ${matchMeta.toss}`;
       document.getElementById('live-t1-runs').textContent = matchMeta.t1Runs;
-      document.getElementById('live-t1-overs').textContent = `ওভার ${matchMeta.t1Overs}`;
+      document.getElementById('live-t1-overs').textContent = `ওভার ${computedOvers}`;
       document.getElementById('live-t2-runs').textContent = matchMeta.t2Runs;
       document.getElementById('live-t2-overs').textContent = `ওভার ${matchMeta.t2Overs}`;
       document.getElementById('scores-t1-runs').textContent = matchMeta.t1Runs;
-      document.getElementById('scores-t1-overs').textContent = `ওভার ${matchMeta.t1Overs}`;
+      document.getElementById('scores-t1-overs').textContent = `ওভার ${computedOvers}`;
       document.getElementById('scores-t2-runs').textContent = matchMeta.t2Runs;
       document.getElementById('scores-t2-overs').textContent = `ওভার ${matchMeta.t2Overs}`;
       document.getElementById('live-status-text').textContent = matchMeta.status;
       document.getElementById('detail-t1-runs').textContent = matchMeta.t1Runs;
-      document.getElementById('detail-t1-overs').textContent = `ওভার ${matchMeta.t1Overs}`;
+      document.getElementById('detail-t1-overs').textContent = `ওভার ${computedOvers}`;
       document.getElementById('detail-t2-runs').textContent = matchMeta.t2Runs;
       document.getElementById('detail-t2-overs').textContent = `ওভার ${matchMeta.t2Overs}`;
-      document.getElementById('scores-tab-summary').textContent = `${matchMeta.t1Runs} (${matchMeta.t1Overs} ওভার) • বিস্তারিত দেখতে ক্লিক করুন`;
+      document.getElementById('scores-tab-summary').textContent = `${matchMeta.t1Runs} (${computedOvers} ওভার) • বিস্তারিত দেখতে ক্লিক করুন`;
 
       const canEditScore = isScorerLoggedIn;
       const batSum = battingData.reduce((acc, b) => {
@@ -1179,7 +1184,7 @@
         return `<tr><td><strong>${b.name}</strong></td><td class="num">${b.runs}</td><td class="num">${b.balls}</td><td class="num">${sr}</td><td>${badge}</td>${editCell}</tr>`;
       }).join('');
 
-      const spanCol = canEditScore ? 5 : 4;
+      const spanCol = canEditScore ? 4 : 3;
       document.getElementById('batting-table-foot').innerHTML = `
         <tr class="summary-row">
           <td>Extras</td>
@@ -1189,8 +1194,7 @@
         <tr class="summary-row">
           <td>Total</td>
           <td class="num">${grandTotal}/${batSum.wkts}</td>
-          <td class="num">${batSum.balls}b</td>
-          <td colspan="${canEditScore ? 3 : 2}" style="text-align:right;">ওভার ${matchMeta.t1Overs}</td>
+          <td colspan="${spanCol}" style="text-align:right;">ওভার ${computedOvers}</td>
         </tr>
       `;
 
@@ -1419,7 +1423,11 @@
     const storage = getStorage(app);
     const SCORER_UIDS = new Set(["OvlT4rTOFQTogqjFC1FnKn2tDkD3"]);
     const ADMIN_AVATARS = { "OvlT4rTOFQTogqjFC1FnKn2tDkD3": "Jahangir.png" };
-    let currentUser = null, currentRole = "viewer", flushingQueue = false;
+    const STAFF_AVATARS_BY_EMAIL = {
+      "jalam3266@gmail.com": "Jahangir.png",
+      "a58790850@gmail.com": "logo.png"
+    };
+    let currentUser = null, currentRole = "viewer", currentStaffProfile = null, flushingQueue = false, staffProfileUnsub = null;
 
     function normalizeList(val, fallback) {
       if (Array.isArray(val)) return val;
@@ -1471,6 +1479,34 @@
       }
     };
 
+    window.handleStaffAvatarPick = async (inputEl) => {
+      if (!currentUser || currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
+      const file = inputEl?.files?.[0]; if (!file) return;
+      const statusEl = document.getElementById("staff-avatar-status");
+      const previewEl = document.getElementById("staff-avatar-preview");
+      const hiddenEl = document.getElementById("staff-avatar-input");
+      if (statusEl) statusEl.textContent = "ছবি আপলোড হচ্ছে...";
+      try {
+        const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+        const sRef = storageRef(storage, `bbe_app/staffProfiles/${currentUser.uid}/${safeName}`);
+        await uploadBytes(sRef, file);
+        const url = await getDownloadURL(sRef);
+        if (hiddenEl) hiddenEl.value = url;
+        if (previewEl) { previewEl.src = url; previewEl.style.display = "block"; }
+        if (statusEl) statusEl.textContent = "Storage-এ আপলোড সম্পন্ন";
+      } catch (err) {
+        try {
+          const compressed = await compressImageToDataUrl(file, 360, 0.7);
+          if (hiddenEl) hiddenEl.value = compressed;
+          if (previewEl) { previewEl.src = compressed; previewEl.style.display = "block"; }
+          if (statusEl) statusEl.textContent = "লোকাল কম্প্রেসড ছবি প্রস্তুত";
+        } catch (e2) {
+          if (statusEl) statusEl.textContent = "ছবি লোড করা যায়নি";
+          alert("ছবি প্রসেস করতে সমস্যা হয়েছে: " + e2.message);
+        }
+      }
+    };
+
     window.fbLogin = async () => {
       const email = document.getElementById('fb-email').value.trim();
       const pass = document.getElementById('fb-pass').value;
@@ -1488,6 +1524,28 @@
       return "viewer";
     }
 
+    function getUserAvatar(user) {
+      if (!user) return "logo.png";
+      if (currentStaffProfile?.avatar) return currentStaffProfile.avatar;
+      if (ADMIN_AVATARS[user.uid]) return ADMIN_AVATARS[user.uid];
+      const em = (user.email || "").toLowerCase();
+      if (STAFF_AVATARS_BY_EMAIL[em]) return STAFF_AVATARS_BY_EMAIL[em];
+      return "logo.png";
+    }
+
+    function syncSettingsProfileInputs(user) {
+      if (!user) return;
+      const nameInp = document.getElementById('staff-name-input');
+      const avInp = document.getElementById('staff-avatar-input');
+      const avPrev = document.getElementById('staff-avatar-preview');
+      const avStatus = document.getElementById('staff-avatar-status');
+      const av = getUserAvatar(user);
+      if (nameInp) nameInp.value = currentStaffProfile?.name || (currentRole === "scorer" ? "Scorer Admin" : "");
+      if (avInp) avInp.value = av;
+      if (avPrev) { avPrev.src = av; avPrev.style.display = "block"; }
+      if (avStatus) avStatus.textContent = currentStaffProfile?.avatar ? "সংরক্ষিত প্রোফাইল ছবি" : "ডিফল্ট ছবি";
+    }
+
     function applyUI() {
       const isScorer = currentRole === "scorer";
       isScorerLoggedIn = isScorer;
@@ -1499,23 +1557,32 @@
       const authBtn = document.getElementById('auth-strip-btn');
       authBtn.classList.toggle('scorer-active', isScorer);
       document.getElementById('login-label').textContent = currentUser ? (isScorer ? "Scorer" : "লগইন") : "লগইন";
-      const av = currentUser ? (ADMIN_AVATARS[currentUser.uid] || "Rehan.png") : "logo.png";
+      const av = getUserAvatar(currentUser);
       document.getElementById('headerUserAvatar').src = av;
       document.getElementById('drawerAvatar').src = av;
-      document.getElementById('drawerName').textContent = currentUser ? (isScorer ? "Scorer Admin" : "Member") : "অতিথি (Viewer)";
+      document.getElementById('drawerName').textContent = currentUser
+        ? (currentStaffProfile?.name || (isScorer ? "Scorer Admin" : "Member"))
+        : "অতিথি (Viewer)";
       document.getElementById('drawerEmail').textContent = currentUser ? currentUser.email : "লগইন করা নেই";
+      syncSettingsProfileInputs(currentUser);
       renderScorecard();
       if (isScorer) { renderAdminLists(); flushSyncQueue(); }
     }
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
+      currentStaffProfile = null;
+      if (typeof staffProfileUnsub === "function") { staffProfileUnsub(); staffProfileUnsub = null; }
       currentRole = evaluateRole(user);
       if (user) {
         if (currentRole === "scorer") bindAudit();
         onValue(ref(db, `roles/${user.uid}`), (snap) => {
           const r = String(snap.val() || "").trim().toLowerCase();
           if (r === "scorer" || evaluateRole(user) === "scorer") { currentRole = "scorer"; applyUI(); bindAudit(); }
+        });
+        staffProfileUnsub = onValue(ref(db, `bbe_app/staffProfiles/${user.uid}`), (snap) => {
+          currentStaffProfile = snap.val() || null;
+          applyUI();
         });
       }
       applyUI();
@@ -1951,9 +2018,19 @@
     window.handleUpdateEmail = async () => { try { await updateEmail(currentUser, document.getElementById('new-email-input').value.trim()); alert("ইমেইল আপডেট হয়েছে"); } catch (e) { alert(e.message); } };
     window.handleUpdatePass = async () => { try { await updatePassword(currentUser, document.getElementById('new-pass-input').value); alert("পাসওয়ার্ড বদলেছে"); } catch (e) { alert(e.message); } };
     window.handleSaveProfile = async () => {
-      if (currentRole !== "scorer") return;
-      await set(ref(db, `bbe_app/staffProfiles/${currentUser.uid}`), { name: document.getElementById('staff-name-input').value.trim(), avatar: document.getElementById('staff-avatar-input').value.trim() || "Jahangir.png", email: currentUser.email });
-      alert("প্রোফাইল সেভ হয়েছে!");
+      if (!currentUser || currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
+      const nameVal = document.getElementById('staff-name-input').value.trim() || "Scorer Admin";
+      const avatarVal = document.getElementById('staff-avatar-input').value.trim() || "logo.png";
+      const profile = { name: nameVal, avatar: avatarVal, email: currentUser.email };
+      try {
+        await set(ref(db, `bbe_app/staffProfiles/${currentUser.uid}`), profile);
+        currentStaffProfile = profile;
+        applyUI();
+        await writeAudit("PROFILE_SAVE", "staffProfiles", currentUser.uid);
+        alert("প্রোফাইল সেভ হয়েছে!");
+      } catch (err) {
+        alert("প্রোফাইল সেভ হয়নি: " + (err?.message || err));
+      }
     };
   </script>
 </body>
