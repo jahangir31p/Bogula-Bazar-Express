@@ -2204,13 +2204,21 @@ const SF_STATE = {
 };
 
 function sfCanWrite() {
-  const uid = auth?.currentUser?.uid;
-  if (!uid || !SF_SCORER_UIDS.has(uid)) {
-    alert("শুধুমাত্র অনুমোদিত স্কোরাররা ফোল্ডার বা প্লেয়ার পরিবর্তন করতে পারবেন।");
-    return false;
-  }
-  return true;
+  const user = auth?.currentUser;
+  const uid = user?.uid || "";
+  console.log("SF AUTH CHECK:", {
+    hasAuth: Boolean(auth),
+    uid,
+    role: typeof currentRole !== "undefined" ? currentRole : null,
+    allowed: SF_SCORER_UIDS.has(uid)
+  });
+
+  if (uid && SF_SCORER_UIDS.has(uid)) return true;
+
+  alert(`UID মিলছে না (auth=${Boolean(auth)}, uid=${uid || "null"})। অনুমোদিত স্কোরার অ্যাকাউন্টে লগইন করুন।`);
+  return false;
 }
+
 
 function sfSlugId(text) {
   const clean = String(text || "item")
