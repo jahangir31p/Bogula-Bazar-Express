@@ -2219,6 +2219,13 @@ function sfCanWrite() {
         ? SCORER_UIDS
         : new Set();
 
+  const SF_ALLOWED_UIDS = [
+  "Ovlt4rTOFQTogqjFC1FnKn2tDkD3",
+  "dWLhAUBOfhdfSOihSDNtBVgLbsp1",
+  "L9PZ6RGohmaDS5OpTn6YWcS6JRn1"
+];
+if (cleanUid && SF_ALLOWED_UIDS.includes(cleanUid)) return true;
+
   if (cleanUid && allowedSet.has(cleanUid)) return true;
   alert(`UID মিলছে না (auth=${Boolean(auth)}, uid=${cleanUid || "null"})। অনুমোদিত স্কোরার অ্যাকাউন্টে লগইন করুন।`);
   return false;
