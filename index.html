@@ -2211,18 +2211,16 @@ const SF_STATE = {
 
 function sfCanWrite() {
   const user = auth?.currentUser;
-  const uid = SF_STATE.currentUid || auth?.currentUser?.uid || "";
+    const cleanUid = String(SF_STATE.currentUid || auth?.currentUser?.uid || "").trim();
+  const allowedSet =
+    typeof SF_SCORER_UIDS !== "undefined"
+      ? SF_SCORER_UIDS
+      : typeof SCORER_UIDS !== "undefined"
+        ? SCORER_UIDS
+        : new Set();
 
-  console.log("SF AUTH CHECK:", {
-    hasAuth: Boolean(auth),
-    uid,
-    role: typeof currentRole !== "undefined" ? currentRole : null,
-    allowed: SF_SCORER_UIDS.has(uid)
-  });
-
-  if (uid && SF_SCORER_UIDS.has(uid)) return true;
-
-  alert(`UID মিলছে না (auth=${Boolean(auth)}, uid=${uid || "null"})। অনুমোদিত স্কোরার অ্যাকাউন্টে লগইন করুন।`);
+  if (cleanUid && allowedSet.has(cleanUid)) return true;
+  alert(`UID মিলছে না (auth=${Boolean(auth)}, uid=${cleanUid || "null"})। অনুমোদিত স্কোরার অ্যাকাউন্টে লগইন করুন।`);
   return false;
 }
 
