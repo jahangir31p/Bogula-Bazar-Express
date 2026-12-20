@@ -1189,10 +1189,35 @@
       return fixturesData[nextIdx];
     }
 
+        function hasMatchStartedActivity() {
+      const hasBalls = Array.isArray(ballHistory) && ballHistory.length > 0;
+      const hasRuns = (matchMeta.t1Runs && matchMeta.t1Runs !== "0/0") || (matchMeta.t2Runs && matchMeta.t2Runs !== "0/0");
+      const hasOvers = (matchMeta.t1Overs && matchMeta.t1Overs !== "0.0") || (matchMeta.t2Overs && matchMeta.t2Overs !== "0.0");
+      const hasToss = matchMeta.toss && matchMeta.toss !== "টস এখনো হয়নি" && matchMeta.tossWinner && matchMeta.tossWinner !== "__none__";
+      const hasManualEdit = Number(matchMeta.lastManualUpdateAt) > 0;
+      return Boolean(hasBalls || hasRuns || hasOvers || hasToss || hasManualEdit);
+    }
+
     function checkFiveHourNilRollover() {
-      const elapsed = Date.now() - getEffectiveActivityMs();
-      const remaining = Math.max(0, FIVE_HOURS_MS - elapsed);
       const remEl = document.getElementById("nil-timeout-label");
+      const now = Date.now();
+      const targetMs = getMatchTargetMs();
+      const isBeforeMatch = targetMs > now;
+      const hasActivity = hasMatchStartedActivity();
+
+      if (isBeforeMatch || !hasActivity) {
+        if (remEl) {
+          remEl.textContent = isBeforeMatch
+            ? "৫h NIL টাইমার: ম্যাচ শুরুর পর শুরু হবে"
+            : "৫h NIL টাইমার: স্কোর শুরুর অপেক্ষায়";
+        }
+        return false;
+      }
+
+      const baseMs = Number(matchMeta.lastManualUpdateAt) || Number(matchMeta.autoAssignedAt) || now;
+      const elapsed = now - baseMs;
+      const remaining = Math.max(0, FIVE_HOURS_MS - elapsed);
+
       if (remEl) {
         const hrs = Math.floor(remaining / 3600000);
         const mins = Math.floor((remaining % 3600000) / 60000);
