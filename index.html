@@ -1516,7 +1516,7 @@
       if (!tabs || !listWrap) return;
       tabs.innerHTML = tournamentsData.map(t => `<button class="season-btn ${t === activeResultFolder ? "active" : ""}" type="button" onclick="window.selectResultFolder('${t.replace(/'/g, "\\'")}')">${t} (${(matchResultsData[t] || []).length})</button>`).join("");
       const rows = matchResultsData[activeResultFolder] || []; const moveTargets = tournamentsData.filter(t => t !== activeResultFolder);
-      listWrap.innerHTML = rows.map((r, idx) => `<div class="fixture-card"><div class="fixture-head"><span class="season-pill">${r.tournament || activeResultFolder}</span><span style="font-size:0.72rem;color:var(--text-muted);">${String(r.savedAt || "").slice(0, 16).replace("T", " ")}</span></div><div class="fixture-teams"><div class="fixture-team"><strong>${r.t1Name}</strong> <span style="color:var(--gold-soft);">${r.t1Runs} (${r.t1Overs})</span></div><span class="vs">VS</span><div class="fixture-team"><span style="color:var(--gold-soft);">${r.t2Runs} (${r.t2Overs})</span> <strong>${r.t2Name}</strong></div></div><div class="fixture-meta"><span>টস: ${r.toss || "-"} • Extras: ${r.extrasCount || 0} • Batters: ${(r.batting || []).length}</span><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><button class="btn-sm btn-muted" type="button" onclick="window.viewResultDetail('${activeResultFolder.replace(/'/g, "\\'")}', ${idx})">বিস্তারিত</button>${isScorerLoggedIn && moveTargets.length ? `<select class="field" style="margin-bottom:0;padding:4px 8px;width:auto;" id="move-target-${idx}">${moveTargets.map(m => `<option value="${m}">${m}</option>`).join("")}</select><button class="btn-sm btn-gold" type="button" onclick="window.moveMatchResult('${activeResultFolder.replace(/'/g, "\\'")}', ${idx}, document.getElementById('move-target-${idx}').value)">Move</button>` : ""}</div></div></div>`).join("") || `<div class="detail-panel" style="color:var(--text-muted);">${activeResultFolder} ফোল্ডারে কোনো ম্যাচ রেজাল্ট নেই।</div>`;
+      listWrap.innerHTML = rows.map((r, idx) => `<div class="fixture-card"><div class="fixture-head"><span class="season-pill">${r.tournament || activeResultFolder}</span><span style="font-size:0.72rem;color:var(--text-muted);">${String(r.savedAt || "").slice(0, 16).replace("T", " ")}</span></div><div class="fixture-teams"><div class="fixture-team"><strong>${r.t1Name}</strong> <span style="color:var(--gold-soft);">${r.t1Runs} (${r.t1Overs})</span></div><span class="vs">VS</span><div class="fixture-team"><span style="color:var(--gold-soft);">${r.t2Runs} (${r.t2Overs})</span> <strong>${r.t2Name}</strong></div></div><div class="fixture-meta"><span>টস: ${r.toss || "-"} • Extras: ${r.extrasCount || 0} • Batters: ${(r.batting || []).length}</span><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><button class="btn-sm btn-muted" type="button" onclick="window.viewResultDetail('${activeResultFolder.replace(/'/g, "\\'")}', ${idx})">বিস্তারিত</button>${isScorerLoggedIn ? `<button class="btn-sm btn-gold" type="button" onclick="window.editMatchResult('${activeResultFolder.replace(/'/g, "\\'")}', ${idx})">এডিট</button><button class="btn-sm btn-danger" type="button" onclick="window.deleteMatchResult('${activeResultFolder.replace(/'/g, "\\'")}', ${idx})">ডিলিট</button>${moveTargets.length ? `<select class="field" style="margin-bottom:0;padding:4px 8px;width:auto;" id="move-target-${idx}">${moveTargets.map(m => `<option value="${m}">${m}</option>`).join("")}</select><button class="btn-sm btn-gold" type="button" onclick="window.moveMatchResult('${activeResultFolder.replace(/'/g, "\\'")}', ${idx}, document.getElementById('move-target-${idx}').value)">Move</button>` : ""}` : ""}</div></div></div>`).join("") || `<div class="detail-panel" style="color:var(--text-muted);">${activeResultFolder} ফোল্ডারে কোনো ম্যাচ রেজাল্ট নেই।</div>`;
     }
 
     function renderScorecard() {
@@ -1895,6 +1895,96 @@
       saveTournamentState(); renderMatchResults();
       try { await update(ref(db, "bbe_app/matchResults"), { [encodeURIComponent(fromFolder)]: src, [encodeURIComponent(toFolder)]: matchResultsData[toFolder] }); await writeAudit("RESULT_MOVE", "matchResults", `${fromFolder}->${toFolder}`); } catch {}
     };
+        window.editMatchResult = (folder, idx) => {
+      if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
+      const r = matchResultsData[folder]?.[idx];
+      if (!r) return;
+      const box = document.getElementById('sheet-box');
+      const folderOpts = tournamentsData.map(t => `<option value="${t}" ${t === folder ? 'selected' : ''}>${t}</option>`).join('');
+      box.innerHTML = `
+        <button class="modal-close" onclick="closeSheet()">&times;</button>
+        <h3 style="color:var(--gold-soft);margin-bottom:10px;">সেভ করা ম্যাচ এডিট</h3>
+        <label class="lbl">টুর্নামেন্ট ফোল্ডার</label>
+        <select class="field" id="res-edit-folder">${folderOpts}</select>
+        <div class="admin-grid-2">
+          <div><label class="lbl">দল ১ নাম</label><input class="field" id="res-edit-t1" value="${r.t1Name || ''}" /></div>
+          <div><label class="lbl">দল ২ নাম</label><input class="field" id="res-edit-t2" value="${r.t2Name || ''}" /></div>
+        </div>
+        <div class="admin-grid-2">
+          <div><label class="lbl">দল ১ রান</label><input class="field" id="res-edit-t1r" value="${r.t1Runs || '0/0'}" /></div>
+          <div><label class="lbl">দল ১ ওভার</label><input class="field" id="res-edit-t1o" value="${r.t1Overs || '0.0'}" /></div>
+          <div><label class="lbl">দল ২ রান</label><input class="field" id="res-edit-t2r" value="${r.t2Runs || '0/0'}" /></div>
+          <div><label class="lbl">দল ২ ওভার</label><input class="field" id="res-edit-t2o" value="${r.t2Overs || '0.0'}" /></div>
+        </div>
+        <label class="lbl">টস</label><input class="field" id="res-edit-toss" value="${r.toss || ''}" />
+        <div class="admin-grid-2">
+          <div><label class="lbl">Extras</label><input class="field" type="number" id="res-edit-ext" value="${r.extrasCount || 0}" /></div>
+          <div><label class="lbl">স্ট্যাটাস</label><input class="field" id="res-edit-status" value="${r.status || 'সম্পন্ন'}" /></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-muted" type="button" onclick="closeSheet()">বাতিল</button>
+          <button class="btn-gold" type="button" onclick="window.saveEditedMatchResult('${folder.replace(/'/g, "\\'")}', ${idx})">সেভ করুন</button>
+        </div>`;
+      document.getElementById('sheetModal').classList.add('show');
+    };
+
+    window.saveEditedMatchResult = async (oldFolder, idx) => {
+      if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
+      const src = matchResultsData[oldFolder] || [];
+      const item = src[idx];
+      if (!item) return;
+      const newFolder = slugTournament(document.getElementById('res-edit-folder')?.value || oldFolder);
+      const updated = {
+        ...item,
+        tournament: newFolder,
+        t1Name: document.getElementById('res-edit-t1').value.trim() || item.t1Name,
+        t2Name: document.getElementById('res-edit-t2').value.trim() || item.t2Name,
+        t1Runs: document.getElementById('res-edit-t1r').value.trim() || '0/0',
+        t1Overs: document.getElementById('res-edit-t1o').value.trim() || '0.0',
+        t2Runs: document.getElementById('res-edit-t2r').value.trim() || '0/0',
+        t2Overs: document.getElementById('res-edit-t2o').value.trim() || '0.0',
+        toss: document.getElementById('res-edit-toss').value.trim() || item.toss,
+        extrasCount: Math.max(0, Number(document.getElementById('res-edit-ext').value) || 0),
+        status: document.getElementById('res-edit-status').value.trim() || 'সম্পন্ন'
+      };
+      if (newFolder === oldFolder) {
+        src[idx] = updated;
+      } else {
+        src.splice(idx, 1);
+        if (!Array.isArray(matchResultsData[newFolder])) matchResultsData[newFolder] = [];
+        matchResultsData[newFolder] = [updated, ...matchResultsData[newFolder]];
+        activeResultFolder = newFolder;
+      }
+      saveTournamentState();
+      closeSheet();
+      renderMatchResults();
+      try {
+        const updates = { [encodeURIComponent(oldFolder)]: src };
+        if (newFolder !== oldFolder) updates[encodeURIComponent(newFolder)] = matchResultsData[newFolder];
+        await update(ref(db, "bbe_app/matchResults"), updates);
+        await writeAudit("RESULT_EDIT", "matchResults", `${updated.t1Name} vs ${updated.t2Name}`);
+      } catch (err) {
+        alert("ফোনে আপডেট হয়েছে, Firebase সিঙ্ক হয়নি: " + (err?.message || err));
+      }
+    };
+
+    window.deleteMatchResult = async (folder, idx) => {
+      if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
+      const list = matchResultsData[folder] || [];
+      const item = list[idx];
+      if (!item) return;
+      if (!confirmDelete(`"${item.t1Name} vs ${item.t2Name}" ম্যাচ রেজাল্ট`)) return;
+      list.splice(idx, 1);
+      saveTournamentState();
+      renderMatchResults();
+      try {
+        await set(ref(db, `bbe_app/matchResults/${encodeURIComponent(folder)}`), list);
+        await writeAudit("RESULT_DELETE", `matchResults/${folder}`, `${item.t1Name} vs ${item.t2Name}`);
+      } catch (err) {
+        alert("ফোনে ডিলিট হয়েছে, Firebase সিঙ্ক হয়নি: " + (err?.message || err));
+      }
+    };
+
 
     window.viewResultDetail = (folder, idx) => {
       const r = matchResultsData[folder]?.[idx]; if (!r) return;
