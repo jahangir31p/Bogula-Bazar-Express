@@ -813,6 +813,10 @@
 
     const DEFAULT_OPPONENT_SQUAD = ["রনি", "সাব্বির"];
 
+    const MEDIA_BACKUP_KEY = "bbe_media_team_v1";
+    const LOCAL_SCORE_KEY = "bbe_local_score_v1";
+    const SYNC_QUEUE_KEY = "bbe_sync_queue_v1";
+
     function cloneData(obj) { return typeof structuredClone === "function" ? structuredClone(obj) : JSON.parse(JSON.stringify(obj)); }
 
     let ownersData = cloneData(DEFAULT_OWNERS);
@@ -827,8 +831,71 @@
     let undoStack = [];
     let currentSeason = "2026";
     let isScorerLoggedIn = false;
+    let localUpdatedAt = 0;
     let matchMeta = { toss: "BBE টসে জিতে ব্যাটিংয়ে", t1Runs: "14/2", t1Overs: "2.5", t2Runs: "0/0", t2Overs: "0.0", status: "লাইভ" };
     const MATCH_START_MS = Date.parse("2026-12-22T13:30:00+06:00");
+
+    function restoreMediaBackupIfNeeded() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(MEDIA_BACKUP_KEY) || "null");
+        if (Array.isArray(saved) && saved.length) mediaData = saved;
+      } catch {}
+    }
+
+    function readQueue() {
+      try { return JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || "[]"); } catch { return []; }
+    }
+
+    function writeQueue(q) {
+      try { localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(q)); } catch {}
+      renderSyncStatusBadge();
+    }
+
+    function saveLocalScoreSnapshot(actionLabel = "LOCAL") {
+      localUpdatedAt = Date.now();
+      const payload = {
+        updatedAt: localUpdatedAt,
+        actionLabel,
+        matchMeta: cloneData(matchMeta),
+        battingData: cloneData(battingData),
+        bowlingData: cloneData(bowlingData),
+        opponentSquadData: cloneData(opponentSquadData),
+        extrasCount: Number(extrasCount) || 0,
+        ballHistory: ballHistory.slice(-40)
+      };
+      try { localStorage.setItem(LOCAL_SCORE_KEY, JSON.stringify(payload)); } catch {}
+      return payload;
+    }
+
+    function restoreLocalScoreSnapshotIfNewer() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(LOCAL_SCORE_KEY) || "null");
+        if (!raw || !raw.matchMeta) return;
+        if ((raw.updatedAt || 0) >= localUpdatedAt) {
+          localUpdatedAt = raw.updatedAt || Date.now();
+          matchMeta = { ...matchMeta, ...raw.matchMeta };
+          if (Array.isArray(raw.battingData)) battingData = raw.battingData;
+          if (Array.isArray(raw.bowlingData)) bowlingData = raw.bowlingData;
+          if (Array.isArray(raw.opponentSquadData)) opponentSquadData = raw.opponentSquadData;
+          extrasCount = Number(raw.extrasCount) || 0;
+          if (Array.isArray(raw.ballHistory)) ballHistory = raw.ballHistory;
+        }
+      } catch {}
+    }
+
+    function renderSyncStatusBadge() {
+      const q = readQueue();
+      const online = navigator.onLine;
+      const txt = !online
+        ? `অফলাইন • ${q.length}টি সিঙ্ক বাকি`
+        : q.length > 0
+          ? `সিঙ্ক হচ্ছে (${q.length}টি বাকি)`
+          : `অনলাইন • সিঙ্কড`;
+      document.querySelectorAll(".last-sync-text").forEach(el => {
+        el.textContent = txt;
+        el.style.color = !online ? "#fca5a5" : q.length > 0 ? "#fef08a" : "#86efac";
+      });
+    }
 
     function ballsToOvers(balls) { const b = Math.max(0, Number(balls) || 0); return `${Math.floor(b / 6)}.${b % 6}`; }
     function oversToBalls(oversStr) { const parts = String(oversStr || "0.0").split("."); return (Number(parts[0]) || 0) * 6 + (Number(parts[1]) || 0); }
@@ -1053,8 +1120,7 @@
         label = `বাকি ${Math.floor(s / 86400)}d ${Math.floor((s % 86400) / 3600)}h ${Math.floor((s % 3600) / 60)}m`;
       }
       document.querySelectorAll('.match-countdown').forEach(el => { el.textContent = label; el.classList.toggle('is-live', isLive); });
-      const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      document.querySelectorAll('.last-sync-text').forEach(el => el.textContent = `সর্বশেষ রিফ্রেশ: ${t}`);
+      renderSyncStatusBadge();
     }
 
     function updateLocalClock() {
@@ -1323,8 +1389,10 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      restoreMediaBackupIfNeeded();
+      restoreLocalScoreSnapshotIfNewer();
       updateLocalClock(); updateCountdownAndSync(); renderOwners(); renderMedia(); loadSeason('2026'); renderScorecard(); renderAdminLists();
-      setInterval(updateLocalClock, 1000); setInterval(updateCountdownAndSync, 30000);
+      setInterval(updateLocalClock, 1000); setInterval(updateCountdownAndSync, 20000);
     });
   </script>
 
@@ -1351,7 +1419,13 @@
     const storage = getStorage(app);
     const SCORER_UIDS = new Set(["OvlT4rTOFQTogqjFC1FnKn2tDkD3"]);
     const ADMIN_AVATARS = { "OvlT4rTOFQTogqjFC1FnKn2tDkD3": "Jahangir.png" };
-    let currentUser = null, currentRole = "viewer";
+    let currentUser = null, currentRole = "viewer", flushingQueue = false;
+
+    function normalizeList(val, fallback) {
+      if (Array.isArray(val)) return val;
+      if (val && typeof val === "object") return Object.values(val);
+      return fallback;
+    }
 
     function compressImageToDataUrl(file, maxSize = 600, quality = 0.72) {
       return new Promise((resolve, reject) => {
@@ -1431,7 +1505,7 @@
       document.getElementById('drawerName').textContent = currentUser ? (isScorer ? "Scorer Admin" : "Member") : "অতিথি (Viewer)";
       document.getElementById('drawerEmail').textContent = currentUser ? currentUser.email : "লগইন করা নেই";
       renderScorecard();
-      if (isScorer) renderAdminLists();
+      if (isScorer) { renderAdminLists(); flushSyncQueue(); }
     }
 
     onAuthStateChanged(auth, (user) => {
@@ -1455,35 +1529,57 @@
 
     onValue(ref(db, 'bbe_app'), (snap) => {
       const data = snap.val() || {};
-      const m = data.matches?.current;
-      if (m) {
-        matchMeta = { ...matchMeta, ...m };
-        document.getElementById('sc-toss').value = matchMeta.toss || '';
-        document.getElementById('sc-t1-runs').value = matchMeta.t1Runs || '';
-        document.getElementById('sc-t1-overs').value = matchMeta.t1Overs || '';
-        document.getElementById('sc-t2-runs').value = matchMeta.t2Runs || '';
-        document.getElementById('sc-t2-overs').value = matchMeta.t2Overs || '';
-        document.getElementById('sc-status').value = matchMeta.status || '';
+      const remoteUpdatedAt = Number(data.scorecard?.updatedAt || data.matches?.current?.updatedAt || 0);
+      const hasPendingLocal = readQueue().length > 0;
+
+      if (!hasPendingLocal && remoteUpdatedAt >= localUpdatedAt) {
+        const m = data.matches?.current;
+        if (m) {
+          matchMeta = { ...matchMeta, ...m };
+          document.getElementById('sc-toss').value = matchMeta.toss || '';
+          document.getElementById('sc-t1-runs').value = matchMeta.t1Runs || '';
+          document.getElementById('sc-t1-overs').value = matchMeta.t1Overs || '';
+          document.getElementById('sc-t2-runs').value = matchMeta.t2Runs || '';
+          document.getElementById('sc-t2-overs').value = matchMeta.t2Overs || '';
+          document.getElementById('sc-status').value = matchMeta.status || '';
+        }
+        if (data.scorecard) {
+          if (data.scorecard.batting) battingData = normalizeList(data.scorecard.batting, battingData);
+          if (data.scorecard.bowling) bowlingData = normalizeList(data.scorecard.bowling, bowlingData);
+          if (data.scorecard.opponentSquad) opponentSquadData = normalizeList(data.scorecard.opponentSquad, opponentSquadData);
+          if (data.scorecard.ballHistory) ballHistory = normalizeList(data.scorecard.ballHistory, ballHistory);
+          extrasCount = Number(data.scorecard.extrasCount) || 0;
+          const extInp = document.getElementById('sc-extras');
+          if (extInp) extInp.value = String(extrasCount);
+        }
+        localUpdatedAt = remoteUpdatedAt;
+      } else if (hasPendingLocal && currentRole === "scorer" && navigator.onLine) {
+        flushSyncQueue();
       }
-      if (data.scorecard) {
-        if (data.scorecard.batting) battingData = Object.values(data.scorecard.batting);
-        if (data.scorecard.bowling) bowlingData = Object.values(data.scorecard.bowling);
-        if (data.scorecard.opponentSquad) opponentSquadData = Object.values(data.scorecard.opponentSquad);
-        if (data.scorecard.ballHistory) ballHistory = Object.values(data.scorecard.ballHistory);
-        extrasCount = Number(data.scorecard.extrasCount) || 0;
-        const extInp = document.getElementById('sc-extras');
-        if (extInp) extInp.value = String(extrasCount);
+
+      if (data.owners) { ownersData = normalizeList(data.owners, ownersData); renderOwners(); }
+
+      if (data.mediaTeam !== undefined) {
+        const remoteMedia = normalizeList(data.mediaTeam, []);
+        if (remoteMedia.length > 0) {
+          mediaData = remoteMedia;
+          try { localStorage.setItem(MEDIA_BACKUP_KEY, JSON.stringify(mediaData)); } catch {}
+        } else {
+          restoreMediaBackupIfNeeded();
+        }
+        renderMedia();
       }
-      if (data.owners) { ownersData = Object.values(data.owners); renderOwners(); }
-      if (data.mediaTeam) { mediaData = Object.values(data.mediaTeam); renderMedia(); }
-      if (data.authorizedEmails) {
-        authorizedEmailsData = [...new Set(["jalam3266@gmail.com", ...Object.values(data.authorizedEmails)])];
+
+      if (data.authorizedEmails !== undefined) {
+        const remoteEmails = normalizeList(data.authorizedEmails, []);
+        authorizedEmailsData = [...new Set(["jalam3266@gmail.com", ...remoteEmails.map(e => String(e).toLowerCase())])];
         if (currentUser) { currentRole = evaluateRole(currentUser); applyUI(); }
       }
+
       if (data.players) {
         playersData = {
-          "2026": data.players["2026"] ? Object.values(data.players["2026"]) : DEFAULT_PLAYERS["2026"],
-          "2024": data.players["2024"] ? Object.values(data.players["2024"]) : DEFAULT_PLAYERS["2024"]
+          "2026": data.players["2026"] ? normalizeList(data.players["2026"], DEFAULT_PLAYERS["2026"]) : DEFAULT_PLAYERS["2026"],
+          "2024": data.players["2024"] ? normalizeList(data.players["2024"], DEFAULT_PLAYERS["2024"]) : DEFAULT_PLAYERS["2024"]
         };
         loadSeason(currentSeason);
       }
@@ -1504,20 +1600,53 @@
 
     async function writeAudit(action, section, key) {
       if (!currentUser) return;
-      await set(push(ref(db, 'bbe_app/auditLogs')), { action, section, key, by: currentUser.email, uid: currentUser.uid, time: new Date().toISOString() });
+      try {
+        await set(push(ref(db, 'bbe_app/auditLogs')), { action, section, key, by: currentUser.email, uid: currentUser.uid, time: new Date().toISOString() });
+      } catch {}
+    }
+
+    async function flushSyncQueue() {
+      if (flushingQueue || !navigator.onLine || currentRole !== "scorer") return;
+      const queue = readQueue();
+      if (!queue.length) return;
+      flushingQueue = true;
+      try {
+        const latest = queue[queue.length - 1];
+        await set(ref(db, 'bbe_app/matches/current'), { ...latest.matchMeta, updatedAt: latest.updatedAt });
+        await set(ref(db, 'bbe_app/scorecard'), {
+          batting: latest.battingData,
+          bowling: latest.bowlingData,
+          opponentSquad: latest.opponentSquadData,
+          extrasCount: Number(latest.extrasCount) || 0,
+          ballHistory: (latest.ballHistory || []).slice(-40),
+          updatedAt: latest.updatedAt
+        });
+        await writeAudit(latest.actionLabel || "OFFLINE_FLUSH", "scorecard", latest.matchMeta.t1Runs);
+        writeQueue([]);
+      } catch (err) {
+        console.warn("Queue flush deferred:", err?.message || err);
+      } finally {
+        flushingQueue = false;
+      }
     }
 
     async function syncScorecardToFirebase(actionLabel) {
-      await set(ref(db, 'bbe_app/matches/current'), matchMeta);
-      await set(ref(db, 'bbe_app/scorecard'), {
-        batting: battingData,
-        bowling: bowlingData,
-        opponentSquad: opponentSquadData,
-        extrasCount: Number(extrasCount) || 0,
-        ballHistory: ballHistory.slice(-40)
-      });
-      await writeAudit(actionLabel, "scorecard", matchMeta.t1Runs);
+      const snap = saveLocalScoreSnapshot(actionLabel);
+      renderScorecard();
+      renderAdminLists();
+
+      const queue = readQueue();
+      queue.push(snap);
+      writeQueue(queue.slice(-30));
+
+      if (currentRole === "scorer" && navigator.onLine) {
+        await flushSyncQueue();
+      }
     }
+
+    window.addEventListener("online", () => { renderSyncStatusBadge(); flushSyncQueue(); });
+    window.addEventListener("offline", () => { renderSyncStatusBadge(); });
+    setInterval(() => { if (navigator.onLine && readQueue().length) flushSyncQueue(); }, 20000);
 
     window.recordBall = async (runs, isWicket, extraType) => {
       if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
@@ -1543,11 +1672,9 @@
         curR += 1 + runs; extrasCount += 1; bowler.runs += 1 + runs; batter.runs += runs;
         tag = `NB+${runs} (${batter.name})`;
       } else if (extraType === "nb4") {
-        // NB4: মোট +5, ব্যাটার +4, Extra +1, বোলার +5, ওভার/বল অপরিবর্তিত
         curR += 5; extrasCount += 1; bowler.runs += 5; batter.runs += 4;
         tag = `NB4 (${batter.name})`;
       } else if (extraType === "nb6") {
-        // NB6: মোট +7, ব্যাটার +6, Extra +1, বোলার +7, ওভার/বল অপরিবর্তিত
         curR += 7; extrasCount += 1; bowler.runs += 7; batter.runs += 6;
         tag = `NB6 (${batter.name})`;
       } else {
@@ -1695,17 +1822,22 @@
       const entry = { name, role: document.getElementById('pl-role').value.trim() || "খেলোয়াড়", price: document.getElementById('pl-price').value.trim() || "৳0", photo: document.getElementById('pl-photo').value.trim() || "", note: document.getElementById('pl-note').value.trim() || "DPL ১৩ তম সিজন" };
       const list = [...(playersData[sec] || [])];
       if (idxRaw !== "") list[Number(idxRaw)] = entry; else list.push(entry);
-      await set(ref(db, `bbe_app/players/${sec}`), list);
-      await writeAudit(idxRaw !== "" ? "EDIT" : "ADD", `players/${sec}`, name);
-      resetPlayerForm(); alert("খেলোয়াড় তালিকা সেভ হয়েছে!");
+      try {
+        await set(ref(db, `bbe_app/players/${sec}`), list);
+        await writeAudit(idxRaw !== "" ? "EDIT" : "ADD", `players/${sec}`, name);
+        resetPlayerForm(); alert("খেলোয়াড় তালিকা সেভ হয়েছে!");
+      } catch (err) { alert("Firebase-এ সেভ হয়নি: " + (err?.message || err)); }
     };
 
     window.deletePlayerRow = async (sec, idx) => {
       if (currentRole !== "scorer") return;
       const list = [...(playersData[sec] || [])]; const removed = list[idx]?.name || String(idx);
       if (!confirm(`সিজন ${sec} থেকে খেলোয়াড় "${removed}" ডিলিট করবেন?`)) return;
-      list.splice(idx, 1); await set(ref(db, `bbe_app/players/${sec}`), list);
-      await writeAudit("DELETE", `players/${sec}`, removed); alert("খেলোয়াড় ডিলিট হয়েছে!");
+      list.splice(idx, 1);
+      try {
+        await set(ref(db, `bbe_app/players/${sec}`), list);
+        await writeAudit("DELETE", `players/${sec}`, removed); alert("খেলোয়াড় ডিলিট হয়েছে!");
+      } catch (err) { alert("Firebase থেকে ডিলিট হয়নি: " + (err?.message || err)); }
     };
 
     window.saveOwnerForm = async () => {
@@ -1714,48 +1846,79 @@
       const entry = { name, role: document.getElementById('ow-role').value.trim() || "স্বত্বাধিকারী", phone: document.getElementById('ow-phone').value.trim() || "আপডেট করা হবে", photo: document.getElementById('ow-photo').value.trim() || "", address: document.getElementById('ow-address').value.trim() || "বগুলা বাজার,দোয়ারা বাজার,সুনামগঞ্জ।", bio: document.getElementById('ow-bio').value.trim() || "বোগলাবাজার এক্সপ্রেসের পৃষ্ঠপোষক।" };
       const list = [...ownersData];
       if (idxRaw !== "") list[Number(idxRaw)] = entry; else list.push(entry);
-      await set(ref(db, 'bbe_app/owners'), list);
-      await writeAudit(idxRaw !== "" ? "EDIT" : "ADD", "owners", name);
-      resetOwnerForm(); alert("টিম মালিক তালিকা সেভ হয়েছে!");
+      try {
+        await set(ref(db, 'bbe_app/owners'), list);
+        await writeAudit(idxRaw !== "" ? "EDIT" : "ADD", "owners", name);
+        resetOwnerForm(); alert("টিম মালিক তালিকা সেভ হয়েছে!");
+      } catch (err) { alert("Firebase-এ সেভ হয়নি: " + (err?.message || err)); }
     };
 
     window.deleteOwnerRow = async (idx) => {
       if (currentRole !== "scorer") return;
       const list = [...ownersData]; const removed = list[idx]?.name || String(idx);
       if (!confirm(`টিম মালিক "${removed}" ডিলিট করবেন?`)) return;
-      list.splice(idx, 1); await set(ref(db, 'bbe_app/owners'), list);
-      await writeAudit("DELETE", "owners", removed); alert("টিম মালিক ডিলিট হয়েছে!");
+      list.splice(idx, 1);
+      try {
+        await set(ref(db, 'bbe_app/owners'), list);
+        await writeAudit("DELETE", "owners", removed); alert("টিম মালিক ডিলিট হয়েছে!");
+      } catch (err) { alert("Firebase থেকে ডিলিট হয়নি: " + (err?.message || err)); }
     };
 
     window.saveMediaForm = async () => {
       if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
       const idxRaw = document.getElementById('md-edit-idx').value;
-      const name = document.getElementById('md-name').value.trim(); if (!name) return;
+      const name = document.getElementById('md-name').value.trim();
+      if (!name) return alert("সদস্যের নাম লিখুন।");
       const entry = {
         name,
         role: document.getElementById('md-role').value.trim() || "মিডিয়া সদস্য",
         startDate: document.getElementById('md-start').value || "",
         endDate: document.getElementById('md-end').value || "",
         photo: document.getElementById('md-photo').value.trim() || "",
-        email: document.getElementById('md-email').value.trim() || ""
+        email: document.getElementById('md-email').value.trim().toLowerCase() || ""
       };
       const list = [...mediaData];
       if (idxRaw !== "") list[Number(idxRaw)] = entry; else list.push(entry);
-      await set(ref(db, 'bbe_app/mediaTeam'), list);
-      if (entry.email && !authorizedEmailsData.includes(entry.email.toLowerCase())) {
-        authorizedEmailsData.push(entry.email.toLowerCase());
-        await set(ref(db, 'bbe_app/authorizedEmails'), authorizedEmailsData);
+
+      mediaData = list;
+      try { localStorage.setItem(MEDIA_BACKUP_KEY, JSON.stringify(list)); } catch {}
+      renderMedia();
+      renderAdminLists();
+
+      try {
+        await set(ref(db, 'bbe_app/mediaTeam'), list);
+        if (entry.email && !authorizedEmailsData.includes(entry.email)) {
+          authorizedEmailsData = [...authorizedEmailsData, entry.email];
+          await set(ref(db, 'bbe_app/authorizedEmails'), authorizedEmailsData);
+        }
+        await writeAudit(idxRaw !== "" ? "EDIT" : "ADD", "mediaTeam", name);
+        resetMediaForm();
+        alert("মিডিয়া সদস্য সেভ হয়েছে!");
+      } catch (err) {
+        console.error("mediaTeam save error:", err);
+        alert("ফোনে সেভ হয়েছে, কিন্তু Firebase-এ সেভ হয়নি: " + (err?.message || err));
       }
-      await writeAudit(idxRaw !== "" ? "EDIT" : "ADD", "mediaTeam", name);
-      resetMediaForm(); alert("মিডিয়া সদস্য সেভ হয়েছে!");
     };
 
     window.deleteMediaRow = async (idx) => {
       if (currentRole !== "scorer") return;
       const list = [...mediaData]; const removed = list[idx]?.name || String(idx);
       if (!confirm(`মিডিয়া টিম থেকে "${removed}" ডিলিট করবেন?`)) return;
-      list.splice(idx, 1); await set(ref(db, 'bbe_app/mediaTeam'), list);
-      await writeAudit("DELETE", "mediaTeam", removed); alert("মিডিয়া সদস্য ডিলিট হয়েছে!");
+      list.splice(idx, 1);
+
+      mediaData = list;
+      try { localStorage.setItem(MEDIA_BACKUP_KEY, JSON.stringify(list)); } catch {}
+      renderMedia();
+      renderAdminLists();
+
+      try {
+        await set(ref(db, 'bbe_app/mediaTeam'), list);
+        await writeAudit("DELETE", "mediaTeam", removed);
+        alert("মিডিয়া সদস্য ডিলিট হয়েছে!");
+      } catch (err) {
+        console.error("mediaTeam delete error:", err);
+        alert("Firebase থেকে ডিলিট হয়নি: " + (err?.message || err));
+      }
     };
 
     window.addAuthorizedEmail = async () => {
@@ -1763,11 +1926,13 @@
       const inp = document.getElementById('auth-email-input');
       const em = (inp?.value || '').trim().toLowerCase();
       if (!em || !em.includes("@")) return alert("সঠিক ইমেইল লিখুন।");
-      if (!authorizedEmailsData.includes(em)) authorizedEmailsData.push(em);
-      await set(ref(db, 'bbe_app/authorizedEmails'), authorizedEmailsData);
-      await writeAudit("AUTH_ADD", "authorizedEmails", em);
-      inp.value = "";
-      renderAdminLists();
+      if (!authorizedEmailsData.includes(em)) authorizedEmailsData = [...authorizedEmailsData, em];
+      try {
+        await set(ref(db, 'bbe_app/authorizedEmails'), authorizedEmailsData);
+        await writeAudit("AUTH_ADD", "authorizedEmails", em);
+        inp.value = "";
+        renderAdminLists();
+      } catch (err) { alert("Firebase-এ সেভ হয়নি: " + (err?.message || err)); }
     };
 
     window.removeAuthorizedEmail = async (idx) => {
@@ -1776,9 +1941,11 @@
       if (!em || em === "jalam3266@gmail.com") return alert("প্রধান অ্যাডমিন ইমেইল রিমুভ করা যাবে না।");
       if (!confirm(`"${em}"-কে অনুমোদিত তালিকা থেকে রিমুভ করবেন?`)) return;
       authorizedEmailsData.splice(idx, 1);
-      await set(ref(db, 'bbe_app/authorizedEmails'), authorizedEmailsData);
-      await writeAudit("AUTH_DEL", "authorizedEmails", em);
-      renderAdminLists();
+      try {
+        await set(ref(db, 'bbe_app/authorizedEmails'), authorizedEmailsData);
+        await writeAudit("AUTH_DEL", "authorizedEmails", em);
+        renderAdminLists();
+      } catch (err) { alert("Firebase থেকে রিমুভ হয়নি: " + (err?.message || err)); }
     };
 
     window.handleUpdateEmail = async () => { try { await updateEmail(currentUser, document.getElementById('new-email-input').value.trim()); alert("ইমেইল আপডেট হয়েছে"); } catch (e) { alert(e.message); } };
