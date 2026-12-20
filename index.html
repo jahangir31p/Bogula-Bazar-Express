@@ -763,6 +763,22 @@
         </div>
         <div class="btn-row"><button class="btn-gold" type="button" onclick="window.addOrUpdateBowler()">বোলার সেভ</button></div>
         <div class="admin-mini-list" id="adm-bowl-list"></div>
+        <div id="squadFoldersModule" class="sf-wrap">
+  <div class="sf-row">
+    <select id="sfFolderSelect" class="sf-select" onchange="window.sfSelectFolder(this.value)"></select>
+    <button type="button" class="sf-btn sf-btn-green" onclick="window.sfOpenFolderModal()">+ ফোল্ডার</button>
+    <button type="button" class="sf-btn sf-btn-gold" onclick="window.sfOpenFolderModal(true)">এডিট</button>
+    <button type="button" class="sf-btn sf-btn-red" onclick="window.sfDeleteFolder()">রিমুভ</button>
+  </div>
+
+  <div class="sf-row">
+    <select id="sfTeamSelect" class="sf-select" onchange="window.sfSelectTeam(this.value)"></select>
+    <button type="button" class="sf-btn sf-btn-dark" onclick="window.sfAddTeamPrompt()">+ দল</button>
+    <button type="button" class="sf-btn sf-btn-green" onclick="window.sfOpenPlayerModal()">+ প্লেয়ার</button>
+  </div>
+
+  <div id="sfPlayersGrid" class="sf-grid"></div>
+        </div>
       </div>
 
       <div class="detail-panel hidden" id="adm-pane-score">
@@ -2172,6 +2188,364 @@
     window.handleUpdateEmail = async () => { try { await updateEmail(currentUser, document.getElementById('new-email-input').value.trim()); alert("ইমেইল আপডেট হয়েছে"); } catch (e) { alert(e.message); } };
     window.handleUpdatePass = async () => { try { await updatePassword(currentUser, document.getElementById('new-pass-input').value); alert("পাসওয়ার্ড বদলেছে"); } catch (e) { alert(e.message); } };
     window.handleSaveProfile = async () => { if (!currentUser || currentRole !== "scorer") return alert("Scorer অনুমতি নেই"); const nameVal = document.getElementById('staff-name-input').value.trim() || "Scorer Admin"; const avatarVal = document.getElementById('staff-avatar-input').value.trim() || "logo.png"; const profile = { name: nameVal, avatar: avatarVal, email: currentUser.email }; try { await set(ref(db, `bbe_app/staffProfiles/${currentUser.uid}`), profile); currentStaffProfile = profile; applyUI(); await writeAudit("PROFILE_SAVE", "staffProfiles", currentUser.uid); alert("প্রোফাইল সেভ হয়েছে!"); } catch (err) { alert("প্রোফাইল সেভ হয়নি: " + (err?.message || err)); } };
+  const SF_SCORER_UIDS = new Set([
+  "Ovlt4rTOFQTogqjFC1FnKn2tDkD3",
+  "dWLhAUBOfhdfSOihSDNtBVgLbsp1",
+  "L9PZ6RGohmaDS5OpTn6YWcS6JRn1"
+]);
+
+const SF_STATE = {
+  folders: {},
+  activeFolderId: "",
+  activeTeamId: "",
+  editingFolder: false,
+  editingPlayerId: null,
+  draftPhotoDataUrl: ""
+};
+
+function sfCanWrite() {
+  const uid = auth?.currentUser?.uid;
+  if (!uid || !SF_SCORER_UIDS.has(uid)) {
+    alert("শুধুমাত্র অনুমোদিত স্কোরাররা ফোল্ডার বা প্লেয়ার পরিবর্তন করতে পারবেন।");
+    return false;
+  }
+  return true;
+}
+
+function sfSlugId(text) {
+  const clean = String(text || "item")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9\u0980-\u09ff]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+  return `${clean || "item"}_${Date.now().toString(36)}`;
+}
+
+function sfBuildInitialAvatar(name, role = "") {
+  const cleanName = (name || "P").trim();
+  const parts = cleanName.split(/\s+/).filter(Boolean);
+  const initials = parts.length >= 2
+    ? (Array.from(parts[0])[0] + Array.from(parts[1])[0]).toUpperCase()
+    : Array.from(cleanName)[0].toUpperCase();
+
+  let hash = 0;
+  for (let i = 0; i < cleanName.length; i++) {
+    hash = cleanName.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  const palettes = [
+    ["#143d29", "#facc15"],
+    ["#1b2a4a", "#fde047"],
+    ["#3b1d2a", "#fbbf24"],
+    ["#1f3320", "#86efac"]
+  ];
+  const [bg, fg] = palettes[Math.abs(hash) % palettes.length];
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 400;
+  canvas.height = 400;
+  const ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 400, 400);
+
+  ctx.strokeStyle = "rgba(250, 204, 21, 0.35)";
+  ctx.lineWidth = 10;
+  ctx.strokeRect(14, 14, 372, 372);
+
+  ctx.fillStyle = fg;
+  ctx.font = "bold 150px 'Hind Siliguri', sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(initials, 200, 195);
+
+  if (role) {
+    ctx.fillStyle = "rgba(255,255,255,0.75)";
+    ctx.font = "600 28px 'Hind Siliguri', sans-serif";
+    ctx.fillText(role, 200, 330);
+  }
+
+  return canvas.toDataURL("image/jpeg", 0.85);
+}
+
+function sfSyncScorecardDropdown(playersObj = {}) {
+  const select = document.getElementById("bat-name-select");
+  if (!select) return;
+  const players = Object.values(playersObj || {});
+  const options = ['<option value="">স্কোয়াড থেকে ব্যাটার নির্বাচন করুন</option>'];
+  for (const p of players) {
+    const label = p.jersey ? `${p.name} (#${p.jersey})` : p.name;
+    options.push(`<option value="${p.name.replace(/"/g, "&quot;")}">${label}</option>`);
+  }
+  select.innerHTML = options.join("");
+}
+
+function sfRenderAll() {
+  const folderSelect = document.getElementById("sfFolderSelect");
+  const teamSelect = document.getElementById("sfTeamSelect");
+  const grid = document.getElementById("sfPlayersGrid");
+  if (!folderSelect || !teamSelect || !grid) return;
+
+  const folderEntries = Object.entries(SF_STATE.folders || {});
+  if (!folderEntries.length) {
+    SF_STATE.activeFolderId = "";
+    SF_STATE.activeTeamId = "";
+    folderSelect.innerHTML = '<option value="">কোনো ফোল্ডার নেই</option>';
+    teamSelect.innerHTML = '<option value="">কোনো দল নেই</option>';
+    grid.innerHTML = '<p style="opacity:.75">নতুন ফোল্ডার তৈরি করে স্কোয়াড শুরু করুন।</p>';
+    sfSyncScorecardDropdown({});
+    return;
+  }
+
+  if (!SF_STATE.folders[SF_STATE.activeFolderId]) {
+    SF_STATE.activeFolderId = folderEntries[0][0];
+  }
+
+  folderSelect.innerHTML = folderEntries
+    .map(([id, f]) => `<option value="${id}" ${id === SF_STATE.activeFolderId ? "selected" : ""}>${f.name || id}</option>`)
+    .join("");
+
+  const activeFolder = SF_STATE.folders[SF_STATE.activeFolderId] || {};
+  const teamEntries = Object.entries(activeFolder.teams || {});
+
+  if (!teamEntries.length) {
+    SF_STATE.activeTeamId = "";
+    teamSelect.innerHTML = '<option value="">কোনো দল নেই</option>';
+    grid.innerHTML = '<p style="opacity:.75">এই ফোল্ডারে "+ দল" চাপুন।</p>';
+    sfSyncScorecardDropdown({});
+    return;
+  }
+
+  if (!activeFolder.teams[SF_STATE.activeTeamId]) {
+    SF_STATE.activeTeamId = teamEntries[0][0];
+  }
+
+  teamSelect.innerHTML = teamEntries
+    .map(([id, t]) => `<option value="${id}" ${id === SF_STATE.activeTeamId ? "selected" : ""}>${t.name || id}</option>`)
+    .join("");
+
+  const activeTeam = activeFolder.teams[SF_STATE.activeTeamId] || {};
+  const players = Object.values(activeTeam.players || {});
+  sfSyncScorecardDropdown(activeTeam.players || {});
+
+  if (!players.length) {
+    grid.innerHTML = '<p style="opacity:.75">এই দলে এখনো প্লেয়ার যুক্ত করা হয়নি।</p>';
+    return;
+  }
+
+  grid.innerHTML = players.map(p => {
+    const imgSrc = p.photoUrl || sfBuildInitialAvatar(p.name, p.role);
+    return `
+      <div class="sf-card">
+        <img src="${imgSrc}" class="sf-avatar" alt="${p.name}">
+        <div style="font-weight:700;margin-top:8px">${p.name}</div>
+        <div style="font-size:12px;opacity:.8">${p.role || ""}${p.jersey ? ` • #${p.jersey}` : ""}</div>
+        ${p.note ? `<div style="font-size:12px;opacity:.7;margin-top:4px">${p.note}</div>` : ""}
+        <div class="sf-row" style="margin-top:10px;margin-bottom:0;gap:6px">
+          <button type="button" class="sf-btn sf-btn-gold" onclick="window.sfOpenPlayerModal('${p.id}')">এডিট</button>
+          <button type="button" class="sf-btn sf-btn-dark" onclick="window.sfSavePhotoToGallery('${p.id}')">গ্যালারিতে সেভ</button>
+          <button type="button" class="sf-btn sf-btn-red" onclick="window.sfDeletePlayer('${p.id}')">ডিলিট</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+onValue(ref(db, "bbe_app/squadFolders"), (snap) => {
+  SF_STATE.folders = snap.val() || {};
+  sfRenderAll();
+});
+
+window.sfSelectFolder = (id) => {
+  SF_STATE.activeFolderId = id;
+  SF_STATE.activeTeamId = "";
+  sfRenderAll();
+};
+
+window.sfSelectTeam = (id) => {
+  SF_STATE.activeTeamId = id;
+  sfRenderAll();
+};
+
+window.sfCloseModals = () => {
+  document.getElementById("sfFolderModal").style.display = "none";
+  document.getElementById("sfPlayerModal").style.display = "none";
+  SF_STATE.draftPhotoDataUrl = "";
+  SF_STATE.editingPlayerId = null;
+};
+
+window.sfOpenFolderModal = (isEdit = false) => {
+  if (!sfCanWrite()) return;
+  SF_STATE.editingFolder = Boolean(isEdit);
+  const current = SF_STATE.folders[SF_STATE.activeFolderId];
+  document.getElementById("sfFolderModalTitle").textContent = isEdit ? "ফোল্ডার এডিট" : "নতুন ফোল্ডার";
+  document.getElementById("sfFolderNameInput").value = isEdit && current ? (current.name || "") : "";
+  document.getElementById("sfFolderModal").style.display = "flex";
+};
+
+window.sfSaveFolder = async () => {
+  if (!sfCanWrite()) return;
+  const name = document.getElementById("sfFolderNameInput").value.trim();
+  if (!name) return alert("ফোল্ডারের নাম দিন।");
+
+  if (SF_STATE.editingFolder && SF_STATE.activeFolderId) {
+    await update(ref(db, `bbe_app/squadFolders/${SF_STATE.activeFolderId}`), {
+      name,
+      updatedAt: Date.now()
+    });
+  } else {
+    const fid = sfSlugId(name);
+    await set(ref(db, `bbe_app/squadFolders/${fid}`), {
+      id: fid,
+      name,
+      teams: {},
+      createdAt: Date.now()
+    });
+    SF_STATE.activeFolderId = fid;
+  }
+  window.sfCloseModals();
+};
+
+window.sfDeleteFolder = async () => {
+  if (!sfCanWrite() || !SF_STATE.activeFolderId) return;
+  if (!confirm("এই ফোল্ডার ও এর সব দল/প্লেয়ার মুছে ফেলবেন?")) return;
+  await remove(ref(db, `bbe_app/squadFolders/${SF_STATE.activeFolderId}`));
+};
+
+window.sfAddTeamPrompt = async () => {
+  if (!sfCanWrite()) return;
+  if (!SF_STATE.activeFolderId) return alert("আগে একটি ফোল্ডার তৈরি করুন।");
+  const name = prompt("দলের নাম লিখুন (যেমন: বোগলা বাজার এক্সপ্রেস):");
+  if (!name || !name.trim()) return;
+  const tid = sfSlugId(name);
+  await set(ref(db, `bbe_app/squadFolders/${SF_STATE.activeFolderId}/teams/${tid}`), {
+    id: tid,
+    name: name.trim(),
+    players: {}
+  });
+  SF_STATE.activeTeamId = tid;
+};
+
+window.sfHandlePhotoFile = (input) => {
+  const file = input.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    SF_STATE.draftPhotoDataUrl = reader.result;
+    const prev = document.getElementById("sfPlayerPreview");
+    prev.src = SF_STATE.draftPhotoDataUrl;
+    prev.style.display = "block";
+  };
+  reader.readAsDataURL(file);
+};
+
+window.sfOpenPlayerModal = (playerId = null) => {
+  if (!sfCanWrite()) return;
+  if (!SF_STATE.activeFolderId || !SF_STATE.activeTeamId) {
+    return alert("আগে ফোল্ডার ও দল নির্বাচন করুন।");
+  }
+  SF_STATE.editingPlayerId = playerId || null;
+  SF_STATE.draftPhotoDataUrl = "";
+  const existing = playerId
+    ? SF_STATE.folders[SF_STATE.activeFolderId]?.teams?.[SF_STATE.activeTeamId]?.players?.[playerId]
+    : null;
+
+  document.getElementById("sfPlayerModalTitle").textContent = existing ? "প্লেয়ার এডিট" : "নতুন প্লেয়ার";
+  document.getElementById("sfPlayerName").value = existing?.name || "";
+  document.getElementById("sfPlayerRole").value = existing?.role || "ব্যাটার";
+  document.getElementById("sfPlayerJersey").value = existing?.jersey || "";
+  document.getElementById("sfPlayerNote").value = existing?.note || "";
+  document.getElementById("sfPlayerPhotoInput").value = "";
+
+  const prev = document.getElementById("sfPlayerPreview");
+  if (existing?.photoUrl) {
+    prev.src = existing.photoUrl;
+    prev.style.display = "block";
+    SF_STATE.draftPhotoDataUrl = existing.photoUrl;
+  } else {
+    prev.style.display = "none";
+  }
+  document.getElementById("sfPlayerModal").style.display = "flex";
+};
+
+window.sfSavePlayer = async () => {
+  if (!sfCanWrite()) return;
+  const name = document.getElementById("sfPlayerName").value.trim();
+  const role = document.getElementById("sfPlayerRole").value;
+  const jersey = document.getElementById("sfPlayerJersey").value.trim();
+  const note = document.getElementById("sfPlayerNote").value.trim();
+  if (!name) return alert("খেলোয়াড়ের নাম আবশ্যক।");
+
+  const photoUrl = SF_STATE.draftPhotoDataUrl || sfBuildInitialAvatar(name, role);
+  const pid = SF_STATE.editingPlayerId || sfSlugId(name);
+
+  await set(ref(db, `bbe_app/squadFolders/${SF_STATE.activeFolderId}/teams/${SF_STATE.activeTeamId}/players/${pid}`), {
+    id: pid,
+    name,
+    role,
+    jersey,
+    note,
+    photoUrl,
+    isAutoAvatar: !SF_STATE.draftPhotoDataUrl,
+    updatedAt: Date.now()
+  });
+  window.sfCloseModals();
+};
+
+window.sfDeletePlayer = async (playerId) => {
+  if (!sfCanWrite()) return;
+  if (!confirm("এই প্লেয়ারকে তালিকা থেকে বাদ দেবেন?")) return;
+  await remove(ref(db, `bbe_app/squadFolders/${SF_STATE.activeFolderId}/teams/${SF_STATE.activeTeamId}/players/${playerId}`));
+};
+
+window.sfSavePhotoToGallery = (playerId) => {
+  const p = SF_STATE.folders[SF_STATE.activeFolderId]?.teams?.[SF_STATE.activeTeamId]?.players?.[playerId];
+  if (!p) return;
+  const url = p.photoUrl || sfBuildInitialAvatar(p.name, p.role);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${p.name || "player"}_squad.jpg`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+};
+
   </script>
+  <!-- Folder Modal -->
+<div id="sfFolderModal" class="sf-modal-bg">
+  <div class="sf-modal">
+    <h3 id="sfFolderModalTitle" style="margin:0 0 10px">নতুন ফোল্ডার</h3>
+    <input id="sfFolderNameInput" class="sf-input" style="width:100%;margin-bottom:10px" placeholder="যেমন: DPL Season-13">
+    <div class="sf-row" style="justify-content:flex-end;margin:0">
+      <button type="button" class="sf-btn sf-btn-dark" onclick="window.sfCloseModals()">বাতিল</button>
+      <button type="button" class="sf-btn sf-btn-gold" onclick="window.sfSaveFolder()">সেভ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Player Modal -->
+<div id="sfPlayerModal" class="sf-modal-bg">
+  <div class="sf-modal">
+    <h3 id="sfPlayerModalTitle" style="margin:0 0 10px">প্লেয়ার প্রোফাইল</h3>
+    <input id="sfPlayerName" class="sf-input" style="width:100%;margin-bottom:8px" placeholder="খেলোয়াড়ের নাম *">
+    <div class="sf-row">
+      <select id="sfPlayerRole" class="sf-select">
+        <option value="ব্যাটার">ব্যাটার</option>
+        <option value="বোলার">বোলার</option>
+        <option value="অলরাউন্ডার">অলরাউন্ডার</option>
+        <option value="উইকেটকিপার">উইকেটকিপার</option>
+      </select>
+      <input id="sfPlayerJersey" class="sf-input" placeholder="জার্সি নং">
+    </div>
+    <input id="sfPlayerNote" class="sf-input" style="width:100%;margin-bottom:8px" placeholder="বিস্তারিত তথ্য / ব্যাটিং-বোলিং স্টাইল">
+    <label style="display:block;font-size:13px;margin-bottom:6px">গ্যালারি থেকে ছবি আপলোড (না দিলে নামের প্রথম অক্ষর দিয়ে ছবি তৈরি হবে)</label>
+    <input id="sfPlayerPhotoInput" type="file" accept="image/*" style="width:100%;margin-bottom:8px" onchange="window.sfHandlePhotoFile(this)">
+    <img id="sfPlayerPreview" class="sf-avatar" style="display:none;margin-bottom:10px" alt="Preview">
+    <div class="sf-row" style="justify-content:flex-end;margin:0">
+      <button type="button" class="sf-btn sf-btn-dark" onclick="window.sfCloseModals()">বাতিল</button>
+      <button type="button" class="sf-btn sf-btn-green" onclick="window.sfSavePlayer()">সেভ করুন</button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
