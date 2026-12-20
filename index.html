@@ -118,8 +118,8 @@
     .match-status { font-size: 0.82rem; color: #fef08a; margin-top: 10px; border-top: 1px dashed rgba(250, 204, 21, 0.25); padding-top: 8px; text-align: center; font-weight: 600; }
     .sync-footer-row { display: flex; justify-content: space-between; margin-top: 6px; font-size: 0.69rem; color: #9ca3af; gap: 8px; flex-wrap: wrap; }
 
-    .hub-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
-    .hub-chip { background: var(--surface-1); border: 1px solid var(--border-gold); color: var(--gold-soft); border-radius: 12px; padding: 8px 6px; font-size: 0.76rem; font-weight: 700; cursor: pointer; font-family: inherit; text-align: center; }
+    .hub-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+    .hub-chip { background: var(--surface-1); border: 1px solid var(--border-gold); color: var(--gold-soft); border-radius: 12px; padding: 8px 4px; font-size: 0.72rem; font-weight: 700; cursor: pointer; font-family: inherit; text-align: center; }
     .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .util-card { background: var(--surface-1); border: 1px solid var(--border-soft); border-radius: 14px; padding: 12px; text-align: left; cursor: pointer; color: var(--text-main); font-family: inherit; }
     .util-card strong { display: block; font-size: 0.88rem; color: var(--gold-soft); margin-bottom: 3px; }
@@ -145,7 +145,7 @@
     .fixture-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
     .fixture-teams { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .fixture-team { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.9rem; }
-    .fixture-meta { font-size: 0.75rem; color: var(--text-muted); margin-top: 8px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .fixture-meta { font-size: 0.75rem; color: var(--text-muted); margin-top: 8px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     .dev-card, .detail-panel { background: var(--surface-1); border: 1px solid var(--border-gold); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
     .dev-card { text-align: center; }
@@ -247,7 +247,8 @@
       </div>
     </div>
     <button class="drawer-item" onclick="switchTab('home'); toggleDrawer(false);">🏠 হোম ও লাইভ স্কোর</button>
-    <button class="drawer-item" onclick="switchTab('fixtures'); toggleDrawer(false);">📅 ফিক্সচার ও NIL আর্কাইভ</button>
+    <button class="drawer-item" onclick="switchTab('fixtures'); toggleDrawer(false);">📅 ফিক্সচার ও টুর্নামেন্ট</button>
+    <button class="drawer-item" onclick="switchTab('match-results'); toggleDrawer(false);">🏆 Match Result</button>
     <button class="drawer-item" onclick="switchTab('score-detail'); toggleDrawer(false);">📊 বিস্তারিত স্কোরকার্ড</button>
     <button class="drawer-item" onclick="switchTab('owners'); toggleDrawer(false);">👔 টিম মালিক লিস্ট</button>
     <button class="drawer-item" onclick="switchTab('players'); toggleDrawer(false);">🏏 খেলোয়াড়দের লিস্ট</button>
@@ -268,7 +269,7 @@
     <span class="ticker-label">LIVE</span>
     <div class="ticker-track">
       <div class="ticker" id="live-ticker-text">
-        বোগলাবাজার এক্সপ্রেসের অফিসিয়াল অ্যাপে সবাইকে স্বাগতম! | DPL সিজন ১৩-এ ২২ ডিসেম্বর মাঝেরগাও সিক্সার্সের বিপক্ষে আমাদের ম্যাচ! | আমাদের টিমের সাথে থাকার জন্য সকল সমর্থক ও শুভানুধ্যায়ীদের জানাই আন্তরিক শুভেচ্ছা ও ভালোবাসা!
+        বোগলাবাজার এক্সপ্রেসের অফিসিয়াল অ্যাপে সবাইকে স্বাগতম! | DPL Season-13-এ ২২ ডিসেম্বর মাঝেরগাও সিক্সার্সের বিপক্ষে আমাদের ম্যাচ! | আমাদের টিমের সাথে থাকার জন্য সকল সমর্থক ও শুভানুধ্যায়ীদের জানাই আন্তরিক শুভেচ্ছা ও ভালোবাসা!
       </div>
     </div>
   </div>
@@ -285,7 +286,7 @@
       <div class="score-card" onclick="switchTab('score-detail')">
         <div class="score-top">
           <div class="score-badges">
-            <span class="season-pill" id="home-season-pill">DPL সিজন ১৩</span>
+            <span class="season-pill" id="home-season-pill">DPL Season-13</span>
             <span class="countdown-pill match-countdown">শুরু হতে বাকি...</span>
           </div>
           <span class="detail-hint">বিস্তারিত স্কোর দেখতে ক্লিক করুন ›</span>
@@ -317,7 +318,7 @@
         </div>
         <div class="match-status" id="live-status-text">ম্যাচ শুরুর তারিখ ও সময়: ২২ ডিসেম্বর, মঙ্গলবার • দুপুর ১:৩০</div>
         <div class="sync-footer-row">
-          <span id="nil-timeout-label">৫ ঘণ্টা রোলওভার: সক্রিয়</span>
+          <span id="nil-timeout-label">৫h NIL টাইমার: সক্রিয়</span>
           <span>মোট ভিজিট: <strong id="total-views" style="color:var(--gold-soft);">0</strong></span>
           <span class="last-sync-text">সর্বশেষ রিফ্রেশ: একটু আগে</span>
         </div>
@@ -325,8 +326,9 @@
 
       <div class="hub-strip">
         <button class="hub-chip" type="button" onclick="switchTab('fixtures')">📅 ফিক্সচার</button>
+        <button class="hub-chip" type="button" onclick="switchTab('match-results')">🏆 Match Result</button>
         <button class="hub-chip" type="button" onclick="switchTab('score-detail')">📊 স্কোরকার্ড</button>
-        <button class="hub-chip admin-only hidden" type="button" onclick="openAdminPanel('bbb')">🛠️ Scorer প্যানেল</button>
+        <button class="hub-chip admin-only hidden" type="button" onclick="openAdminPanel('bbb')">🛠️ Scorer</button>
       </div>
 
       <div class="quick-grid">
@@ -343,9 +345,29 @@
 
     <section id="fixtures" class="section">
       <div class="section-head-row">
-        <h2 class="section-title">📅 ম্যাচ ফিক্সচার ও শিডিউল</h2>
+        <h2 class="section-title">📅 ম্যাচ ফিক্সচার ও টুর্নামেন্ট</h2>
         <button class="btn-gold admin-only hidden" type="button" onclick="openAdminPanel('fixture')">+ ম্যাচ যোগ/এডিট</button>
       </div>
+
+      <div class="detail-panel" style="margin-bottom:12px;">
+        <div class="admin-grid-2">
+          <div>
+            <label class="lbl">টুর্নামেন্ট নির্বাচন</label>
+            <select class="field" id="fx-tournament-filter" onchange="window.onFixtureTournamentChange(this.value)"></select>
+          </div>
+          <div>
+            <label class="lbl">ফিক্সচার খুঁজুন</label>
+            <input class="field" id="fx-search-input" placeholder="দল বা ভেন্যু লিখে খুঁজুন..." oninput="renderFixtures()" />
+          </div>
+        </div>
+        <div class="admin-only hidden" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input class="field" id="fx-new-tournament-name" placeholder="নতুন টুর্নামেন্টের নাম (যেমন: DPL Season-13)" style="margin-bottom:0;flex:1;min-width:180px;" />
+          <button class="btn-gold" type="button" onclick="window.addTournamentOption()">+ Add</button>
+          <button class="btn-muted" type="button" onclick="window.renameTournamentOption()">✎ Edit</button>
+          <button class="btn-danger" type="button" onclick="window.removeTournamentOption()">🗑 Remove</button>
+        </div>
+      </div>
+
       <div id="fixtures-list"></div>
 
       <div class="detail-panel" style="margin-top:16px;">
@@ -354,11 +376,25 @@
       </div>
     </section>
 
+    <section id="match-results" class="section">
+      <div class="section-head-row">
+        <h2 class="section-title">🏆 Match Result (টুর্নামেন্ট ফোল্ডার)</h2>
+        <button class="btn-gold admin-only hidden" type="button" onclick="window.saveCurrentMatchToResults()">+ বর্তমান ম্যাচ সেভ</button>
+      </div>
+      <div class="season-bar" id="result-tournament-tabs"></div>
+      <div class="admin-only hidden" style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <input class="field" id="new-result-tournament-input" placeholder="নতুন টুর্নামেন্ট ফোল্ডার (যেমন: দোয়ারাবাজার কাপ 2027)" style="margin-bottom:0;flex:1;min-width:200px;" />
+        <button class="btn-gold" type="button" onclick="window.createTournamentFolder()">+ ফোল্ডার যোগ</button>
+      </div>
+      <div id="match-results-list"></div>
+    </section>
+
     <section id="score-detail" class="section">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
         <button class="back-btn" type="button" onclick="switchTab('home')">‹ হোমে ফিরে যান</button>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button class="btn-gold admin-only hidden" type="button" onclick="openAdminPanel('bbb')">⚡ বল-বাই-বল</button>
+          <button class="btn-muted admin-only hidden" type="button" onclick="window.saveCurrentMatchToResults()">🏆 রেজাল্টে সেভ</button>
           <button class="btn-muted admin-only hidden" type="button" onclick="openAdminPanel('squad')">📋 স্কোয়াড/বোলার</button>
         </div>
       </div>
@@ -466,7 +502,7 @@
       <div class="score-card no-click" onclick="switchTab('score-detail')" style="cursor:pointer;">
         <div class="score-top">
           <div class="score-badges">
-            <span class="season-pill">DPL সিজন ১৩</span>
+            <span class="season-pill">DPL Season-13</span>
             <span class="countdown-pill match-countdown">শুরু হতে বাকি...</span>
           </div>
           <span class="detail-hint">স্কোরকার্ড দেখুন ›</span>
@@ -522,7 +558,7 @@
       <div class="section-head-row"><h2 class="section-title">🤖 BBE AI অ্যাসিস্ট্যান্ট</h2></div>
       <div class="detail-panel">
         <div id="ai-chat-box" style="max-height:240px;overflow-y:auto;margin-bottom:10px;">
-          <div class="notif-item"><strong>BBE AI</strong>আসসালামু আলাইকুম! DPL সিজন ১৩, ফিক্সচার, স্কোয়াড, মিডিয়া টিম বা ম্যাচ সময়সূচি নিয়ে প্রশ্ন করুন।</div>
+          <div class="notif-item"><strong>BBE AI</strong>আসসালামু আলাইকুম! DPL Season-13, ফিক্সচার, Match Result, স্কোয়াড বা সময়সূচি নিয়ে প্রশ্ন করুন।</div>
         </div>
         <div style="display:flex;gap:8px;">
           <input class="field" id="ai-input" placeholder="প্রশ্ন লিখুন..." style="margin-bottom:0;" />
@@ -601,8 +637,9 @@
         <div class="btn-row" style="justify-content:space-between;">
           <button class="btn-danger" type="button" onclick="window.recordBall(0, true, 'legal')">W (আউট)</button>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn-muted" type="button" onclick="window.undoLastBall()">↩ Undo শেষ বল</button>
-            <button class="btn-danger" type="button" onclick="window.resetScorecardAll()">🔄 স্কোরকার্ড রিসেট</button>
+            <button class="btn-gold" type="button" onclick="window.finishAndArchiveMatch()">🏁 ম্যাচ শেষ ও রেজাল্টে সেভ</button>
+            <button class="btn-muted" type="button" onclick="window.undoLastBall()">↩ Undo</button>
+            <button class="btn-danger" type="button" onclick="window.resetScorecardAll()">🔄 রিসেট</button>
           </div>
         </div>
         <div class="ball-chip-row" id="admin-ball-log"></div>
@@ -611,6 +648,16 @@
       <div class="detail-panel hidden" id="adm-pane-fixture">
         <h3 style="color:var(--gold-soft);font-size:0.95rem;margin-bottom:10px;">ম্যাচ ফিক্সচার যোগ / এডিট</h3>
         <input type="hidden" id="fx-edit-idx" value="" />
+        <div class="admin-grid-2">
+          <div>
+            <label class="lbl">টুর্নামেন্ট</label>
+            <select class="field" id="fx-tournament-select"></select>
+          </div>
+          <div>
+            <label class="lbl">ভেন্যু</label>
+            <input class="field" id="fx-venue" value="দোয়ারাবাজার উচ্চ বিদ্যালয় মাঠ" />
+          </div>
+        </div>
         <div class="admin-grid-2">
           <div>
             <label class="lbl">দল ১ নাম</label>
@@ -641,15 +688,9 @@
             <div id="fx-t2-logo-status" style="font-size:0.68rem;color:var(--text-muted);margin-bottom:8px;">ডিফল্ট লোগো</div>
           </div>
         </div>
-        <div class="admin-grid-2">
-          <div>
-            <label class="lbl">ম্যাচের তারিখ ও সময়</label>
-            <input class="field" type="datetime-local" id="fx-datetime" />
-          </div>
-          <div>
-            <label class="lbl">ভেন্যু</label>
-            <input class="field" id="fx-venue" value="দোয়ারাবাজার উচ্চ বিদ্যালয় মাঠ" />
-          </div>
+        <div>
+          <label class="lbl">ম্যাচের তারিখ ও সময়</label>
+          <input class="field" type="datetime-local" id="fx-datetime" />
         </div>
         <label style="display:flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--gold-soft);margin-bottom:8px;cursor:pointer;">
           <input type="checkbox" id="fx-set-next" checked /> এই ম্যাচটিকে হোম পেজের Next Match হিসেবে সেট করুন
@@ -712,6 +753,7 @@
           <div>
             <label class="lbl">টস জিতেছে</label>
             <select class="field" id="toss-winner" onchange="syncTossTextFromSelects()">
+              <option value="__none__">টস হয়নি</option>
               <option value="বোগলা বাজার এক্সপ্রেস">বোগলা বাজার এক্সপ্রেস</option>
               <option value="মাঝেরগাও সিক্সার্স">মাঝেরগাও সিক্সার্স</option>
             </select>
@@ -719,6 +761,7 @@
           <div>
             <label class="lbl">সিদ্ধান্ত</label>
             <select class="field" id="toss-decision" onchange="syncTossTextFromSelects()">
+              <option value="__none__">এখনও নির্ধারিত নয়</option>
               <option value="ব্যাটিং">ব্যাটিং</option>
               <option value="বোলিং">বোলিং</option>
             </select>
@@ -920,6 +963,8 @@
   </nav>
 
   <script>
+    const DEFAULT_TOURNAMENTS = ["DPL Season-13"];
+
     const DEFAULT_OWNERS = [
       { name: "রেহান উদ্দিন তুহিন", role: "প্রধান স্বত্বাধিকারী", photo: "Rehan.png", phone: "আপডেট করা হবে", address: "বগুলা বাজার,দোয়ারা বাজার,সুনামগঞ্জ।", bio: "বোগলাবাজার এক্সপ্রেসের অন্যতম প্রধান পৃষ্ঠপোষক ও সংগঠক।" },
       { name: "মোস্তফা", role: "স্বত্বাধিকারী", photo: "Mustafa.png", phone: "আপডেট করা হবে", address: "বগুলা বাজার,দোয়ারা বাজার,সুনামগঞ্জ।", bio: "দলের সাফল্য ও উন্নয়নে নিয়মিত কাজ করে যাচ্ছেন।" },
@@ -932,6 +977,7 @@
 
     const DEFAULT_FIXTURES = [
       {
+        tournament: "DPL Season-13",
         t1Name: "বোগলা বাজার এক্সপ্রেস",
         t2Name: "মাঝেরগাও সিক্সার্স",
         t1Logo: "logo.png",
@@ -976,6 +1022,8 @@
 
     const MEDIA_BACKUP_KEY = "bbe_media_team_v1";
     const FIXTURES_BACKUP_KEY = "bbe_fixtures_v1";
+    const TOURNAMENTS_KEY = "bbe_tournaments_v1";
+    const RESULTS_KEY = "bbe_match_results_v1";
     const LOCAL_SCORE_KEY = "bbe_local_score_v1";
     const SAFE_BACKUP_KEY = "bbe_score_safe_backup_v1";
     const SYNC_QUEUE_KEY = "bbe_sync_queue_v1";
@@ -983,6 +1031,11 @@
     const FIVE_HOURS_MS = 5 * 60 * 60 * 1000;
 
     function cloneData(obj) { return typeof structuredClone === "function" ? structuredClone(obj) : JSON.parse(JSON.stringify(obj)); }
+
+    let tournamentsData = cloneData(DEFAULT_TOURNAMENTS);
+    let activeTournament = "DPL Season-13";
+    let activeResultFolder = "DPL Season-13";
+    let matchResultsData = { "DPL Season-13": [] };
 
     let ownersData = cloneData(DEFAULT_OWNERS);
     let mediaData = cloneData(DEFAULT_MEDIA);
@@ -1001,9 +1054,10 @@
     let isScorerLoggedIn = false;
     let localUpdatedAt = 0;
     let matchMeta = {
-      toss: "বোগলা বাজার এক্সপ্রেস টসে জিতে ব্যাটিং",
-      tossWinner: "বোগলা বাজার এক্সপ্রেস",
-      tossDecision: "ব্যাটিং",
+      tournament: "DPL Season-13",
+      toss: "টস এখনো হয়নি",
+      tossWinner: "__none__",
+      tossDecision: "__none__",
       t1Name: "বোগলা বাজার এক্সপ্রেস",
       t2Name: "মাঝেরগাও সিক্সার্স",
       t1Logo: "logo.png",
@@ -1019,10 +1073,32 @@
       lastManualUpdateAt: 0
     };
 
+    function slugTournament(name) {
+      return String(name || "DPL Season-13").trim() || "DPL Season-13";
+    }
+
+    function ensureTournamentFolders() {
+      tournamentsData = [...new Set(["DPL Season-13", ...(tournamentsData || []).map(slugTournament)])];
+      tournamentsData.forEach(t => { if (!Array.isArray(matchResultsData[t])) matchResultsData[t] = []; });
+      if (!tournamentsData.includes(activeTournament)) activeTournament = "DPL Season-13";
+      if (!tournamentsData.includes(activeResultFolder)) activeResultFolder = "DPL Season-13";
+    }
+
+    function saveTournamentState() {
+      ensureTournamentFolders();
+      try {
+        localStorage.setItem(TOURNAMENTS_KEY, JSON.stringify(tournamentsData));
+        localStorage.setItem(RESULTS_KEY, JSON.stringify(matchResultsData));
+      } catch {}
+    }
+
     function restoreLocalBackups() {
       try { const m = JSON.parse(localStorage.getItem(MEDIA_BACKUP_KEY) || "null"); if (Array.isArray(m) && m.length) mediaData = m; } catch {}
       try { const fx = JSON.parse(localStorage.getItem(FIXTURES_BACKUP_KEY) || "null"); if (Array.isArray(fx) && fx.length) fixturesData = fx; } catch {}
       try { const nl = JSON.parse(localStorage.getItem(NIL_ARCHIVE_KEY) || "null"); if (Array.isArray(nl)) nilMatchesData = nl; } catch {}
+      try { const t = JSON.parse(localStorage.getItem(TOURNAMENTS_KEY) || "null"); if (Array.isArray(t) && t.length) tournamentsData = t; } catch {}
+      try { const r = JSON.parse(localStorage.getItem(RESULTS_KEY) || "null"); if (r && typeof r === "object") matchResultsData = r; } catch {}
+      ensureTournamentFolders();
     }
 
     function readQueue() { try { return JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || "[]"); } catch { return []; } }
@@ -1088,6 +1164,7 @@
 
     function archiveCurrentMatchAsNil(reason = "5h_no_update") {
       const entry = {
+        tournament: matchMeta.tournament || activeTournament || "DPL Season-13",
         t1Name: matchMeta.t1Name,
         t2Name: matchMeta.t2Name,
         t1Logo: matchMeta.t1Logo || "logo.png",
@@ -1142,6 +1219,8 @@
       matchMeta = {
         ...matchMeta,
         toss: "টস এখনো হয়নি",
+        tossWinner: "__none__",
+        tossDecision: "__none__",
         t1Runs: "0/0",
         t1Overs: "0.0",
         t2Runs: "0/0",
@@ -1165,6 +1244,30 @@
       arr[i] = arr[j];
       arr[j] = tmp;
       return true;
+    }
+
+    function buildMatchResultSnapshot(tournamentName, statusNote = "সম্পন্ন") {
+      const folder = slugTournament(tournamentName || matchMeta.tournament || activeTournament);
+      return {
+        id: `res_${Date.now()}`,
+        tournament: folder,
+        t1Name: matchMeta.t1Name,
+        t2Name: matchMeta.t2Name,
+        t1Logo: matchMeta.t1Logo || "logo.png",
+        t2Logo: matchMeta.t2Logo || "mg.png",
+        t1Runs: matchMeta.t1Runs,
+        t1Overs: matchMeta.t1Overs,
+        t2Runs: matchMeta.t2Runs,
+        t2Overs: matchMeta.t2Overs,
+        toss: matchMeta.toss,
+        venue: matchMeta.venue,
+        status: statusNote,
+        extrasCount: Number(extrasCount) || 0,
+        batting: cloneData(battingData),
+        bowling: cloneData(bowlingData),
+        ballHistory: (ballHistory || []).slice(-40),
+        savedAt: new Date().toISOString()
+      };
     }
 
     function ballsToOvers(balls) { const b = Math.max(0, Number(balls) || 0); return `${Math.floor(b / 6)}.${b % 6}`; }
@@ -1200,6 +1303,7 @@
 
     function applyNextFixtureToMatchMeta(fx) {
       if (!fx) return;
+      matchMeta.tournament = slugTournament(fx.tournament || activeTournament || "DPL Season-13");
       matchMeta.t1Name = fx.t1Name || "বোগলা বাজার এক্সপ্রেস";
       matchMeta.t2Name = fx.t2Name || "মাঝেরগাও সিক্সার্স";
       matchMeta.t1Logo = fx.t1Logo || "logo.png";
@@ -1215,19 +1319,22 @@
       if (!wSel) return;
       const t1 = matchMeta.t1Name || "বোগলা বাজার এক্সপ্রেস";
       const t2 = matchMeta.t2Name || "মাঝেরগাও সিক্সার্স";
-      const cur = matchMeta.tossWinner || t1;
-      wSel.innerHTML = `<option value="${t1}">${t1}</option><option value="${t2}">${t2}</option>`;
-      wSel.value = (cur === t2) ? t2 : t1;
+      const cur = matchMeta.tossWinner || "__none__";
+      wSel.innerHTML = `<option value="__none__">টস হয়নি</option><option value="${t1}">${t1}</option><option value="${t2}">${t2}</option>`;
+      wSel.value = (cur === t1 || cur === t2) ? cur : "__none__";
       const dSel = document.getElementById('toss-decision');
-      if (dSel && matchMeta.tossDecision) dSel.value = matchMeta.tossDecision;
+      if (dSel) {
+        const dec = matchMeta.tossDecision || "__none__";
+        dSel.value = (dec === "ব্যাটিং" || dec === "বোলিং") ? dec : "__none__";
+      }
     }
 
     function syncTossTextFromSelects() {
-      const w = document.getElementById('toss-winner')?.value || matchMeta.t1Name;
-      const d = document.getElementById('toss-decision')?.value || 'ব্যাটিং';
+      const w = document.getElementById('toss-winner')?.value || "__none__";
+      const d = document.getElementById('toss-decision')?.value || "__none__";
       matchMeta.tossWinner = w;
       matchMeta.tossDecision = d;
-      matchMeta.toss = `${w} টসে জিতে ${d}`;
+      matchMeta.toss = (w === "__none__" || d === "__none__") ? "টস এখনো হয়নি" : `${w} টসে জিতে ${d}`;
       const inp = document.getElementById('sc-toss');
       if (inp) inp.value = matchMeta.toss;
     }
@@ -1290,6 +1397,22 @@
       toggleCustomBatterInput();
     }
 
+    function syncTournamentDropdowns() {
+      ensureTournamentFolders();
+      const filterSel = document.getElementById("fx-tournament-filter");
+      if (filterSel) {
+        filterSel.innerHTML = `<option value="__all__">সব টুর্নামেন্ট</option>` + tournamentsData.map(t => `<option value="${t}">${t}</option>`).join("");
+        filterSel.value = tournamentsData.includes(activeTournament) || activeTournament === "__all__" ? activeTournament : "DPL Season-13";
+      }
+      const formSel = document.getElementById("fx-tournament-select");
+      if (formSel) {
+        formSel.innerHTML = tournamentsData.map(t => `<option value="${t}">${t}</option>`).join("");
+        formSel.value = tournamentsData.includes(activeTournament) ? activeTournament : "DPL Season-13";
+      }
+      const pill = document.getElementById("home-season-pill");
+      if (pill) pill.textContent = matchMeta.tournament || (activeTournament === "__all__" ? "DPL Season-13" : activeTournament);
+    }
+
     function setPhotoPreview(prefix, value, statusText) {
       const hidden = document.getElementById(`${prefix}-photo`);
       const img = document.getElementById(`${prefix}-photo-preview`);
@@ -1310,6 +1433,7 @@
 
     function resetFixtureForm() {
       document.getElementById('fx-edit-idx').value = '';
+      syncTournamentDropdowns();
       document.getElementById('fx-t1-name').value = matchMeta.t1Name || 'বোগলা বাজার এক্সপ্রেস';
       document.getElementById('fx-t2-name').value = '';
       document.getElementById('fx-datetime').value = '2026-12-25T13:30';
@@ -1321,7 +1445,10 @@
 
     function editFixtureRow(idx) {
       const fx = fixturesData[idx]; if (!fx) return;
+      syncTournamentDropdowns();
       document.getElementById('fx-edit-idx').value = String(idx);
+      const tSel = document.getElementById('fx-tournament-select');
+      if (tSel) tSel.value = fx.tournament || 'DPL Season-13';
       document.getElementById('fx-t1-name').value = fx.t1Name || '';
       document.getElementById('fx-t2-name').value = fx.t2Name || '';
       document.getElementById('fx-datetime').value = fx.datetime || '';
@@ -1487,20 +1614,30 @@
       document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
       document.getElementById(tabId)?.classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabId));
+      if (tabId === 'match-results') renderMatchResults();
+      if (tabId === 'fixtures') { syncTournamentDropdowns(); renderFixtures(); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function renderFixtures() {
+      syncTournamentDropdowns();
       const wrap = document.getElementById('fixtures-list');
+      const query = String(document.getElementById('fx-search-input')?.value || '').trim().toLowerCase();
       if (wrap) {
         const nextFx = getNextFixture();
-        wrap.innerHTML = (fixturesData || []).map((fx, i) => {
+        const rows = (fixturesData || []).map((fx, realIdx) => ({ fx, realIdx })).filter(({ fx }) => {
+          const tMatch = activeTournament === "__all__" || (fx.tournament || "DPL Season-13") === activeTournament;
+          const qMatch = !query || `${fx.t1Name} ${fx.t2Name} ${fx.venue || ""} ${fx.tournament || ""}`.toLowerCase().includes(query);
+          return tMatch && qMatch;
+        });
+
+        wrap.innerHTML = rows.map(({ fx, realIdx }) => {
           const isNext = nextFx && fx === nextFx;
           const dtLabel = fx.datetime ? fx.datetime.replace('T', ' • ') : 'সময় নির্ধারিত নয়';
           return `
             <div class="fixture-card ${isNext ? 'next-match' : ''}">
               <div class="fixture-head">
-                <span class="season-pill">${isNext ? '⚡ Next Match (হোমে সক্রিয়)' : `ম্যাচ #${i + 1}`}</span>
+                <span class="season-pill">${fx.tournament || 'DPL Season-13'} ${isNext ? '• Next Match' : ''}</span>
                 <span style="font-size:0.74rem;color:var(--gold-soft);">${dtLabel}</span>
               </div>
               <div class="fixture-teams">
@@ -1516,10 +1653,10 @@
               </div>
               <div class="fixture-meta">
                 <span>ভেন্যু: ${fx.venue || 'দোয়ারাবাজার উচ্চ বিদ্যালয় মাঠ'}</span>
-                ${isScorerLoggedIn ? `<button class="btn-sm btn-gold" type="button" onclick="window.setFixtureAsNext(${i})">হোমে সেট করুন</button>` : ''}
+                ${isScorerLoggedIn ? `<button class="btn-sm btn-gold" type="button" onclick="window.setFixtureAsNext(${realIdx})">হোমে সেট করুন</button>` : ''}
               </div>
             </div>`;
-        }).join('') || `<div class="detail-panel" style="color:var(--text-muted);">কোনো ফিক্সচার যুক্ত করা হয়নি।</div>`;
+        }).join('') || `<div class="detail-panel" style="color:var(--text-muted);">এই টুর্নামেন্ট বা সার্চে কোনো ফিক্সচার পাওয়া যায়নি।</div>`;
       }
 
       const nilWrap = document.getElementById('nil-archive-list');
@@ -1528,14 +1665,57 @@
           <div class="admin-row-card">
             <div>
               <strong style="color:#fff;font-size:0.84rem;">${n.t1Name} vs ${n.t2Name}</strong>
-              <div style="font-size:0.72rem;color:var(--text-muted);">${(n.datetime || '').replace('T', ' ')} • আর্কাইভ: ${String(n.archivedAt || '').slice(0, 16).replace('T', ' ')}</div>
+              <div style="font-size:0.72rem;color:var(--text-muted);">${n.tournament || 'DPL Season-13'} • ${(n.datetime || '').replace('T', ' ')}</div>
             </div>
             <span class="nil-pill">NIL</span>
           </div>`).join('') || `<div style="font-size:0.78rem;color:var(--text-muted);">এখনও কোনো ম্যাচ NIL হয়নি।</div>`;
       }
     }
 
+    function renderMatchResults() {
+      ensureTournamentFolders();
+      const tabs = document.getElementById("result-tournament-tabs");
+      const listWrap = document.getElementById("match-results-list");
+      if (!tabs || !listWrap) return;
+
+      tabs.innerHTML = tournamentsData.map(t => `
+        <button class="season-btn ${t === activeResultFolder ? "active" : ""}" type="button" onclick="window.selectResultFolder('${t.replace(/'/g, "\\'")}')">
+          ${t} (${(matchResultsData[t] || []).length})
+        </button>
+      `).join("");
+
+      const rows = matchResultsData[activeResultFolder] || [];
+      const moveTargets = tournamentsData.filter(t => t !== activeResultFolder);
+
+      listWrap.innerHTML = rows.map((r, idx) => `
+        <div class="fixture-card">
+          <div class="fixture-head">
+            <span class="season-pill">${r.tournament || activeResultFolder}</span>
+            <span style="font-size:0.72rem;color:var(--text-muted);">${String(r.savedAt || "").slice(0, 16).replace("T", " ")}</span>
+          </div>
+          <div class="fixture-teams">
+            <div class="fixture-team"><strong>${r.t1Name}</strong> <span style="color:var(--gold-soft);">${r.t1Runs} (${r.t1Overs})</span></div>
+            <span class="vs">VS</span>
+            <div class="fixture-team"><span style="color:var(--gold-soft);">${r.t2Runs} (${r.t2Overs})</span> <strong>${r.t2Name}</strong></div>
+          </div>
+          <div class="fixture-meta">
+            <span>টস: ${r.toss || "-"} • Extras: ${r.extrasCount || 0} • Batters: ${(r.batting || []).length}</span>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <button class="btn-sm btn-muted" type="button" onclick="window.viewResultDetail('${activeResultFolder.replace(/'/g, "\\'")}', ${idx})">বিস্তারিত</button>
+              ${isScorerLoggedIn && moveTargets.length ? `
+                <select class="field" style="margin-bottom:0;padding:4px 8px;width:auto;" id="move-target-${idx}">
+                  ${moveTargets.map(m => `<option value="${m}">${m}</option>`).join("")}
+                </select>
+                <button class="btn-sm btn-gold" type="button" onclick="window.moveMatchResult('${activeResultFolder.replace(/'/g, "\\'")}', ${idx}, document.getElementById('move-target-${idx}').value)">Move</button>
+              ` : ""}
+            </div>
+          </div>
+        </div>
+      `).join("") || `<div class="detail-panel" style="color:var(--text-muted);">${activeResultFolder} ফোল্ডারে কোনো ম্যাচ রেজাল্ট নেই।</div>`;
+    }
+
     function renderScorecard() {
+      syncTournamentDropdowns();
       const t1Name = matchMeta.t1Name || "বোগলা বাজার এক্সপ্রেস";
       const t2Name = matchMeta.t2Name || "মাঝেরগাও সিক্সার্স";
       const t1Logo = matchMeta.t1Logo || "logo.png";
@@ -1687,11 +1867,13 @@
 
     function renderAdminLists() {
       populateBatterDropdown();
+      syncTournamentDropdowns();
       renderFixtures();
+      renderMatchResults();
 
       document.getElementById('adm-fixtures-list').innerHTML = (fixturesData || []).map((fx, i) => `
         <div class="admin-row-card">
-          <div><strong style="color:#fff;font-size:0.84rem;">${fx.t1Name} vs ${fx.t2Name} ${fx.isNext ? '⚡' : ''}</strong><div style="font-size:0.72rem;color:var(--text-muted);">${(fx.datetime || '').replace('T', ' ')} • ${fx.venue || ''}</div></div>
+          <div><strong style="color:#fff;font-size:0.84rem;">${fx.t1Name} vs ${fx.t2Name} ${fx.isNext ? '⚡' : ''}</strong><div style="font-size:0.72rem;color:var(--text-muted);">${fx.tournament || 'DPL Season-13'} • ${(fx.datetime || '').replace('T', ' ')}</div></div>
           <div class="admin-row-actions">
             <button class="btn-sm btn-gold" type="button" onclick="editFixtureRow(${i})">এডিট</button>
             <button class="btn-sm btn-danger" type="button" onclick="window.deleteFixtureRow(${i})">ডিলিট</button>
@@ -1831,7 +2013,7 @@
       ensureMatchTimestamps();
       const nextFx = getNextFixture();
       if (nextFx && !localUpdatedAt) applyNextFixtureToMatchMeta(nextFx);
-      updateLocalClock(); updateCountdownAndSync(); renderOwners(); renderMedia(); renderFixtures(); loadSeason('2026'); renderScorecard(); renderAdminLists();
+      updateLocalClock(); updateCountdownAndSync(); renderOwners(); renderMedia(); renderFixtures(); renderMatchResults(); loadSeason('2026'); renderScorecard(); renderAdminLists();
       setInterval(updateLocalClock, 1000);
       setInterval(updateCountdownAndSync, 20000);
       setInterval(checkFiveHourNilRollover, 60000);
@@ -2009,7 +2191,7 @@
       syncSettingsProfileInputs(currentUser);
       renderScorecard();
       if (isScorer) { renderAdminLists(); flushSyncQueue(); }
-      else renderFixtures();
+      else { renderFixtures(); renderMatchResults(); }
     }
 
     onAuthStateChanged(auth, (user) => {
@@ -2069,6 +2251,26 @@
         localUpdatedAt = remoteUpdatedAt;
       } else if (hasPendingLocal && currentRole === "scorer" && navigator.onLine) {
         flushSyncQueue();
+      }
+
+      if (data.tournaments) {
+        const remoteT = normalizeList(data.tournaments, []);
+        if (remoteT.length) tournamentsData = remoteT;
+        ensureTournamentFolders();
+        saveTournamentState();
+      }
+
+      if (data.matchResults && typeof data.matchResults === "object") {
+        Object.entries(data.matchResults).forEach(([encodedKey, list]) => {
+          const folder = decodeURIComponent(encodedKey);
+          const arr = normalizeList(list, []);
+          if (arr.length > (matchResultsData[folder] || []).length) {
+            matchResultsData[folder] = arr;
+            if (!tournamentsData.includes(folder)) tournamentsData.push(folder);
+          }
+        });
+        ensureTournamentFolders();
+        saveTournamentState();
       }
 
       if (data.nilMatches) {
@@ -2183,6 +2385,168 @@
     window.addEventListener("offline", () => { renderSyncStatusBadge(); });
     setInterval(() => { if (navigator.onLine && readQueue().length) flushSyncQueue(); }, 20000);
 
+    window.onFixtureTournamentChange = (val) => {
+      activeTournament = val || "DPL Season-13";
+      renderFixtures();
+    };
+
+    window.addTournamentOption = async () => {
+      if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
+      const inp = document.getElementById("fx-new-tournament-name");
+      const name = slugTournament(inp?.value);
+      if (!name) return alert("টুর্নামেন্টের নাম লিখুন।");
+      if (!tournamentsData.includes(name)) tournamentsData.push(name);
+      if (!Array.isArray(matchResultsData[name])) matchResultsData[name] = [];
+      activeTournament = name;
+      activeResultFolder = name;
+      if (inp) inp.value = "";
+      saveTournamentState();
+      renderFixtures(); renderMatchResults(); renderAdminLists();
+      try {
+        await set(ref(db, "bbe_app/tournaments"), tournamentsData);
+        await writeAudit("TOURNAMENT_ADD", "tournaments", name);
+      } catch (err) { alert("ফোনে যোগ হয়েছে, Firebase সিঙ্ক হয়নি: " + (err?.message || err)); }
+    };
+
+    window.renameTournamentOption = async () => {
+      if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
+      const inp = document.getElementById("fx-new-tournament-name");
+      const newName = slugTournament(inp?.value);
+      if (!newName || activeTournament === "__all__" || activeTournament === "DPL Season-13") {
+        return alert("DPL Season-13 রিনেম করা যাবে না বা নতুন নাম লিখুন।");
+      }
+      const oldName = activeTournament;
+      tournamentsData = tournamentsData.map(t => (t === oldName ? newName : t));
+      matchResultsData[newName] = [...(matchResultsData[oldName] || []), ...(matchResultsData[newName] || [])];
+      delete matchResultsData[oldName];
+      fixturesData.forEach(fx => { if (fx.tournament === oldName) fx.tournament = newName; });
+      if (matchMeta.tournament === oldName) matchMeta.tournament = newName;
+      activeTournament = newName;
+      activeResultFolder = newName;
+      if (inp) inp.value = "";
+      saveTournamentState();
+      try { localStorage.setItem(FIXTURES_BACKUP_KEY, JSON.stringify(fixturesData)); } catch {}
+      renderFixtures(); renderMatchResults(); renderScorecard(); renderAdminLists();
+      try {
+        await update(ref(db, "bbe_app"), { tournaments: tournamentsData, fixtures: fixturesData });
+        await writeAudit("TOURNAMENT_RENAME", "tournaments", `${oldName}->${newName}`);
+      } catch {}
+    };
+
+    window.removeTournamentOption = async () => {
+      if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
+      if (activeTournament === "__all__" || activeTournament === "DPL Season-13") {
+        return alert("DPL Season-13 রিমুভ করা যাবে না।");
+      }
+      if (!confirm(`"${activeTournament}" টুর্নামেন্ট রিমুভ করবেন?`)) return;
+      const target = activeTournament;
+      tournamentsData = tournamentsData.filter(t => t !== target);
+      activeTournament = "DPL Season-13";
+      activeResultFolder = "DPL Season-13";
+      saveTournamentState();
+      renderFixtures(); renderMatchResults(); renderAdminLists();
+      try {
+        await set(ref(db, "bbe_app/tournaments"), tournamentsData);
+        await writeAudit("TOURNAMENT_REMOVE", "tournaments", target);
+      } catch {}
+    };
+
+    window.createTournamentFolder = async () => {
+      if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
+      const inp = document.getElementById("new-result-tournament-input");
+      const name = slugTournament(inp?.value);
+      if (!name) return alert("নতুন টুর্নামেন্ট ফোল্ডারের নাম লিখুন।");
+      if (!tournamentsData.includes(name)) tournamentsData.push(name);
+      if (!Array.isArray(matchResultsData[name])) matchResultsData[name] = [];
+      activeResultFolder = name;
+      if (inp) inp.value = "";
+      saveTournamentState();
+      renderMatchResults(); renderAdminLists();
+      try {
+        await set(ref(db, "bbe_app/tournaments"), tournamentsData);
+        await writeAudit("RESULT_FOLDER_ADD", "matchResults", name);
+      } catch {}
+    };
+
+    window.selectResultFolder = (folder) => {
+      activeResultFolder = folder;
+      renderMatchResults();
+    };
+
+    window.saveCurrentMatchToResults = async (folderOverride = "") => {
+      if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
+      const folder = slugTournament(folderOverride || matchMeta.tournament || activeResultFolder || activeTournament);
+      if (!tournamentsData.includes(folder)) tournamentsData.push(folder);
+      const snap = buildMatchResultSnapshot(folder, matchMeta.status || "সম্পন্ন");
+      matchResultsData[folder] = [snap, ...(matchResultsData[folder] || [])];
+      activeResultFolder = folder;
+      saveTournamentState();
+      renderMatchResults();
+      try {
+        await set(ref(db, `bbe_app/matchResults/${encodeURIComponent(folder)}`), matchResultsData[folder]);
+        await writeAudit("RESULT_SAVE", `matchResults/${folder}`, `${matchMeta.t1Name} vs ${matchMeta.t2Name}`);
+      } catch {}
+      alert(`${folder} ফোল্ডারে ম্যাচ রেজাল্ট জমা হয়েছে!`);
+    };
+
+    window.finishAndArchiveMatch = async () => {
+      if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
+      if (!confirm("বর্তমান ম্যাচ শেষ করে সম্পূর্ণ স্কোরসহ Match Result ফোল্ডারে জমা করবেন?")) return;
+      matchMeta.status = "সম্পন্ন";
+      await window.saveCurrentMatchToResults(matchMeta.tournament || activeResultFolder || "DPL Season-13");
+      const nextFx = pickNextFixtureAfterCurrent();
+      battingData = battingData.map((b, idx) => ({ ...b, runs: 0, balls: 0, status: idx < 2 ? "batting" : "bench", dismissal: idx < 2 ? "ব্যাটিংয়ে" : "বাকি" }));
+      bowlingData = bowlingData.map(bw => ({ ...bw, balls: 0, runs: 0, wickets: 0 }));
+      extrasCount = 0; ballHistory = []; activeInnings = "t1";
+      if (nextFx) applyNextFixtureToMatchMeta(nextFx);
+      matchMeta = { ...matchMeta, toss: "টস এখনো হয়নি", tossWinner: "__none__", tossDecision: "__none__", t1Runs: "0/0", t1Overs: "0.0", t2Runs: "0/0", t2Overs: "0.0", status: "নতুন ম্যাচ শুরু", autoAssignedAt: Date.now(), lastManualUpdateAt: 0 };
+      await syncScorecardToFirebase("MATCH_FINISHED_ROLLOVER");
+    };
+
+    window.moveMatchResult = async (fromFolder, idx, toFolder) => {
+      if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
+      const src = matchResultsData[fromFolder] || [];
+      const item = src[idx];
+      if (!item || !toFolder || fromFolder === toFolder) return;
+      src.splice(idx, 1);
+      item.tournament = toFolder;
+      if (!Array.isArray(matchResultsData[toFolder])) matchResultsData[toFolder] = [];
+      matchResultsData[toFolder] = [item, ...matchResultsData[toFolder]];
+      saveTournamentState();
+      renderMatchResults();
+      try {
+        await update(ref(db, "bbe_app/matchResults"), {
+          [encodeURIComponent(fromFolder)]: src,
+          [encodeURIComponent(toFolder)]: matchResultsData[toFolder]
+        });
+        await writeAudit("RESULT_MOVE", "matchResults", `${fromFolder}->${toFolder}`);
+      } catch {}
+    };
+
+    window.viewResultDetail = (folder, idx) => {
+      const r = matchResultsData[folder]?.[idx];
+      if (!r) return;
+      const box = document.getElementById('sheet-box');
+      const batRows = (r.batting || []).map(b => `<div>• <strong>${b.name}</strong>: ${b.runs}(${b.balls}) — ${b.dismissal || b.status}</div>`).join('') || '<div>ব্যাটিং তথ্য নেই</div>';
+      const bowlRows = (r.bowling || []).map(bw => `<div>• <strong>${bw.name}</strong>: ${ballsToOvers(bw.balls)} ov, ${bw.runs}R, ${bw.wickets}W</div>`).join('') || '<div>বোলিং তথ্য নেই</div>';
+      box.innerHTML = `
+        <button class="modal-close" onclick="closeSheet()">&times;</button>
+        <h3 style="color:var(--gold-soft);margin-bottom:4px;">${r.t1Name} vs ${r.t2Name}</h3>
+        <p style="font-size:0.78rem;color:#86efac;margin-bottom:10px;">${r.tournament || folder} • ${r.status || 'সম্পন্ন'}</p>
+        <div class="modal-details">
+          <p><strong>${r.t1Name}:</strong> ${r.t1Runs} (${r.t1Overs} ov)</p>
+          <p><strong>${r.t2Name}:</strong> ${r.t2Runs} (${r.t2Overs} ov)</p>
+          <p><strong>টস:</strong> ${r.toss || '-'} • <strong>Extras:</strong> ${r.extrasCount || 0}</p>
+          <hr style="border:none;border-top:1px solid var(--border-soft);margin:8px 0;">
+          <p><strong>ব্যাটিং:</strong></p>${batRows}
+          <hr style="border:none;border-top:1px solid var(--border-soft);margin:8px 0;">
+          <p><strong>বোলিং:</strong></p>${bowlRows}
+        </div>
+        <div class="btn-row"><button class="btn-gold" onclick="closeSheet()">বন্ধ করুন</button></div>
+      `;
+      document.getElementById('sheetModal').classList.add('show');
+    };
+
     window.swapBattingOrder = async (fromIdx, toIdx) => {
       if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
       if (!swapArrayItems(battingData, fromIdx, toIdx)) return;
@@ -2278,11 +2642,13 @@
     window.saveFixtureForm = async () => {
       if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
       const idxRaw = document.getElementById('fx-edit-idx').value;
+      const tournament = slugTournament(document.getElementById('fx-tournament-select')?.value || activeTournament || "DPL Season-13");
       const t1Name = document.getElementById('fx-t1-name').value.trim() || "বোগলা বাজার এক্সপ্রেস";
       const t2Name = document.getElementById('fx-t2-name').value.trim();
       if (!t2Name) return alert("বিপক্ষ দলের নাম লিখুন।");
       const setNext = !!document.getElementById('fx-set-next').checked;
       const entry = {
+        tournament,
         t1Name, t2Name,
         t1Logo: document.getElementById('fx-t1-logo').value || "logo.png",
         t2Logo: document.getElementById('fx-t2-logo').value || "mg.png",
@@ -2294,12 +2660,13 @@
       if (setNext) list.forEach(x => { x.isNext = false; });
       if (idxRaw !== "") list[Number(idxRaw)] = entry; else list.push(entry);
 
+      if (!tournamentsData.includes(tournament)) { tournamentsData.push(tournament); saveTournamentState(); }
       fixturesData = list;
       try { localStorage.setItem(FIXTURES_BACKUP_KEY, JSON.stringify(list)); } catch {}
       if (setNext) { applyNextFixtureToMatchMeta(entry); await syncScorecardToFirebase("FIXTURE_NEXT_SYNC"); }
       renderFixtures(); renderAdminLists();
       try {
-        await set(ref(db, 'bbe_app/fixtures'), list);
+        await update(ref(db, 'bbe_app'), { fixtures: list, tournaments: tournamentsData });
         await writeAudit(idxRaw !== "" ? "EDIT" : "ADD", "fixtures", `${t1Name} vs ${t2Name}`);
         resetFixtureForm(); alert("ফিক্সচার সেভ হয়েছে!");
       } catch (err) { alert("ফোনে সেভ হয়েছে, কিন্তু Firebase-এ সেভ হয়নি: " + (err?.message || err)); }
@@ -2405,12 +2772,14 @@
     window.saveScoreForm = async () => {
       if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই");
       extrasCount = Math.max(0, Number(document.getElementById('sc-extras').value) || 0);
-      const w = document.getElementById('toss-winner')?.value || matchMeta.t1Name;
-      const d = document.getElementById('toss-decision')?.value || 'ব্যাটিং';
+      const w = document.getElementById('toss-winner')?.value || "__none__";
+      const d = document.getElementById('toss-decision')?.value || "__none__";
+      const customToss = document.getElementById('sc-toss').value.trim();
+      const autoToss = (w === "__none__" || d === "__none__") ? "টস এখনো হয়নি" : `${w} টসে জিতে ${d}`;
       matchMeta = {
         ...matchMeta,
         tossWinner: w, tossDecision: d,
-        toss: document.getElementById('sc-toss').value.trim() || `${w} টসে জিতে ${d}`,
+        toss: customToss || autoToss,
         t1Logo: document.getElementById('sc-t1-logo').value || matchMeta.t1Logo || 'logo.png',
         t2Logo: document.getElementById('sc-t2-logo').value || matchMeta.t2Logo || 'mg.png',
         t1Runs: document.getElementById('sc-t1-runs').value.trim() || '0/0',
