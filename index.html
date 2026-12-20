@@ -2200,12 +2200,19 @@ const SF_STATE = {
   activeTeamId: "",
   editingFolder: false,
   editingPlayerId: null,
-  draftPhotoDataUrl: ""
+  draftPhotoDataUrl: "",
+    currentUid: "",
 };
+
+    onAuthStateChanged(auth, (user) => {
+  SF_STATE.currentUid = user?.uid || "";
+  sfRenderAll();
+});
 
 function sfCanWrite() {
   const user = auth?.currentUser;
-  const uid = user?.uid || "";
+  const uid = SF_STATE.currentUid || auth?.currentUser?.uid || "";
+
   console.log("SF AUTH CHECK:", {
     hasAuth: Boolean(auth),
     uid,
