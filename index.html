@@ -1951,6 +1951,117 @@ window.saveOversLimitQuick = async () => {
     window.sfSavePlayer = async () => { if (!sfCanWrite()) return; const name = document.getElementById("sfPlayerName").value.trim(); const role = document.getElementById("sfPlayerRole").value; const jersey = document.getElementById("sfPlayerJersey").value.trim(); const note = document.getElementById("sfPlayerNote").value.trim(); if (!name) return alert("খেলোয়াড়ের নাম আবশ্যক।"); const photoUrl = SF_STATE.draftPhotoDataUrl || sfBuildInitialAvatar(name, role); const pid = SF_STATE.editingPlayerId || sfSlugId(name); await set(ref(db, `bbe_app/squadFolders/${SF_STATE.activeFolderId}/teams/${SF_STATE.activeTeamId}/players/${pid}`), { id: pid, name, role, jersey, note, photoUrl, isAutoAvatar: !SF_STATE.draftPhotoDataUrl, updatedAt: Date.now() }); window.sfCloseModals(); };
     window.sfDeletePlayer = async (playerId) => { if (!sfCanWrite()) return; if (!confirm("এই প্লেয়ারকে তালিকা থেকে বাদ দেবেন?")) return; await remove(ref(db, `bbe_app/squadFolders/${SF_STATE.activeFolderId}/teams/${SF_STATE.activeTeamId}/players/${playerId}`)); };
     window.sfSavePhotoToGallery = (playerId) => { const p = SF_STATE.folders[SF_STATE.activeFolderId]?.teams?.[SF_STATE.activeTeamId]?.players?.[playerId]; if (!p) return; const url = p.photoUrl || sfBuildInitialAvatar(p.name, p.role); const a = document.createElement("a"); a.href = url; a.download = `${p.name || "player"}_squad.jpg`; document.body.appendChild(a); a.click(); a.remove(); };
+    const BBE_LIVE_CACHE_KEY = "bbe_mecsports_live_url";
+
+function isValidFacebookUrl(url) {
+  try {
+    const u = new URL(url.trim());
+    return (u.protocol === "https:" || u.protocol === "http:") &&
+      (u.hostname.includes("facebook.com") || u.hostname.includes("fb.watch"));
+  } catch {
+    return false;
+  }
+}
+
+window.renderBbeHomeLive = (rawUrl) => {
+  const card = document.getElementById("bbe-home-live-card");
+  const iframe = document.getElementById("bbe-live-iframe");
+  const extBtn = document.getElementById("bbe-live-external-btn");
+  if (!card || !iframe || !extBtn) return;
+
+  const url = (rawUrl || "").trim();
+  if (!url || !isValidFacebookUrl(url)) {
+    card.style.display = "none";
+    iframe.src = "";
+    return;
+  }
+
+  const embedSrc = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&width=560&appId`;
+  if (iframe.src !== embedSrc) {
+    iframe.src = embedSrc;
+  }
+  extBtn.href = url;
+  card.style.display = "block";
+};
+
+function syncScorerLiveBarVisibility() {
+  const bar = document.getElementById("bbe-scorer-live-bar");
+  if (!bar) return;
+  const isScorer = typeof currentRole !== "undefined" && currentRole === "scorer";
+  bar.style.display = isScorer ? "flex" : "none";
+}
+
+window.saveBbeLiveUrl = async () => {
+  if (typeof currentRole !== "undefined" && currentRole !== "scorer") {
+    return alert("Scorer অনুমতি নেই");
+  }
+  const input = document.getElementById("bbe-live-url-input");
+  const url = (input?.value || "").trim();
+  if (!isValidFacebookUrl(url)) {
+    return alert("সঠিক MecSports ফেসবুক ভিডিও বা fb.watch লিংক দিন।");
+  }
+
+  localStorage.setItem(BBE_LIVE_CACHE_KEY, url);
+  if (typeof matchMeta === "object" && matchMeta) matchMeta.liveStreamUrl = url;
+  window.renderBbeHomeLive(url);
+
+  try {
+    if (typeof db !== "undefined" && typeof ref === "function" && typeof set === "function") {
+      await set(ref(db, "bbe_app/matches/current/liveStreamUrl"), url);
+    }
+    if (typeof writeAudit === "function") {
+      await writeAudit("SET", "matches/current/liveStreamUrl", "MecSports");
+    }
+    alert("MecSports লাইভ লিংক হোমপেজে চালু হয়েছে।");
+  } catch (err) {
+    console.error("Live URL sync error:", err);
+    alert("লোকালি সেভ হয়েছে, কিন্তু Firebase সিঙ্কে সমস্যা হয়েছে।");
+  }
+};
+
+window.clearBbeLiveUrl = async () => {
+  if (typeof currentRole !== "undefined" && currentRole !== "scorer") {
+    return alert("Scorer অনুমতি নেই");
+  }
+  const input = document.getElementById("bbe-live-url-input");
+  if (input) input.value = "";
+  localStorage.removeItem(BBE_LIVE_CACHE_KEY);
+  if (typeof matchMeta === "object" && matchMeta) matchMeta.liveStreamUrl = "";
+  window.renderBbeHomeLive("");
+
+  try {
+    if (typeof db !== "undefined" && typeof ref === "function" && typeof set === "function") {
+      await set(ref(db, "bbe_app/matches/current/liveStreamUrl"), "");
+    }
+  } catch (err) {
+    console.error("Live URL clear error:", err);
+  }
+};
+
+function bindBbeHomeLiveListener() {
+  syncScorerLiveBarVisibility();
+  const cached = localStorage.getItem(BBE_LIVE_CACHE_KEY) || "";
+  const input = document.getElementById("bbe-live-url-input");
+  if (input && cached) input.value = cached;
+  window.renderBbeHomeLive(cached);
+
+  if (typeof db !== "undefined" && typeof ref === "function" && typeof onValue === "function") {
+    onValue(ref(db, "bbe_app/matches/current/liveStreamUrl"), (snap) => {
+      const remoteUrl = (snap.val() || "").trim();
+      if (remoteUrl) {
+        localStorage.setItem(BBE_LIVE_CACHE_KEY, remoteUrl);
+      } else {
+        localStorage.removeItem(BBE_LIVE_CACHE_KEY);
+      }
+      if (input && document.activeElement !== input) {
+        input.value = remoteUrl;
+      }
+      window.renderBbeHomeLive(remoteUrl);
+    });
+  }
+}
+
+bindBbeHomeLiveListener();
   </script>
 
   <div id="sfFolderModal" class="sf-modal-bg">
