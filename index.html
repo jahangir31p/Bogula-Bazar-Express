@@ -2071,6 +2071,19 @@ function bindBbeHomeLiveListener() {
 }
 
 bindBbeHomeLiveListener();
+    if (typeof onAuthStateChanged === "function" && typeof auth !== "undefined") {
+  onAuthStateChanged(auth, (user) => {
+    const uid = user?.uid || "";
+    const inSet = typeof SCORER_UIDS !== "undefined" && uid ? SCORER_UIDS.has(uid) : false;
+    const roleVal = typeof currentRole !== "undefined" ? currentRole : null;
+    const barEl = document.getElementById("bbe-scorer-live-bar");
+    console.log("BBE_LIVE_DEBUG =>", { uid, inSet, roleVal, barFound: Boolean(barEl) });
+    if (typeof syncScorerLiveBarVisibility === "function") {
+      syncScorerLiveBarVisibility();
+    }
+  });
+}
+
   </script>
 
   <div id="sfFolderModal" class="sf-modal-bg">
