@@ -286,6 +286,39 @@
     </div>
 
     <section id="home" class="section active">
+      <section id="bbe-home-live-card" class="bbe-live-card" style="display:none;">
+  <div class="bbe-live-header">
+    <span class="bbe-live-badge">● LIVE</span>
+    <strong>দোয়ারাবাজার প্রিমিয়ার লিগ — লাইভ কভারেজ</strong>
+  </div>
+
+  <div class="bbe-live-frame-wrap">
+    <iframe
+      id="bbe-live-iframe"
+      src=""
+      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <div class="bbe-live-footer">
+    <span class="bbe-live-credit">অফিশিয়াল লাইভ সৌজন্যে: <strong>MEC Sports</strong></span>
+    <a id="bbe-live-external-btn" href="#" target="_blank" rel="noopener noreferrer" class="bbe-live-btn">
+      MEC Sports-এ সরাসরি দেখুন
+    </a>
+  </div>
+</section>
+
+<div id="bbe-scorer-live-bar" class="bbe-scorer-bar" style="display:none;">
+  <input
+    id="bbe-live-url-input"
+    type="url"
+    placeholder="MecSports ফেসবুক লাইভ ভিডিও লিংক পেস্ট করুন..."
+  />
+  <button type="button" onclick="window.saveBbeLiveUrl()">লাইভ সেভ</button>
+  <button type="button" onclick="window.clearBbeLiveUrl()">বন্ধ করুন</button>
+</div>
+
       <div class="score-card" onclick="switchTab('score-detail')">
         <div class="score-top">
           <div class="score-badges">
