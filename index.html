@@ -1987,14 +1987,23 @@ window.renderBbeHomeLive = (rawUrl) => {
 function syncScorerLiveBarVisibility() {
   const bar = document.getElementById("bbe-scorer-live-bar");
   if (!bar) return;
-  const isScorer = typeof currentRole !== "undefined" && currentRole === "scorer";
-  bar.style.display = isScorer ? "flex" : "none";
+
+  const uid = typeof auth !== "undefined" ? auth?.currentUser?.uid : "";
+  const roleMatch = typeof currentRole !== "undefined" && (currentRole === "scorer" || currentRole === "admin");
+  const uidMatch = typeof SCORER_UIDS !== "undefined" && uid && SCORER_UIDS.has(uid);
+
+  bar.style.display = (roleMatch || uidMatch) ? "flex" : "none";
 }
 
+
 window.saveBbeLiveUrl = async () => {
-  if (typeof currentRole !== "undefined" && currentRole !== "scorer") {
-    return alert("Scorer অনুমতি নেই");
-  }
+  const saveUid = typeof auth !== "undefined" ? auth?.currentUser?.uid : "";
+const canSave = (typeof currentRole !== "undefined" && (currentRole === "scorer" || currentRole === "admin")) ||
+  (typeof SCORER_UIDS !== "undefined" && saveUid && SCORER_UIDS.has(saveUid));
+if (!canSave) {
+  return alert("Scorer অনুমতি নেই");
+}
+
   const input = document.getElementById("bbe-live-url-input");
   const url = (input?.value || "").trim();
   if (!isValidFacebookUrl(url)) {
