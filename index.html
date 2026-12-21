@@ -1640,16 +1640,34 @@ window.saveOversLimitQuick = async () => {
   }
 };
     window.deleteSquadPlayer = async (idx) => {
-  if (typeof currentRole !== "undefined" && currentRole !== "scorer") {
+  const canDelete =
+    (typeof isScorerLoggedIn !== "undefined" && isScorerLoggedIn) ||
+    (typeof currentRole !== "undefined" && currentRole === "scorer");
+  if (!canDelete) {
     return alert("Scorer অনুমতি নেই");
   }
-  const list = Array.isArray(battingData) ? battingData : null;
-  if (!list || idx < 0 || idx >= list.length) return;
 
-  const name = list[idx]?.name || "এই খেলোয়াড়";
+  const list =
+    (typeof battingData !== "undefined" && Array.isArray(battingData) && battingData) ||
+    (typeof scorecard !== "undefined" && Array.isArray(scorecard?.batting) && scorecard.batting) ||
+    null;
+
+  const i = Number(idx);
+  if (!list || !Number.isInteger(i) || i < 0 || i >= list.length) {
+    return alert("খেলোয়াড়ের ইনডেক্স পাওয়া যায়নি।");
+  }
+
+  const name = list[i]?.name || "এই খেলোয়াড়";
   if (!confirm(`${name}-কে স্কোয়াড থেকে ডিলিট করবেন?`)) return;
 
-  list.splice(idx, 1);
+  list.splice(i, 1);
+
+  if (typeof inningsStore === "object" && inningsStore && typeof activeInnings !== "undefined") {
+    if (inningsStore[activeInnings]) {
+      inningsStore[activeInnings].batting = list;
+    }
+  }
+
   if (typeof closeSheet === "function") closeSheet();
   if (typeof renderScorecard === "function") renderScorecard();
   if (typeof renderAdminLists === "function") renderAdminLists();
@@ -1662,9 +1680,11 @@ window.saveOversLimitQuick = async () => {
       await writeAudit("DELETE", "scorecard/squad", name);
     }
   } catch (e) {
-    console.error(e);
+    console.error("deleteSquadPlayer sync error:", e);
+    alert("Firebase সিঙ্কে সমস্যা হয়েছে, কনসোল দেখুন।");
   }
 };
+
 
 
     window.onFixtureTournamentChange = (val) => { activeTournament = val || "DPL Season-13"; renderFixtures(); };
