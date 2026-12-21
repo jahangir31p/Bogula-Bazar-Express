@@ -1394,6 +1394,25 @@
     function closeSheet() { document.getElementById('sheetModal').classList.remove('show'); }
     function shareApp() { if (navigator.share) navigator.share({ title: 'বোগলা বাজার এক্সপ্রেস', url: window.location.href }).catch(() => {}); else alert('শেয়ার লিংক: ' + window.location.href); }
     
+    function openOversLimitModal() {
+  if (!isScorerLoggedIn) {
+    openSheet('login');
+    return;
+  }
+  const cur = Math.max(1, Number(matchMeta.oversLimit) || 10);
+  document.getElementById('sheet-box').innerHTML = `
+    <button class="modal-close" onclick="closeSheet()">&times;</button>
+    <h3 style="color:var(--gold-soft);margin-bottom:10px;">ওভার লিমিট এডিট</h3>
+    <label class="lbl">নতুন ওভার লিমিট (যেকোনো সংখ্যা)</label>
+    <input class="field" type="number" id="modal-overs-limit" min="1" step="1" value="${cur}" />
+    <div class="btn-row">
+      <button class="btn-muted" type="button" onclick="closeSheet()">বাতিল</button>
+      <button class="btn-gold" type="button" onclick="window.saveOversLimitQuick()">সেভ ও সিঙ্ক</button>
+    </div>
+  `;
+  document.getElementById('sheetModal').classList.add('show');
+}
+
     function openSheet(type) {
       const box = document.getElementById('sheet-box');
       if (type === 'notifications') { const b = document.getElementById('notif-badge'); if (b) b.style.display = 'none'; box.innerHTML = `<button class="modal-close" onclick="closeSheet()">&times;</button><h3 style="color:var(--gold-soft);margin-bottom:10px;">নোটিফিকেশন</h3><div class="notif-item"><strong>আসন্ন ম্যাচ</strong>${matchMeta.t1Name} vs ${matchMeta.t2Name} — ${(matchMeta.startDatetime || '').replace('T', ' ')}।</div><div class="btn-row"><button class="btn-gold" onclick="closeSheet()">ঠিক আছে</button></div>`; }
