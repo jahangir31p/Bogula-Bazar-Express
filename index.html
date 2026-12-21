@@ -1639,6 +1639,33 @@ window.saveOversLimitQuick = async () => {
     console.error(e);
   }
 };
+    window.deleteSquadPlayer = async (idx) => {
+  if (typeof currentRole !== "undefined" && currentRole !== "scorer") {
+    return alert("Scorer অনুমতি নেই");
+  }
+  const list = Array.isArray(battingData) ? battingData : null;
+  if (!list || idx < 0 || idx >= list.length) return;
+
+  const name = list[idx]?.name || "এই খেলোয়াড়";
+  if (!confirm(`${name}-কে স্কোয়াড থেকে ডিলিট করবেন?`)) return;
+
+  list.splice(idx, 1);
+  if (typeof closeSheet === "function") closeSheet();
+  if (typeof renderScorecard === "function") renderScorecard();
+  if (typeof renderAdminLists === "function") renderAdminLists();
+
+  try {
+    if (typeof syncScorecardToFirebase === "function") {
+      await syncScorecardToFirebase("SQUAD_PLAYER_DELETE");
+    }
+    if (typeof writeAudit === "function") {
+      await writeAudit("DELETE", "scorecard/squad", name);
+    }
+  } catch (e) {
+    console.error(e);
+  }
+};
+
 
     window.onFixtureTournamentChange = (val) => { activeTournament = val || "DPL Season-13"; renderFixtures(); };
     window.addTournamentOption = async () => { if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই"); const inp = document.getElementById("fx-new-tournament-name"); const name = slugTournament(inp?.value); if (!name) return alert("টুর্নামেন্টের নাম লিখুন।"); if (!tournamentsData.includes(name)) tournamentsData.push(name); if (!Array.isArray(matchResultsData[name])) matchResultsData[name] = []; activeTournament = name; activeResultFolder = name; if (inp) inp.value = ""; saveTournamentState(); renderFixtures(); renderMatchResults(); renderAdminLists(); try { await set(ref(db, "bbe_app/tournaments"), tournamentsData); await writeAudit("TOURNAMENT_ADD", "tournaments", name); } catch (err) { alert("ফোনে যোগ হয়েছে, Firebase সিঙ্ক হয়নি: " + (err?.message || err)); } };
