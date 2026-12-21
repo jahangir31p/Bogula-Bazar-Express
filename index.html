@@ -1343,7 +1343,8 @@
       document.getElementById('batting-table-body').innerHTML = battingData.map((b, i) => {
         const sr = b.balls > 0 ? ((b.runs / b.balls) * 100).toFixed(1) : "0.0";
         const badge = b.status === "batting" ? `<span class="status-pill status-bat">ব্যাটিংয়ে</span>` : b.status === "out" ? `<span class="status-pill status-out">${b.dismissal || "আউট"}</span>` : `<span class="status-pill status-bench">${b.dismissal || "বাকি"}</span>`;
-        const editCell = canEditScore ? `<td style="white-space:nowrap;"><button class="swap-btn" type="button" ${i === 0 ? 'disabled' : ''} onclick="event.stopPropagation(); window.swapBattingOrder(${i}, ${i - 1})">▲</button><button class="swap-btn" type="button" ${i === battingData.length - 1 ? 'disabled' : ''} onclick="event.stopPropagation(); window.swapBattingOrder(${i}, ${i + 1})">▼</button><button class="btn-sm btn-gold" type="button" onclick="event.stopPropagation(); openEditBatterModal(${i})">✏️</button></td>` : ``;
+        const editCell = canEditScore ? `<td style="white-space:nowrap;"><button class="swap-btn" type="button" ${i === 0 ? 'disabled' : ''} onclick="event.stopPropagation(); window.swapBattingOrder(${i}, ${i - 1})">▲</button><button class="swap-btn" type="button" ${i === battingData.length - 1 ? 'disabled' : ''} onclick="event.stopPropagation(); window.swapBattingOrder(${i}, ${i + 1})">▼</button><button class="btn-sm btn-gold" type="button" onclick="event.stopPropagation(); openEditBatterModal(${i})">✏️</button><button class="btn-danger" type="button" onclick="event.stopPropagation();window.deleteSquadPlayer(${i})" title="ডিলিট">🗑</button>
+</td>` : ``;
         return `<tr><td><strong>${b.name}</strong></td><td class="num">${b.runs}</td><td class="num">${b.balls}</td><td class="num">${sr}</td><td>${badge}</td>${editCell}</tr>`;
       }).join('');
       const spanCol = canEditScore ? 4 : 3;
