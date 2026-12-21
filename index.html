@@ -319,7 +319,10 @@
             <div class="overs" id="live-t2-overs">ওভার 0.0</div>
           </div>
         </div>
-        <div class="match-status" id="live-status-text">ম্যাচ শুরুর তারিখ ও সময়: ২২ ডিসেম্বর, মঙ্গলবার • দুপুর ১:৩০</div>
+        <div class="match-status">
+  <span id="live-status-text">ম্যাচ শুরুর তারিখ ও সময়: ২২ ডিসেম্বর, মঙ্গলবার • দুপুর ১:৩০</span>
+  <button id="quick-overs-edit-btn" class="btn-sm btn-gold admin-only hidden" type="button" style="margin-left:8px;padding:2px 8px;" onclick="event.stopPropagation(); openOversLimitModal();">✎ ওভার এডিট</button>
+        </div>
         <div class="sync-footer-row">
           <span id="nil-timeout-label">৫h NIL টাইমার: সক্রিয়</span>
           <span>মোট ভিজিট: <strong id="total-views" style="color:var(--gold-soft);">0</strong></span>
