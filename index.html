@@ -1608,6 +1608,36 @@
     window.addEventListener("online", () => { renderSyncStatusBadge(); flushSyncQueue(); });
     window.addEventListener("offline", () => { renderSyncStatusBadge(); });
     setInterval(() => { if (navigator.onLine && readQueue().length) flushSyncQueue(); }, 20000);
+    
+window.saveOversLimitQuick = async () => {
+  const raw = Number(document.getElementById('modal-overs-limit')?.value);
+  if (!Number.isFinite(raw) || raw < 1) return alert("১ বা তার বেশি সঠিক ওভার সংখ্যা দিন।");
+
+  const nextLimit = Math.floor(raw);
+  matchMeta.oversLimit = nextLimit;
+
+  const scInp = document.getElementById('sc-overs-limit');
+  if (scInp) scInp.value = String(nextLimit);
+  const fxInp = document.getElementById('fx-overs-limit');
+  if (fxInp) fxInp.value = String(nextLimit);
+
+  const statusEl = document.getElementById('live-status-text');
+  if (statusEl) {
+    statusEl.textContent = statusEl.textContent.replace(/লিমিট:\s*\d+\s*ov/i, `লিমিট: ${nextLimit} ov`);
+  }
+
+  closeSheet();
+  try {
+    if (typeof syncScorecardToFirebase === "function") {
+      await syncScorecardToFirebase("OVERS_LIMIT_EDIT");
+    }
+    if (typeof writeAudit === "function") {
+      await writeAudit("EDIT", "matches/current/oversLimit", String(nextLimit));
+    }
+  } catch (e) {
+    console.error(e);
+  }
+};
 
     window.onFixtureTournamentChange = (val) => { activeTournament = val || "DPL Season-13"; renderFixtures(); };
     window.addTournamentOption = async () => { if (currentRole !== "scorer") return alert("Scorer অনুমতি নেই"); const inp = document.getElementById("fx-new-tournament-name"); const name = slugTournament(inp?.value); if (!name) return alert("টুর্নামেন্টের নাম লিখুন।"); if (!tournamentsData.includes(name)) tournamentsData.push(name); if (!Array.isArray(matchResultsData[name])) matchResultsData[name] = []; activeTournament = name; activeResultFolder = name; if (inp) inp.value = ""; saveTournamentState(); renderFixtures(); renderMatchResults(); renderAdminLists(); try { await set(ref(db, "bbe_app/tournaments"), tournamentsData); await writeAudit("TOURNAMENT_ADD", "tournaments", name); } catch (err) { alert("ফোনে যোগ হয়েছে, Firebase সিঙ্ক হয়নি: " + (err?.message || err)); } };
