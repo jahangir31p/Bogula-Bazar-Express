@@ -1393,6 +1393,7 @@
     function closeModal() { document.getElementById('detailModal').classList.remove('show'); }
     function closeSheet() { document.getElementById('sheetModal').classList.remove('show'); }
     function shareApp() { if (navigator.share) navigator.share({ title: 'বোগলা বাজার এক্সপ্রেস', url: window.location.href }).catch(() => {}); else alert('শেয়ার লিংক: ' + window.location.href); }
+    
     function openSheet(type) {
       const box = document.getElementById('sheet-box');
       if (type === 'notifications') { const b = document.getElementById('notif-badge'); if (b) b.style.display = 'none'; box.innerHTML = `<button class="modal-close" onclick="closeSheet()">&times;</button><h3 style="color:var(--gold-soft);margin-bottom:10px;">নোটিফিকেশন</h3><div class="notif-item"><strong>আসন্ন ম্যাচ</strong>${matchMeta.t1Name} vs ${matchMeta.t2Name} — ${(matchMeta.startDatetime || '').replace('T', ' ')}।</div><div class="btn-row"><button class="btn-gold" onclick="closeSheet()">ঠিক আছে</button></div>`; }
